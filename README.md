@@ -8,7 +8,7 @@
 - **Live Game Scores, Standings, AP Top 25 & Box Scores:** P
 
 ## Test Locally First (2 Steps)
-1. Unzip into a folder, open a terminal there, and run the updater once to populate live `ratings.json` (Warren Nolan + BartTorvik) and `schedules.json` (all NCSU, CLT, rival, and opponent games — takes ~1 minute on the first full run):
+1. Unzip into a folder, open a terminal there, and run the updater once to populate live `ratings.json` and `schedules.json` (all NCSU, CLT, rival, and opponent games — takes ~1 minute on the first full run):
    ```bash
    python3 update_data.py --full
    ```
