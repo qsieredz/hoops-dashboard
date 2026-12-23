@@ -1,0 +1,7 @@
+.DS_Store
+__pycache__/
+*.pyc
+hoops_local/
+hoops_local 2/
+hoops_local.zip
+design_options/

@@ -1,0 +1,3271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Tobacco Road Ledger — NC State &amp; Charlotte Hoops</title>
+  <style>
+    :root {
+      --paper: #FAF8F4;
+      --paper-card: #FFFFFF;
+      --paper-tint: #F2EFE9;
+      --paper-hover: #EDE9E0;
+      --ink: #141413;
+      --ink-secondary: #4A4945;
+      --ink-muted: #78756E;
+      --rule: #DEDAD0;
+      --rule-strong: #C4BFB3;
+      --rule-heavy: #141413;
+      --ncsu: #B91C1C;
+      --ncsu-tint: rgba(185, 28, 28, 0.045);
+      --clt: #065F46;
+      --clt-tint: rgba(6, 95, 70, 0.05);
+      --accent: #B91C1C;
+      --win: #15803D;
+      --loss: #B91C1C;
+      --serif: 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Georgia, serif;
+      --sans: -apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', sans-serif;
+      --mono: ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 13.5px;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .mono, .tabular {
+      font-family: var(--mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .wrap {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 18px 24px 56px;
+    }
+
+    /* ================= MASTHEAD ================= */
+    .masthead {
+      border-top: 3px solid var(--rule-heavy);
+      border-bottom: 1px solid var(--rule-heavy);
+      padding: 14px 0 12px;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: end;
+      gap: 16px;
+    }
+
+    .mast-meta {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      line-height: 1.5;
+    }
+
+    .mast-title {
+      font-family: var(--serif);
+      font-size: 38px;
+      line-height: 0.98;
+      letter-spacing: -0.02em;
+      text-align: center;
+      font-weight: 400;
+      color: var(--ink);
+    }
+
+    .mast-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 5px;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      color: var(--ink-secondary);
+    }
+
+    .sync-btn {
+      background: var(--paper-card);
+      border: 1px solid var(--rule-strong);
+      color: var(--ink);
+      font-family: var(--mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .sync-btn:hover { background: var(--paper-tint); border-color: var(--ink); }
+
+    .sync-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #16A34A;
+      display: inline-block;
+    }
+    .sync-dot.syncing { background: #D97706; animation: pulse 1s infinite; }
+    .sync-dot.error { background: #DC2626; }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+
+    /* ================= EDITION SUB-BAR (STICKY NAV + PROGRAM SWITCHER) ================= */
+    .subbar-sticky {
+      position: sticky;
+      top: 0;
+      z-index: 90;
+      background: rgba(250, 248, 244, 0.96);
+      backdrop-filter: blur(6px);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .subbar {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 10px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .sub-nav {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .sub-nav::-webkit-scrollbar { display: none; }
+
+    .nav-tab {
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid transparent;
+      padding: 3px 0 4px;
+      font-family: var(--sans);
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: color 0.15s, border-color 0.15s;
+    }
+    .nav-tab:hover { color: var(--ink); }
+    .nav-tab.active {
+      color: var(--ink);
+      border-bottom-color: var(--accent);
+    }
+
+    .program-strip {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .prog-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: transparent;
+      border: 1px solid var(--rule);
+      padding: 4px 10px;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--ink-secondary);
+      cursor: pointer;
+      transition: all 0.15s;
+      white-space: nowrap;
+    }
+    .prog-btn:hover { background: var(--paper-tint); color: var(--ink); }
+    .prog-btn.active-ncsu {
+      background: var(--paper-card);
+      border-color: var(--ncsu);
+      box-shadow: inset 3px 0 0 0 var(--ncsu);
+      color: var(--ink);
+      font-weight: 600;
+    }
+    .prog-btn.active-clt {
+      background: var(--paper-card);
+      border-color: var(--clt);
+      box-shadow: inset 3px 0 0 0 var(--clt);
+      color: var(--ink);
+      font-weight: 600;
+    }
+    .dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
+
+    /* ================= WIRE SCOREBOARD TICKER ================= */
+    .wire-wrap {
+      border-bottom: 1px solid var(--rule);
+      background: var(--paper-card);
+      margin-bottom: 22px;
+    }
+
+    .wire-inner {
+      max-width: 1220px;
+      margin: 0 auto;
+      display: flex;
+      align-items: stretch;
+      overflow-x: auto;
+      scrollbar-width: thin;
+    }
+
+    .wire-label {
+      flex-shrink: 0;
+      background: var(--paper-tint);
+      border-right: 1px solid var(--rule);
+      padding: 8px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-secondary);
+      min-width: 78px;
+    }
+
+    .ticker-card {
+      flex: 0 0 168px;
+      border-right: 1px solid var(--rule);
+      padding: 7px 11px;
+      cursor: pointer;
+      background: var(--paper-card);
+      transition: background 0.12s;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .ticker-card:hover { background: var(--paper-tint); }
+
+    .ticker-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--mono);
+      font-size: 9.5px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      margin-bottom: 4px;
+    }
+    .ticker-meta.live { color: var(--loss); }
+
+    .ticker-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 12px;
+      line-height: 1.45;
+    }
+
+    .ticker-team {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      min-width: 0;
+      color: var(--ink-secondary);
+    }
+    .ticker-team.winner { color: var(--ink); font-weight: 600; }
+    .ticker-team-name {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .ticker-score {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--ink-secondary);
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+    }
+    .ticker-score.winner { font-weight: 700; color: var(--ink); }
+    .ticker-score.tracked-win { font-weight: 700; color: var(--win); }
+    .ticker-score.tracked-loss { font-weight: 700; color: var(--loss); }
+
+    .win-arrow {
+      font-size: 8px;
+      color: var(--ink);
+      line-height: 1;
+      display: inline-block;
+    }
+
+    /* ================= TEAM LOGOS ================= */
+    .team-logo {
+      width: 16px;
+      height: 16px;
+      object-fit: contain;
+      flex-shrink: 0;
+      vertical-align: middle;
+    }
+    .team-logo-sm { width: 14px; height: 14px; }
+    .team-logo-lg { width: 30px; height: 30px; }
+
+    /* ================= BROADSHEET LEAD GRID ================= */
+    .lead-grid {
+      display: grid;
+      grid-template-columns: 1.55fr 1fr;
+      gap: 32px;
+      padding-bottom: 26px;
+      border-bottom: 1px solid var(--rule-heavy);
+      margin-bottom: 26px;
+    }
+
+    .kicker {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .team-hero-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-bottom: 1px solid var(--rule);
+      padding-bottom: 10px;
+      margin-bottom: 16px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .team-hero-title-group {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+    .team-hero-head h1 {
+      font-family: var(--serif);
+      font-size: 36px;
+      font-weight: 400;
+      line-height: 1;
+    }
+    .hero-rec {
+      font-family: var(--mono);
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    /* Key Ranking Strip */
+    .rank-ledger {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      border-bottom: 1px solid var(--rule);
+      padding-bottom: 16px;
+      margin-bottom: 18px;
+    }
+    .rank-cell {
+      padding-right: 14px;
+      border-right: 1px solid var(--rule);
+      margin-right: 14px;
+    }
+    .rank-cell:last-child { border-right: none; margin-right: 0; padding-right: 0; }
+    .rank-label {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-bottom: 4px;
+    }
+    .rank-val {
+      font-family: var(--serif);
+      font-size: 34px;
+      line-height: 1;
+    }
+    .rank-sub {
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--ink-muted);
+      margin-top: 4px;
+    }
+
+    /* Quadrant Breakdown Bars */
+    .quad-section-title {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-secondary);
+      margin-bottom: 10px;
+    }
+    .quad-list {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .quad-item {
+      border-top: 2px solid var(--ink);
+      padding-top: 8px;
+    }
+    .quad-item.q1-bar { border-top-color: #991B1B; }
+    .quad-item.q2-bar { border-top-color: #B45309; }
+    .quad-item.q3-bar { border-top-color: #0369A1; }
+    .quad-item.q4-bar { border-top-color: #78756E; }
+    .quad-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 6px;
+    }
+    .quad-name {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 600;
+    }
+    .quad-score {
+      font-family: var(--mono);
+      font-size: 15px;
+      font-weight: 600;
+    }
+    .bar-track {
+      height: 4px;
+      background: var(--rule);
+      width: 100%;
+    }
+    .bar-fill { height: 100%; background: var(--ink); transition: width 0.3s ease; }
+    .quad-item.q1-bar .bar-fill { background: #991B1B; }
+    .quad-item.q2-bar .bar-fill { background: #B45309; }
+    .quad-item.q3-bar .bar-fill { background: #0369A1; }
+    .quad-note {
+      font-size: 11px;
+      color: var(--ink-muted);
+      margin-top: 5px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Recent Form Strip */
+    .form-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--paper-tint);
+      padding: 10px 14px;
+      border-left: 3px solid var(--accent);
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .form-label {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-secondary);
+    }
+    .form-chips { display: flex; gap: 6px; }
+    .f-chip {
+      width: 24px;
+      height: 24px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 600;
+      border: 1px solid var(--rule);
+      background: var(--paper-card);
+      cursor: pointer;
+    }
+    .f-chip.w { color: var(--win); border-color: #BBF7D0; background: #F0FDF4; }
+    .f-chip.l { color: var(--loss); border-color: #FECACA; background: #FEF2F2; }
+
+    /* Right Briefing Column */
+    .briefing-col {
+      border-left: 1px solid var(--rule);
+      padding-left: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .next-card {
+      background: var(--paper-card);
+      border: 1px solid var(--rule);
+      padding: 16px 18px;
+      cursor: pointer;
+      transition: border-color 0.15s;
+    }
+    .next-card:hover { border-color: var(--ink); }
+    .next-matchup {
+      font-family: var(--serif);
+      font-size: 26px;
+      line-height: 1.1;
+      margin: 6px 0 8px;
+    }
+    .next-details {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--ink-secondary);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding-top: 10px;
+      border-top: 1px solid var(--rule);
+    }
+
+    .secondary-digest {
+      border-top: 2px solid var(--clt);
+      padding-top: 12px;
+    }
+    .secondary-digest-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 6px;
+    }
+    .secondary-digest h3 {
+      font-family: var(--serif);
+      font-size: 22px;
+      font-weight: 400;
+    }
+    .secondary-stats {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--ink-secondary);
+      margin-bottom: 8px;
+    }
+    .switch-link {
+      background: none;
+      border: none;
+      border-bottom: 1px solid var(--rule-strong);
+      font-family: var(--mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink);
+      cursor: pointer;
+      padding: 2px 0;
+      margin-top: 8px;
+      display: inline-block;
+    }
+    .switch-link:hover { border-bottom-color: var(--ink); }
+
+    /* Compact Team Banner (used on Schedule / Shared / Standings / Top 25 tabs) */
+    .compact-banner {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-bottom: 12px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid var(--rule-heavy);
+    }
+    .compact-banner-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .compact-banner h1 {
+      font-family: var(--serif);
+      font-size: 28px;
+      font-weight: 400;
+      line-height: 1;
+    }
+    .compact-metrics {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--ink-secondary);
+    }
+    .compact-metrics strong { color: var(--ink); }
+
+    /* ================= SECTION HEADERS & TOOLBARS ================= */
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 10px;
+      border-bottom: 2px solid var(--ink);
+      padding-bottom: 8px;
+      margin-bottom: 12px;
+    }
+    .section-head h2 {
+      font-family: var(--serif);
+      font-size: 25px;
+      font-weight: 400;
+      line-height: 1.1;
+    }
+    .section-sub {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 10px 0 12px;
+      border-bottom: 1px solid var(--rule);
+      margin-bottom: 2px;
+    }
+
+    .filter-group {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    .filter-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--ink-secondary);
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      padding: 4px 9px;
+      cursor: pointer;
+      transition: all 0.12s;
+    }
+    .filter-btn:hover { background: var(--paper-tint); color: var(--ink); }
+    .filter-btn.active {
+      background: var(--ink);
+      color: var(--paper);
+      border-color: var(--ink);
+    }
+
+    .clear-btn {
+      background: transparent;
+      border: none;
+      color: var(--accent);
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      padding: 4px 6px;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    .toolbar-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .threshold-control {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      text-transform: uppercase;
+      color: var(--ink-secondary);
+    }
+
+    .threshold-control select, .conf-select {
+      font-family: var(--mono);
+      font-size: 11px;
+      padding: 3px 7px;
+      border: 1px solid var(--rule-strong);
+      background: var(--paper-card);
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .view-toggle {
+      display: inline-flex;
+      border: 1px solid var(--rule-strong);
+      background: var(--paper-card);
+    }
+    .view-btn {
+      border: none;
+      background: transparent;
+      color: var(--ink-secondary);
+      font-family: var(--mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      padding: 4px 9px;
+      cursor: pointer;
+    }
+    .view-btn.active { background: var(--ink); color: var(--paper); }
+
+    /* ================= EDITORIAL TABLES ================= */
+    .panel {
+      background: var(--paper-card);
+      border: 1px solid var(--rule);
+      overflow-x: auto;
+    }
+
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+    }
+
+    table.data-table thead th {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      background: var(--paper-tint);
+      border-bottom: 1px solid var(--ink);
+      padding: 8px 10px;
+      text-align: left;
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--ink-secondary);
+      white-space: nowrap;
+      user-select: none;
+    }
+
+    table.data-table thead th.sortable { cursor: pointer; }
+    table.data-table thead th.sortable:hover { background: var(--paper-hover); color: var(--ink); }
+    table.data-table thead th.sorted { color: var(--ink); background: var(--paper-hover); }
+
+    .sort-indicator {
+      display: inline-block;
+      margin-left: 3px;
+      font-size: 9px;
+      color: var(--ink-muted);
+    }
+    th.sorted .sort-indicator { color: var(--ink); }
+
+    table.data-table tbody tr {
+      border-bottom: 1px solid var(--rule);
+      cursor: pointer;
+      transition: background 0.1s;
+    }
+    table.data-table tbody tr:hover { background-color: var(--paper-tint) !important; }
+
+    table.data-table tbody tr.section-divider-row {
+      background: var(--paper-tint) !important;
+      cursor: default;
+    }
+    table.data-table tbody tr.section-divider-row td {
+      padding: 8px 10px;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink);
+      border-top: 2px solid var(--ink);
+      border-bottom: 1px solid var(--rule-strong);
+    }
+    table.data-table tbody tr.section-divider-row.first-divider td {
+      border-top: none;
+    }
+    .divider-count {
+      font-weight: 400;
+      color: var(--ink-muted);
+      margin-left: 8px;
+    }
+
+    table.data-table td {
+      padding: 8px 10px;
+      white-space: nowrap;
+      vertical-align: middle;
+    }
+
+    .col-num { text-align: right; font-family: var(--mono); font-variant-numeric: tabular-nums; }
+    .col-center { text-align: center; }
+
+    .row-split-edge {
+      background-color: rgba(20, 20, 19, 0.03);
+    }
+    .row-split-edge td:first-child {
+      background-image: linear-gradient(to bottom, var(--ncsu) 50%, var(--clt) 50%);
+      background-size: 3px 100%;
+      background-repeat: no-repeat;
+      background-position: left center;
+    }
+
+    .matchup-cell {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+    .rank-num {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      margin-right: 2px;
+    }
+    .team-name-bold { font-weight: 600; color: var(--ink); }
+    .vs-sep { color: var(--ink-muted); font-size: 11px; margin: 0 2px; }
+
+    .score-inline {
+      font-family: var(--mono);
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+    }
+    .score-win { color: var(--win); font-weight: 700; }
+    .score-loss { color: var(--loss); font-weight: 700; }
+    .score-muted { color: var(--ink-secondary); font-weight: 500; font-family: var(--mono); font-size: 11.5px; }
+    .score-bold { color: var(--ink); font-weight: 700; }
+
+    .live-badge {
+      color: var(--loss);
+      font-family: var(--mono);
+      font-weight: 700;
+      font-size: 10.5px;
+      letter-spacing: 0.03em;
+    }
+
+    /* Editorial Outlined Quad Tags */
+    .quad-tag {
+      display: inline-block;
+      font-family: var(--mono);
+      font-weight: 600;
+      font-size: 10.5px;
+      padding: 1px 5px;
+      border: 1px solid currentColor;
+      letter-spacing: 0.02em;
+    }
+    .q1 { color: #991B1B; background: rgba(153, 27, 27, 0.05); }
+    .q2 { color: #B45309; background: rgba(180, 83, 9, 0.05); }
+    .q3 { color: #0369A1; background: rgba(3, 105, 161, 0.05); }
+    .q4 { color: #78756E; background: transparent; }
+    .q-unknown { color: #A8A29E; border-style: dashed; }
+
+    .boundary-dot {
+      display: inline-block;
+      margin-left: 3px;
+      font-size: 9px;
+      font-weight: 800;
+      color: #B45309;
+      cursor: help;
+    }
+
+    .rel-tag {
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 2px 6px;
+      display: inline-block;
+    }
+    .rel-win { background: #ECFDF5; color: #166534; border: 1px solid #BBF7D0; }
+    .rel-loss { background: #FEF2F2; color: #991B1B; border: 1px solid #FECACA; }
+    .rel-future { background: var(--paper-tint); color: var(--ink-secondary); border: 1px solid var(--rule); }
+    .rel-rival { background: #F5F3FF; color: #5B21B6; border: 1px solid #DDD6FE; }
+    .rel-upset { background: #FFFBEB; color: #92400E; border: 1px solid #FDE68A; }
+    .rel-t25-loss { background: #FEF2F2; color: #991B1B; border: 1px solid #FCA5A5; }
+    .rel-tracked { background: var(--ink); color: var(--paper); }
+
+    .wl-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 18px;
+      height: 18px;
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 700;
+      margin-right: 5px;
+      flex-shrink: 0;
+      vertical-align: middle;
+    }
+    .wl-pill.w { color: var(--win); background: #F0FDF4; border: 1px solid #BBF7D0; }
+    .wl-pill.l { color: var(--loss); background: #FEF2F2; border: 1px solid #FECACA; }
+
+    .care-team {
+      font-weight: 700;
+      color: var(--ink);
+      border-bottom: 2px solid var(--accent);
+      padding-bottom: 1px;
+    }
+    .care-team.care-win { border-bottom-color: #15803D; }
+    .care-team.care-loss { border-bottom-color: #B91C1C; }
+    .care-team.care-future { border-bottom-color: #78756E; }
+    .care-team.care-rival { border-bottom-color: #6D28D9; }
+    .care-team.care-upset { border-bottom-color: #D97706; }
+    .non-care-team { color: var(--ink-secondary); }
+
+    .tv-cell { font-family: var(--mono); font-size: 10.5px; color: var(--ink-muted); }
+
+    .cal-link, .espn-link {
+      color: var(--ink-secondary);
+      text-decoration: none;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border: 1px solid var(--rule-strong);
+      background: var(--paper-card);
+      display: inline-block;
+      transition: all 0.12s;
+    }
+    .cal-link:hover, .espn-link:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+    .espn-link-primary { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+    .espn-link-primary:hover { background: #33322E; }
+
+    /* ================= EDITORIAL LIST VIEW ================= */
+    .list-group-header {
+      background: var(--paper-tint);
+      border-top: 2px solid var(--ink);
+      border-bottom: 1px solid var(--rule-strong);
+      padding: 8px 14px;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+    .list-group-header:first-child { border-top: none; }
+
+    .list-row {
+      display: grid;
+      grid-template-columns: 110px 1fr 120px 70px 145px 72px;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--rule);
+      cursor: pointer;
+    }
+    .list-row:hover { background: var(--paper-tint) !important; }
+
+    .loading-state {
+      padding: 36px 16px;
+      text-align: center;
+      color: var(--ink-muted);
+      font-family: var(--mono);
+      font-size: 12px;
+    }
+
+    /* ================= MODAL (BROADSHEET BOX SCORE) ================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 20, 19, 0.62);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 200;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal-box {
+      background: var(--paper);
+      border: 1px solid var(--ink);
+      max-width: 740px;
+      width: 100%;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.28);
+    }
+    .modal-header {
+      background: var(--ink);
+      color: var(--paper);
+      padding: 12px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-shrink: 0;
+    }
+    .modal-title {
+      font-family: var(--serif);
+      font-size: 20px;
+      font-weight: 400;
+    }
+    .modal-close {
+      background: transparent;
+      border: none;
+      color: #B8B4AC;
+      font-size: 22px;
+      cursor: pointer;
+      line-height: 1;
+    }
+    .modal-close:hover { color: #FFFFFF; }
+
+    .modal-body { padding: 18px; overflow-y: auto; }
+
+    .modal-scoreboard {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 16px;
+      background: var(--paper-card);
+      border: 1px solid var(--rule);
+      border-top: 2px solid var(--ink);
+      margin-bottom: 12px;
+    }
+    .modal-team {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      width: 38%;
+      text-align: center;
+    }
+    .modal-team-name { font-family: var(--serif); font-size: 17px; }
+    .modal-team-rec { font-family: var(--mono); font-size: 11px; color: var(--ink-muted); }
+    .modal-score-big {
+      font-family: var(--serif);
+      font-size: 34px;
+      line-height: 1.05;
+    }
+
+    .modal-meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--ink-secondary);
+      padding: 8px 12px;
+      background: var(--paper-tint);
+      border: 1px solid var(--rule);
+      margin-bottom: 14px;
+    }
+    .modal-meta-bar strong { color: var(--ink); }
+
+    .modal-sub-heading {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-secondary);
+      margin: 14px 0 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    table.mini-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11.5px;
+      background: var(--paper-card);
+      border: 1px solid var(--rule);
+      margin-bottom: 10px;
+    }
+    table.mini-table th {
+      background: var(--paper-tint);
+      padding: 6px 8px;
+      text-align: left;
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 600;
+      text-transform: uppercase;
+      color: var(--ink-secondary);
+      border-bottom: 1px solid var(--ink);
+    }
+    table.mini-table td {
+      padding: 6px 8px;
+      border-bottom: 1px solid var(--rule);
+      font-variant-numeric: tabular-nums;
+    }
+    table.mini-table th.num, table.mini-table td.num { text-align: right; font-family: var(--mono); }
+
+    .box-tabs {
+      display: inline-flex;
+      border: 1px solid var(--rule-strong);
+      background: var(--paper-card);
+    }
+    .box-tab {
+      border: none;
+      background: transparent;
+      color: var(--ink-secondary);
+      font-family: var(--mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 3px 9px;
+      cursor: pointer;
+    }
+    .box-tab.active { background: var(--ink); color: var(--paper); }
+
+    .modal-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-top: 12px;
+      margin-top: 12px;
+      border-top: 1px solid var(--rule);
+    }
+    .modal-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    /* ================= FOOTER ================= */
+    .footer {
+      margin-top: 32px;
+      padding-top: 12px;
+      border-top: 1px solid var(--rule);
+      font-family: var(--mono);
+      font-size: 10.5px;
+      color: var(--ink-muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    @media (max-width: 920px) {
+      .masthead { grid-template-columns: 1fr; text-align: center; }
+      .mast-right { align-items: center; }
+      .lead-grid { grid-template-columns: 1fr; }
+      .briefing-col { border-left: none; padding-left: 0; border-top: 1px solid var(--rule); padding-top: 20px; }
+      .rank-ledger { grid-template-columns: repeat(3, 1fr); row-gap: 14px; }
+      .quad-list { grid-template-columns: repeat(2, 1fr); }
+      .list-row { grid-template-columns: 85px 1fr 95px; }
+      .list-row .hide-sm { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- MASTHEAD -->
+  <div class="wrap" style="padding-bottom:0;">
+    <header class="masthead">
+      <div class="mast-meta" id="mastLeft">NC State Edition<br/>Vol. 2026–27</div>
+      <div class="mast-title">The Tobacco Road Ledger</div>
+      <div class="mast-right">
+        <button class="sync-btn" id="syncEspnBtn" title="Refresh live ESPN scores, standings, Top 25, ratings.json &amp; schedules.json">
+          <span class="sync-dot syncing" id="syncDot"></span>
+          <span id="syncText">Loading...</span>
+        </button>
+        <span id="mastRatingsMeta">Ratings: Warren Nolan &amp; BartTorvik</span>
+      </div>
+    </header>
+  </div>
+
+  <!-- STICKY EDITION SUB-BAR -->
+  <div class="subbar-sticky">
+    <div class="subbar">
+      <nav class="sub-nav" id="navTabs">
+        <button class="nav-tab active" data-tab="feed">Feed</button>
+        <button class="nav-tab" data-tab="schedule">Schedule</button>
+        <button class="nav-tab" data-tab="shared">Shared Opponents</button>
+        <button class="nav-tab" data-tab="standings">Standings</button>
+        <button class="nav-tab" data-tab="top25">Top 25</button>
+      </nav>
+      <div class="program-strip" role="group" aria-label="Tracked Program Switcher">
+        <button class="prog-btn active-ncsu" id="btnNcsu" data-team="NCSU">
+          <span class="dot" style="background:var(--ncsu)"></span>
+          <span id="pillNcsuText">NCSU · —</span>
+        </button>
+        <button class="prog-btn" id="btnClt" data-team="CLT">
+          <span class="dot" style="background:var(--clt)"></span>
+          <span id="pillCltText">CLT · —</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- BROADSHEET WIRE TICKER -->
+  <section class="wire-wrap" aria-label="Live Scoreboard Wire">
+    <div class="wire-inner" id="tickerStrip">
+      <div class="wire-label">NCAA<br/>WIRE</div>
+      <div style="display:flex;align-items:center;padding:0 16px;color:var(--ink-muted);font-family:var(--mono);font-size:11px;">Loading live schedules &amp; scores...</div>
+    </div>
+  </section>
+
+  <!-- MAIN CONTENT -->
+  <main class="wrap" style="padding-top:0;">
+    <div id="heroContainer"></div>
+    <div id="tabViewport">
+      <div class="panel"><div class="loading-state">Loading ./ratings.json, ./schedules.json, and live ESPN feeds...</div></div>
+    </div>
+
+    <footer class="footer">
+      <span id="dataSourceNote">Initializing live sync...</span>
+      <span>Order: Today (Live → Tip → Final) → Upcoming → Recent Results · Auto-refreshes every 60s when live.</span>
+    </footer>
+  </main>
+
+  <!-- GAME SUMMARY & BOX SCORE MODAL -->
+  <div class="modal-backdrop" id="gameModal">
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-header">
+        <div class="modal-title" id="modalTitle">Game Summary</div>
+        <button class="modal-close" id="modalCloseBtn" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+<script>
+/* ============================================================================
+   1. CONFIGURATION (ONLY STATIC CONFIG — ALL DATA IS LIVE)
+   ============================================================================ */
+const PRIMARY_COLORS = {
+  NCSU: {
+    code: 'NCSU', espnId: '152', name: 'NC State', full: 'NC State Wolfpack',
+    edition: 'NC State Edition', confFull: 'Atlantic Coast Conference', conf: 'ACC',
+    border: '#B91C1C', tint: 'rgba(185, 28, 28, 0.045)', hex: '#B91C1C',
+    rivals: [
+      { id: '150', name: 'Duke' },
+      { id: '153', name: 'North Carolina' },
+      { id: '154', name: 'Wake Forest' }
+    ],
+    sharedBenchmarks: [
+      { id: '150', name: 'Duke' },
+      { id: '153', name: 'North Carolina' },
+      { id: '154', name: 'Wake Forest' },
+      { id: '2429', name: 'Charlotte' }
+    ]
+  },
+  CLT: {
+    code: 'CLT', espnId: '2429', name: 'Charlotte', full: 'Charlotte 49ers',
+    edition: 'Charlotte Edition', confFull: 'American Athletic Conference', conf: 'AAC',
+    border: '#065F46', tint: 'rgba(6, 95, 70, 0.05)', hex: '#065F46',
+    rivals: [
+      { id: '2166', name: 'Davidson' },
+      { id: '151', name: 'East Carolina' },
+      { id: '2026', name: 'Appalachian State' },
+      { id: '235', name: 'Memphis' }
+    ],
+    sharedBenchmarks: [
+      { id: '152', name: 'NC State' },
+      { id: '235', name: 'Memphis' },
+      { id: '2724', name: 'Wichita State' },
+      { id: '2166', name: 'Davidson' }
+    ]
+  }
+};
+
+const ESPN_BASE = 'https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball';
+const ESPN_STANDINGS_URL = 'https://site.web.api.espn.com/apis/v2/sports/basketball/mens-college-basketball/standings';
+const QUICK_CONFS = ['ACC', 'AAC', 'SEC', 'Big 12', 'Big Ten', 'Big East'];
+
+/* ============================================================================
+   2. APPLICATION STATE (100% DYNAMIC)
+   ============================================================================ */
+const state = {
+  activeTeam: 'NCSU',
+  activeTab: 'feed',
+  viewMode: 'table',       // 'table' | 'list'
+  filter: 'all',           // 'all' | 'today' | 'live' | 'rivals' | 'q12' | 'upsets' | 'ours'
+  windowMode: '14d',       // '14d' | 'season'
+  bigOppCutoff: 100,       // 50 | 100 | 999
+  sortBy: 'matchday',      // 'matchday' | 'date' | 'quad' | 'net' | 'kp' | 'tvk'
+  sortDir: 'asc',
+  standingsConf: 'ACC',
+
+  ratings: {},
+  normIndex: {},
+  ratingsCount: 365,
+  ratingsMeta: '',
+  schedulesLoaded: false,
+  teamSchedules: { NCSU: [], CLT: [] },
+  allEventsById: new Map(),
+  oppMaps: { NCSU: new Map(), CLT: new Map() },
+  games: [],
+  standings: {},
+  standingsOrder: [],
+  top25: [],
+  profiles: {
+    NCSU: { record: '—', overallRec: '—', net: null, kp: null, tvk: null, bpi: null, sos: null, quads: { Q1: '0-0', Q2: '0-0', Q3: '0-0', Q4: '0-0' }, quadRaw: { 1: [0,0], 2: [0,0], 3: [0,0], 4: [0,0] }, quadNotes: { 1: '', 2: '', 3: '', 4: '' }, last6: [], streak: '—', nextGame: null },
+    CLT:  { record: '—', overallRec: '—', net: null, kp: null, tvk: null, bpi: null, sos: null, quads: { Q1: '0-0', Q2: '0-0', Q3: '0-0', Q4: '0-0' }, quadRaw: { 1: [0,0], 2: [0,0], 3: [0,0], 4: [0,0] }, quadNotes: { 1: '', 2: '', 3: '', 4: '' }, last6: [], streak: '—', nextGame: null }
+  },
+  summaryCache: {},
+  modalBoxTeamIdx: 0,
+  autoRefreshTimer: null,
+  loaded: false
+};
+
+/* ============================================================================
+   3. FUZZY TEAM NAME MATCHING & RATING LOOKUP
+   ============================================================================ */
+const CLIENT_ALIASES = {
+  'nc state': 'NC State',
+  'north carolina state': 'NC State',
+  'uconn': 'UConn',
+  'connecticut': 'UConn',
+  'miami': 'Miami',
+  'miami fl': 'Miami',
+  'pitt': 'Pittsburgh',
+  'st johns': "St. John's",
+  'saint johns': "St. John's",
+  'ole miss': 'Ole Miss',
+  'mississippi': 'Ole Miss',
+  'app state': 'Appalachian State',
+  'appalachian state': 'Appalachian State',
+  'etsu': 'ETSU',
+  'east tennessee state': 'ETSU',
+  'nc at': 'NC A&T',
+  'north carolina at': 'NC A&T',
+  'fgcu': 'FGCU',
+  'uic': 'UIC',
+  'fau': 'Florida Atlantic',
+  'usf': 'South Florida',
+  'unc': 'North Carolina',
+  'cal': 'California'
+};
+
+function normalizeKey(name) {
+  if (!name) return '';
+  return String(name)
+    .toLowerCase()
+    .trim()
+    .replace(/&/g, ' ')
+    .replace(/['’`.]/g, '')
+    .replace(/[^a-z0-9\s]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .replace(/\bcal st\b/g, 'cal state')
+    .replace(/\bst$/g, 'state')
+    .replace(/\bst\b/g, 'saint');
+}
+
+function lookupRating(teamName) {
+  if (!teamName) return { net: null, kp: null, tvk: null, bpi: null, sos: null };
+  if (state.ratings[teamName]) return state.ratings[teamName];
+
+  const k = normalizeKey(teamName);
+  if (state.normIndex[k] && state.ratings[state.normIndex[k]]) {
+    return state.ratings[state.normIndex[k]];
+  }
+  if (CLIENT_ALIASES[k] && state.ratings[CLIENT_ALIASES[k]]) {
+    return state.ratings[CLIENT_ALIASES[k]];
+  }
+  const stripped = normalizeKey(teamName.replace(/\([^)]*\)/g, ''));
+  if (state.normIndex[stripped] && state.ratings[state.normIndex[stripped]]) {
+    return state.ratings[state.normIndex[stripped]];
+  }
+  return { net: null, kp: null, tvk: null, bpi: null, sos: null };
+}
+
+/* ============================================================================
+   4. URL STATE & PURE HELPERS
+   ============================================================================ */
+function readUrlState() {
+  const params = new URLSearchParams(window.location.search);
+  const t = (params.get('team') || '').toUpperCase();
+  if (PRIMARY_COLORS[t]) {
+    state.activeTeam = t;
+    state.standingsConf = PRIMARY_COLORS[t].conf;
+  }
+  const tab = (params.get('tab') || '').toLowerCase();
+  if (['feed', 'schedule', 'shared', 'standings', 'top25'].includes(tab)) {
+    state.activeTab = tab;
+  }
+}
+
+function writeUrlState() {
+  try {
+    const url = new URL(window.location.href);
+    url.searchParams.set('team', state.activeTeam);
+    url.searchParams.set('tab', state.activeTab);
+    window.history.replaceState({}, '', url.toString());
+  } catch (_) {}
+}
+
+function logoImg(espnId, sizeClass = '') {
+  if (!espnId) return '';
+  return `<img class="team-logo ${sizeClass}" src="https://a.espncdn.com/i/teamlogos/ncaa/500/${espnId}.png" alt="" loading="lazy" onerror="this.style.display='none'" />`;
+}
+
+function getLocalTodayKey() {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+}
+
+function getDateKeyFromISO(iso) {
+  if (!iso) return '';
+  const d = new Date(iso);
+  if (isNaN(d.getTime())) return iso.slice(0, 10);
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+}
+
+function daysFromToday(iso) {
+  const d = new Date(iso);
+  if (isNaN(d.getTime())) return 999;
+  const now = new Date();
+  const a = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const b = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+  return Math.round((b - a) / 86400000);
+}
+
+function formatEspnDateParam(offsetDays) {
+  const d = new Date();
+  d.setDate(d.getDate() + offsetDays);
+  return `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}`;
+}
+
+function computeQuad(netRank, site) {
+  const r = Number(netRank);
+  if (!r || isNaN(r)) return null;
+  if (site === 'H') return r <= 30 ? 1 : (r <= 75 ? 2 : (r <= 160 ? 3 : 4));
+  if (site === 'N') return r <= 50 ? 1 : (r <= 100 ? 2 : (r <= 200 ? 3 : 4));
+  return r <= 75 ? 1 : (r <= 135 ? 2 : (r <= 240 ? 3 : 4));
+}
+
+function isNearQuadBoundary(netRank, site) {
+  const r = Number(netRank);
+  if (!r) return '';
+  const cutoffs = site === 'H' ? [30, 75, 160] : (site === 'N' ? [50, 100, 200] : [75, 135, 240]);
+  for (let i = 0; i < cutoffs.length; i++) {
+    if (Math.abs(r - cutoffs[i]) <= 5) {
+      return `Near Q${i + 1}/Q${i + 2} cutoff (NET #${r} vs #${cutoffs[i]} ${site} threshold)`;
+    }
+  }
+  return '';
+}
+
+function renderQuadBadge(quad, netRank, site) {
+  if (!quad) {
+    return `<span class="quad-tag q-unknown" title="No D1 NET/rating found (non-D1 or unranked)">Q?</span>`;
+  }
+  const tip = isNearQuadBoundary(netRank, site);
+  return `<span class="quad-tag q${quad}">Q${quad}</span>${tip ? `<span class="boundary-dot" title="${tip}">▲</span>` : ''}`;
+}
+
+function getTrackedCodesInGame(g) {
+  const codes = [];
+  if (g.awayId === '152') codes.push('NCSU');
+  if (g.awayId === '2429') codes.push('CLT');
+  if (g.homeId === '152' && !codes.includes('NCSU')) codes.push('NCSU');
+  if (g.homeId === '2429' && !codes.includes('CLT')) codes.push('CLT');
+  return codes;
+}
+
+function getRowHighlightAttrs(g) {
+  const tracked = getTrackedCodesInGame(g);
+  if (tracked.length === 2) return { className: 'row-split-edge', style: '' };
+  if (tracked.length === 1) {
+    const c = PRIMARY_COLORS[tracked[0]];
+    return { className: '', style: `box-shadow: inset 3px 0 0 0 ${c.border}; background-color: ${c.tint};` };
+  }
+  return { className: '', style: '' };
+}
+
+const SHORT_TEAM_MAP = {
+  'North Carolina': 'UNC',
+  'NC State': 'NC State',
+  'Wake Forest': 'Wake',
+  'Appalachian State': 'App St',
+  'Virginia Tech': 'Va Tech',
+  'Georgia Tech': 'Ga Tech',
+  'Florida State': 'FSU',
+  'Boston College': 'BC',
+  'South Florida': 'USF',
+  'Florida Atlantic': 'FAU',
+  'East Carolina': 'ECU',
+  'Wichita State': 'Wichita St',
+  'Mississippi State': 'Miss St',
+  'Michigan State': 'Mich St',
+  'Oklahoma State': 'Okla St',
+  'Kansas State': 'K-State',
+  'Arizona State': 'Ariz St',
+  'Northwestern': 'N\'western',
+  'South Carolina': 'S Carolina'
+};
+
+function shortTeamName(name) {
+  if (!name) return '';
+  if (SHORT_TEAM_MAP[name]) return SHORT_TEAM_MAP[name];
+  if (name.length <= 13) return name;
+  return name.slice(0, 12).trim() + '…';
+}
+
+function formatInlineScore(g, teamCode = state.activeTeam) {
+  if (g.state === 'upcoming') return `<span class="score-muted">${g.timeOrStatus}</span>`;
+  if (g.state === 'live') return `<span class="live-badge">● ${g.timeOrStatus}</span> <span class="score-inline">${g.awayScore}–${g.homeScore}</span>`;
+
+  const m = getGameMetrics(g, teamCode);
+  const awayWon = g.awayScore > g.homeScore;
+  const homeWon = g.homeScore > g.awayScore;
+  const awayTracked = g.awayId === '152' || g.awayId === '2429';
+  const homeTracked = g.homeId === '152' || g.homeId === '2429';
+
+  const awayClass = awayTracked ? (awayWon ? 'score-win' : 'score-loss') : (awayWon ? 'score-bold' : 'score-muted');
+  const homeClass = homeTracked ? (homeWon ? 'score-win' : 'score-loss') : (homeWon ? 'score-bold' : 'score-muted');
+
+  const leftArrow = awayWon ? `<span class="win-arrow">▶</span>` : '';
+  const rightArrow = homeWon ? `<span class="win-arrow">◀</span>` : '';
+
+  const wlChip = m.careOutcome
+    ? `<span class="wl-pill ${m.careOutcome === 'W' ? 'w' : 'l'}" title="${m.careOutcomeTitle || ''}">${m.careOutcome}</span>`
+    : '';
+
+  return `<span class="score-inline">${wlChip}${leftArrow}<span class="${awayClass}">${g.awayScore}</span><span class="score-muted">–</span><span class="${homeClass}">${g.homeScore}</span>${rightArrow}</span>`;
+}
+
+function renderMatchupCell(g, teamCode = state.activeTeam) {
+  const m = getGameMetrics(g, teamCode);
+  const careStyles = m.careStyleById || {};
+  const awayCare = careStyles[g.awayId];
+  const homeCare = careStyles[g.homeId];
+
+  const awayCls = awayCare ? `care-team care-${awayCare}` : 'non-care-team';
+  const homeCls = homeCare ? `care-team care-${homeCare}` : 'non-care-team';
+
+  return `
+    <div class="matchup-cell">
+      ${logoImg(g.awayId, 'team-logo-sm')}
+      <span class="${awayCls}">${g.awayRank ? `<span class="rank-num">#${g.awayRank}</span>` : ''}${g.away}</span>
+      <span class="vs-sep">${g.neutral ? 'vs.' : '@'}</span>
+      ${logoImg(g.homeId, 'team-logo-sm')}
+      <span class="${homeCls}">${g.homeRank ? `<span class="rank-num">#${g.homeRank}</span>` : ''}${g.home}</span>
+    </div>
+  `;
+}
+
+function buildGoogleCalendarUrl(g) {
+  const start = new Date(g.dateISO);
+  const end = new Date(start.getTime() + 2 * 60 * 60 * 1000);
+  const fmt = (d) => d.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
+  const params = new URLSearchParams({
+    action: 'TEMPLATE',
+    text: `${g.away} ${g.site === 'N' ? 'vs.' : 'at'} ${g.home} (NCAA Men's Basketball)`,
+    dates: `${fmt(start)}/${fmt(end)}`,
+    details: `TV: ${g.tv || 'TBD'} | ${g.quad ? 'Quad ' + g.quad : ''} | ESPN: https://www.espn.com/mens-college-basketball/game/_/gameId/${g.espnEventId}`,
+    location: g.venue || ''
+  });
+  return `https://calendar.google.com/calendar/render?${params.toString()}`;
+}
+
+function getRelationBadge(g, teamCode) {
+  const m = getGameMetrics(g, teamCode);
+  const tracked = getTrackedCodesInGame(g);
+  const tip = m.careSummaryTitle || '';
+
+  if (tracked.length === 2) return `<span class="rel-tag rel-tracked" title="${tip}">NCSU vs CLT</span>`;
+  if (tracked.includes(teamCode)) return `<span class="rel-tag rel-tracked" title="${tip}">${teamCode}</span>`;
+
+  if (g.upset) {
+    const cls = (g.isTop25Loss && !g.isTrueUpset) ? 'rel-t25-loss' : 'rel-upset';
+    return `<span class="rel-tag ${cls}" title="${tip}">${g.upsetLabel || 'Upset Alert'}</span>`;
+  }
+
+  if (tracked.length === 1) return `<span class="rel-tag rel-tracked" title="${tip}">${tracked[0]}</span>`;
+
+  const focalShort = shortTeamName(m.focalName || '');
+  const rel = m.focalRel || g.relByTeam?.[teamCode] || 'Future Opponent';
+  if (rel === 'Past Victory') return `<span class="rel-tag rel-win" title="${tip}">Beat · ${focalShort}</span>`;
+  if (rel === 'Past Loss') return `<span class="rel-tag rel-loss" title="${tip}">Lost · ${focalShort}</span>`;
+  if (rel === 'Rival') return `<span class="rel-tag rel-rival" title="${tip}">Rival · ${focalShort}</span>`;
+  return `<span class="rel-tag rel-future" title="${tip}">Future · ${focalShort}</span>`;
+}
+
+function parseScoreVal(scoreObj) {
+  if (scoreObj === null || scoreObj === undefined) return null;
+  if (typeof scoreObj === 'object') {
+    const v = scoreObj.value ?? scoreObj.displayValue;
+    return v !== undefined && v !== '' ? Number(v) : null;
+  }
+  return scoreObj !== '' ? Number(scoreObj) : null;
+}
+
+/* ============================================================================
+   5. DATA NORMALIZATION & ENRICHMENT
+   ============================================================================ */
+function fromCompactEvent(raw) {
+  const dt = new Date(raw.dateISO);
+  const dateLabel = dt.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+  const timeOrStatus = raw.state === 'upcoming'
+    ? dt.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' })
+    : (raw.statusDetail || 'Final');
+
+  return {
+    id: String(raw.id),
+    espnEventId: String(raw.id),
+    dateISO: raw.dateISO,
+    dateLabel,
+    timeOrStatus,
+    state: raw.state,
+    away: raw.away.name, awayCode: raw.away.code, awayId: String(raw.away.id), awayRank: raw.away.rank, awayScore: raw.away.score,
+    home: raw.home.name, homeCode: raw.home.code, homeId: String(raw.home.id), homeRank: raw.home.rank, homeScore: raw.home.score,
+    neutral: Boolean(raw.neutral),
+    site: raw.neutral ? 'N' : 'H',
+    venue: raw.venue || 'TBD',
+    tv: raw.tv || '',
+    espnNote: raw.note || ''
+  };
+}
+
+function fromRawEspnEvent(ev) {
+  const comp = ev.competitions && ev.competitions[0];
+  if (!comp || !comp.competitors || comp.competitors.length < 2) return null;
+  const home = comp.competitors.find(c => c.homeAway === 'home') || comp.competitors[0];
+  const away = comp.competitors.find(c => c.homeAway === 'away') || comp.competitors[1];
+
+  const homeId = String(home.team?.id || '');
+  const awayId = String(away.team?.id || '');
+  const homeName = home.team?.shortDisplayName || home.team?.displayName || 'Home';
+  const awayName = away.team?.shortDisplayName || away.team?.displayName || 'Away';
+
+  const stType = comp.status?.type?.state || ev.status?.type?.state || 'pre';
+  const gameState = stType === 'in' ? 'live' : (stType === 'post' ? 'final' : 'upcoming');
+  const dt = new Date(ev.date);
+  const dateLabel = dt.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+  const timeOrStatus = gameState === 'upcoming'
+    ? dt.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' })
+    : (comp.status?.type?.shortDetail || ev.status?.type?.shortDetail || 'Final');
+
+  const venueParts = [comp.venue?.fullName, comp.venue?.address?.city, comp.venue?.address?.state].filter(Boolean);
+  const tv = comp.broadcasts?.[0]?.names?.[0] || comp.broadcasts?.[0]?.media?.shortName || comp.geoBroadcasts?.[0]?.media?.shortName || '';
+
+  return {
+    id: String(ev.id),
+    espnEventId: String(ev.id),
+    dateISO: ev.date,
+    dateLabel,
+    timeOrStatus,
+    state: gameState,
+    away: awayName,
+    awayCode: awayId === '152' ? 'NCSU' : (awayId === '2429' ? 'CLT' : (away.team?.abbreviation || awayName.slice(0, 4).toUpperCase())),
+    awayId,
+    awayRank: (away.curatedRank?.current && away.curatedRank.current <= 25) ? away.curatedRank.current : null,
+    awayScore: gameState === 'upcoming' ? null : parseScoreVal(away.score),
+    home: homeName,
+    homeCode: homeId === '152' ? 'NCSU' : (homeId === '2429' ? 'CLT' : (home.team?.abbreviation || homeName.slice(0, 4).toUpperCase())),
+    homeId,
+    homeRank: (home.curatedRank?.current && home.curatedRank.current <= 25) ? home.curatedRank.current : null,
+    homeScore: gameState === 'upcoming' ? null : parseScoreVal(home.score),
+    neutral: Boolean(comp.neutralSite),
+    site: comp.neutralSite ? 'N' : 'H',
+    venue: venueParts.join(', ') || 'TBD',
+    tv,
+    espnNote: comp.notes?.[0]?.headline || ''
+  };
+}
+
+function rebuildDerivedModel() {
+  const all = Array.from(state.allEventsById.values());
+
+  state.teamSchedules.NCSU = all.filter(g => g.homeId === '152' || g.awayId === '152');
+  state.teamSchedules.CLT = all.filter(g => g.homeId === '2429' || g.awayId === '2429');
+
+  ['NCSU', 'CLT'].forEach(code => {
+    const m = new Map();
+    const tid = PRIMARY_COLORS[code].espnId;
+    state.teamSchedules[code].forEach(g => {
+      const isHome = g.homeId === tid;
+      const oppId = isHome ? g.awayId : g.homeId;
+      let rel = 'Future Opponent';
+      if (g.state === 'final' && g.homeScore !== null && g.awayScore !== null) {
+        const won = isHome ? (g.homeScore > g.awayScore) : (g.awayScore > g.homeScore);
+        rel = won ? 'Past Victory' : 'Past Loss';
+      }
+      if (oppId) m.set(oppId, rel);
+    });
+    state.oppMaps[code] = m;
+  });
+
+  const REL_PRIORITY = {
+    'Our Game': 0,
+    'Past Victory': 1,
+    'Past Loss': 2,
+    'Future Opponent': 3,
+    'Rival': 4,
+    'Top 25 Upset': 5,
+    'Top 25 Loss': 5
+  };
+  const REL_STYLE = {
+    'Our Game': 'our',
+    'Past Victory': 'win',
+    'Past Loss': 'loss',
+    'Future Opponent': 'future',
+    'Rival': 'rival',
+    'Top 25 Upset': 'upset',
+    'Top 25 Loss': 'upset'
+  };
+
+  const enriched = [];
+  all.forEach(base => {
+    const g = { ...base };
+    const hR = lookupRating(g.home);
+    const aR = lookupRating(g.away);
+    const hRank = hR.net || hR.kp || hR.tvk;
+    const aRank = aR.net || aR.kp || aR.tvk;
+
+    const forTeams = [];
+    const isRivalFor = [];
+    const relByTeam = {};
+
+    ['NCSU', 'CLT'].forEach(code => {
+      const cfg = PRIMARY_COLORS[code];
+      const rivalIds = new Set(cfg.rivals.map(r => r.id));
+      const isOur = g.homeId === cfg.espnId || g.awayId === cfg.espnId;
+      const isRival = rivalIds.has(g.homeId) || rivalIds.has(g.awayId);
+      const hOppRel = state.oppMaps[code].get(g.homeId);
+      const aOppRel = state.oppMaps[code].get(g.awayId);
+
+      if (isOur || isRival || hOppRel || aOppRel) {
+        forTeams.push(code);
+        if (isRival && !isOur) isRivalFor.push(code);
+        relByTeam[code] = isOur ? 'Our Game' : (hOppRel || aOppRel || 'Rival');
+      }
+    });
+
+    // Evaluate AP Top 25 losses (any ranked team losing/trailing, even to a higher-ranked team) & NET/KP upsets
+    let isUpset = false;
+    let isTop25Loss = false;
+    let isTrueUpset = false;
+    let upsetVictimId = null;
+    let upsetVictimName = null;
+    let upsetVictimRank = null;
+    let upsetLabel = '';
+
+    if (g.state !== 'upcoming' && g.homeScore !== null && g.awayScore !== null && g.homeScore !== g.awayScore) {
+      const awayLeading = g.awayScore > g.homeScore;
+      const loserId = awayLeading ? g.homeId : g.awayId;
+      const loserName = awayLeading ? g.home : g.away;
+      const loserRank = awayLeading ? g.homeRank : g.awayRank;
+      const winnerRank = awayLeading ? g.awayRank : g.homeRank;
+
+      if (loserRank) {
+        isTop25Loss = true;
+        isUpset = true;
+        isTrueUpset = (!winnerRank || winnerRank > loserRank);
+        upsetVictimId = loserId;
+        upsetVictimName = loserName;
+        upsetVictimRank = loserRank;
+        upsetLabel = isTrueUpset
+          ? `Upset: #${loserRank} ${shortTeamName(loserName)}`
+          : `T25 L: #${loserRank} ${shortTeamName(loserName)}`;
+        ['NCSU', 'CLT'].forEach(code => {
+          if (!forTeams.includes(code)) forTeams.push(code);
+          if (!relByTeam[code]) relByTeam[code] = isTrueUpset ? 'Top 25 Upset' : 'Top 25 Loss';
+        });
+      } else if (forTeams.length > 0 && hRank && aRank) {
+        const gap = awayLeading ? (aRank - hRank) : (hRank - aRank);
+        if (gap >= 45) {
+          isUpset = true;
+          isTrueUpset = true;
+          upsetVictimId = loserId;
+          upsetVictimName = loserName;
+          upsetLabel = `Upset: ${shortTeamName(loserName)}`;
+        }
+      }
+    }
+
+    if (forTeams.length === 0) return;
+
+    g.upset = isUpset;
+    g.isTop25Loss = isTop25Loss;
+    g.isTrueUpset = isTrueUpset;
+    g.upsetVictimId = upsetVictimId;
+    g.upsetVictimName = upsetVictimName;
+    g.upsetVictimRank = upsetVictimRank;
+    g.upsetLabel = upsetLabel;
+
+    const metricsByTeam = {};
+    ['NCSU', 'CLT'].forEach(code => {
+      const cfg = PRIMARY_COLORS[code];
+      const rivalIds = new Set(cfg.rivals.map(r => r.id));
+      const isOur = g.homeId === cfg.espnId || g.awayId === cfg.espnId;
+
+      const getSideRel = (tid) => {
+        if (tid === cfg.espnId) return 'Our Game';
+        const oppRel = state.oppMaps[code].get(tid);
+        if (oppRel) return oppRel;
+        if (rivalIds.has(tid)) return 'Rival';
+        if (isUpset && tid === upsetVictimId) return isTrueUpset ? 'Top 25 Upset' : 'Top 25 Loss';
+        return null;
+      };
+
+      const hSideRel = getSideRel(g.homeId);
+      const aSideRel = getSideRel(g.awayId);
+
+      const careStyleById = {};
+      const careNotes = [];
+      if (aSideRel) {
+        careStyleById[g.awayId] = (isUpset && !isOur && g.awayId === upsetVictimId) ? 'upset' : (REL_STYLE[aSideRel] || 'future');
+        careNotes.push(`${g.awayRank ? '#' + g.awayRank + ' ' : ''}${g.away} (${aSideRel})`);
+      }
+      if (hSideRel) {
+        careStyleById[g.homeId] = (isUpset && !isOur && g.homeId === upsetVictimId) ? 'upset' : (REL_STYLE[hSideRel] || 'future');
+        careNotes.push(`${g.homeRank ? '#' + g.homeRank + ' ' : ''}${g.home} (${hSideRel})`);
+      }
+      if (isUpset && !isOur && upsetVictimId && !careStyleById[upsetVictimId]) {
+        careStyleById[upsetVictimId] = 'upset';
+        careNotes.push(`${upsetVictimRank ? '#' + upsetVictimRank + ' ' : ''}${upsetVictimName} (${isTrueUpset ? 'Upset' : 'Top 25 Loss'})`);
+      }
+
+      let focalIsHome = true;
+      let focalRel = 'Future Opponent';
+
+      if (isOur) {
+        focalIsHome = (g.homeId === cfg.espnId);
+        focalRel = 'Our Game';
+      } else if (isUpset && upsetVictimId) {
+        focalIsHome = (g.homeId === upsetVictimId);
+        focalRel = isTrueUpset ? 'Top 25 Upset' : 'Top 25 Loss';
+      } else if (hSideRel && !aSideRel) {
+        focalIsHome = true;
+        focalRel = hSideRel;
+      } else if (aSideRel && !hSideRel) {
+        focalIsHome = false;
+        focalRel = aSideRel;
+      } else if (hSideRel && aSideRel) {
+        const hp = REL_PRIORITY[hSideRel] ?? 9;
+        const ap = REL_PRIORITY[aSideRel] ?? 9;
+        if (hp !== ap) {
+          focalIsHome = hp < ap;
+          focalRel = focalIsHome ? hSideRel : aSideRel;
+        } else {
+          focalIsHome = (hRank || 999) <= (aRank || 999);
+          focalRel = focalIsHome ? hSideRel : aSideRel;
+        }
+      } else {
+        focalIsHome = (hRank || 999) <= (aRank || 999);
+        focalRel = relByTeam[code] || 'Future Opponent';
+      }
+
+      const focalName = focalIsHome ? g.home : g.away;
+      const focalId = focalIsHome ? g.homeId : g.awayId;
+      const siteVal = g.neutral ? 'N' : (focalIsHome ? 'H' : 'A');
+      const oppR = focalIsHome ? aR : hR;
+      const oppRankedTop25 = focalIsHome ? Boolean(g.awayRank) : Boolean(g.homeRank);
+      const quadBasis = oppR.net || oppR.kp || oppR.tvk;
+      const quadVal = computeQuad(quadBasis, siteVal);
+
+      let careOutcome = null;
+      let careOutcomeTitle = '';
+      if (g.state === 'final' && g.homeScore !== null && g.awayScore !== null && g.homeScore !== g.awayScore) {
+        const focalWon = focalIsHome ? (g.homeScore > g.awayScore) : (g.awayScore > g.homeScore);
+        careOutcome = focalWon ? 'W' : 'L';
+        careOutcomeTitle = `${focalName} (${focalRel}): ${focalWon ? 'Won' : 'Lost'} ${g.awayScore}–${g.homeScore}`;
+      }
+
+      const hOppRel = state.oppMaps[code].get(g.homeId);
+      const aOppRel = state.oppMaps[code].get(g.awayId);
+
+      metricsByTeam[code] = {
+        site: siteVal,
+        net: oppR.net,
+        kp: oppR.kp,
+        tvk: oppR.tvk,
+        quad: quadVal,
+        oppRankedTop25,
+        focalId,
+        focalName,
+        focalRel,
+        contextOrder: REL_PRIORITY[focalRel] ?? 6,
+        careStyleById,
+        careSummaryTitle: careNotes.join(' · '),
+        careOutcome,
+        careOutcomeTitle,
+        hasPastVictory: hOppRel === 'Past Victory' || aOppRel === 'Past Victory',
+        hasPastLoss: hOppRel === 'Past Loss' || aOppRel === 'Past Loss',
+        hasFutureOpp: hOppRel === 'Future Opponent' || aOppRel === 'Future Opponent'
+      };
+    });
+
+    const defM = metricsByTeam[forTeams[0]] || metricsByTeam.NCSU;
+    g.metricsByTeam = metricsByTeam;
+    g.site = defM.site;
+    g.net = defM.net;
+    g.kp = defM.kp;
+    g.tvk = defM.tvk;
+    g.quad = defM.quad;
+    g.forTeams = forTeams;
+    g.isRivalFor = isRivalFor;
+    g.relByTeam = relByTeam;
+    g.bigOpp = Boolean((defM.quad && defM.quad <= 2) || defM.oppRankedTop25 || isTop25Loss);
+
+    enriched.push(g);
+  });
+
+  state.games = enriched;
+
+  ['NCSU', 'CLT'].forEach(code => {
+    const tid = PRIMARY_COLORS[code].espnId;
+    const ourGames = enriched
+      .filter(g => g.homeId === tid || g.awayId === tid)
+      .sort((a, b) => new Date(a.dateISO) - new Date(b.dateISO));
+
+    let w = 0, l = 0;
+    const qRec = { 1: [0, 0], 2: [0, 0], 3: [0, 0], 4: [0, 0] };
+    const qWins = { 1: [], 2: [], 3: [], 4: [] };
+    const qLosses = { 1: [], 2: [], 3: [], 4: [] };
+    const completed = [];
+
+    ourGames.forEach(g => {
+      if (g.state !== 'final' || g.homeScore === null || g.awayScore === null) return;
+      const isHome = g.homeId === tid;
+      const myScore = isHome ? g.homeScore : g.awayScore;
+      const oppScore = isHome ? g.awayScore : g.homeScore;
+      const oppName = isHome ? g.away : g.home;
+      const won = myScore > oppScore;
+      if (won) w++; else l++;
+
+      completed.push({ id: g.id, won, oppName, score: `${myScore}–${oppScore}`, dateLabel: g.dateLabel });
+
+      const q = g.metricsByTeam?.[code]?.quad ?? g.quad;
+      if (q && qRec[q]) {
+        if (won) { qRec[q][0]++; qWins[q].push(oppName); }
+        else { qRec[q][1]++; qLosses[q].push(oppName); }
+      }
+    });
+
+    const quadNotes = {};
+    [1, 2, 3, 4].forEach(q => {
+      if (qWins[q].length > 0 && qLosses[q].length > 0) {
+        quadNotes[q] = `W: ${qWins[q][0]} · L: ${qLosses[q][0]}`;
+      } else if (qWins[q].length > 0) {
+        quadNotes[q] = qWins[q].length > 2 ? `${qWins[q].length} wins (${qWins[q][0]}, ...)` : `W: ${qWins[q].join(', ')}`;
+      } else if (qLosses[q].length > 0) {
+        quadNotes[q] = `L: ${qLosses[q].slice(0, 2).join(', ')}`;
+      } else {
+        quadNotes[q] = 'No D1 games yet';
+      }
+    });
+
+    // Streak calculation
+    let streak = '—';
+    if (completed.length > 0) {
+      const lastRes = completed[completed.length - 1].won;
+      let cnt = 0;
+      for (let i = completed.length - 1; i >= 0; i--) {
+        if (completed[i].won === lastRes) cnt++; else break;
+      }
+      streak = `${lastRes ? 'W' : 'L'}${cnt}`;
+    }
+
+    // Next live or upcoming game
+    const nextGame = ourGames.find(g => g.state === 'live') || ourGames.find(g => g.state === 'upcoming') || null;
+
+    const r = lookupRating(PRIMARY_COLORS[code].name);
+    let confRec = '';
+    const stRow = (state.standings[PRIMARY_COLORS[code].conf] || []).find(x => x.espnId === tid);
+    if (stRow && stRow.conf) confRec = ` (${stRow.conf} ${PRIMARY_COLORS[code].conf})`;
+
+    state.profiles[code] = {
+      record: `${w}–${l}${confRec}`,
+      overallRec: `${w}–${l}`,
+      net: r.net, kp: r.kp, tvk: r.tvk, bpi: r.bpi ?? null, sos: r.sos,
+      quads: {
+        Q1: `${qRec[1][0]}–${qRec[1][1]}`,
+        Q2: `${qRec[2][0]}–${qRec[2][1]}`,
+        Q3: `${qRec[3][0]}–${qRec[3][1]}`,
+        Q4: `${qRec[4][0]}–${qRec[4][1]}`
+      },
+      quadRaw: qRec,
+      quadNotes,
+      last6: completed.slice(-6),
+      streak,
+      nextGame
+    };
+  });
+}
+
+/* ============================================================================
+   6. LIVE FETCHERS (./ratings.json, ./schedules.json, ESPN LIVE ENDPOINTS)
+   ============================================================================ */
+async function loadLocalRatings() {
+  try {
+    const res = await fetch('./ratings.json', { cache: 'no-store' });
+    if (!res.ok) return false;
+    const data = await res.json();
+    state.ratings = data.teams || {};
+    state.normIndex = data.normalized_index || {};
+    if (Object.keys(state.normIndex).length === 0) {
+      Object.keys(state.ratings).forEach(k => { state.normIndex[normalizeKey(k)] = k; });
+    }
+    const cnt = Object.keys(state.ratings).length;
+    state.ratingsCount = cnt || 365;
+    state.ratingsMeta = cnt > 0
+      ? `ratings.json (${cnt} D1 teams${data.updated_at ? ', ' + new Date(data.updated_at).toLocaleDateString() : ''})`
+      : 'ratings.json empty — run python3 update_data.py';
+    document.getElementById('mastRatingsMeta').textContent = cnt > 0
+      ? `Warren Nolan & BartTorvik · ${cnt} D1 Teams`
+      : 'ratings.json not loaded';
+    return cnt > 0;
+  } catch (_) {
+    state.ratingsMeta = 'ratings.json unavailable (serve via python3 -m http.server)';
+    return false;
+  }
+}
+
+async function loadLocalSchedules() {
+  try {
+    const res = await fetch('./schedules.json', { cache: 'no-store' });
+    if (!res.ok) return false;
+    const data = await res.json();
+    const events = data.events || [];
+    events.forEach(raw => {
+      const g = fromCompactEvent(raw);
+      state.allEventsById.set(g.id, g);
+    });
+    state.schedulesLoaded = events.length > 0;
+    return state.schedulesLoaded;
+  } catch (_) {
+    state.schedulesLoaded = false;
+    return false;
+  }
+}
+
+async function fetchLiveStandings() {
+  const res = await fetch(ESPN_STANDINGS_URL);
+  if (!res.ok) return;
+  const data = await res.json();
+  const map = {};
+  const allNames = [];
+
+  (data.children || []).forEach(conf => {
+    const rawName = conf.shortName || conf.abbreviation || conf.name || 'Other';
+    const key = rawName === 'American' ? 'AAC' : rawName;
+    const entries = conf.standings?.entries || [];
+    if (entries.length === 0) return;
+
+    const rows = entries.map(ent => {
+      const team = ent.team || {};
+      const tName = team.shortDisplayName || team.displayName || 'Team';
+      const tId = String(team.id || '');
+      const stats = {};
+      (ent.stats || []).forEach(s => { stats[s.name] = s.displayValue ?? s.value; });
+
+      const ovr = stats.overall || `${stats.wins ?? 0}-${stats.losses ?? 0}`;
+      const confRec = stats.vsConf || '0-0';
+      const streak = stats.streak || '—';
+      const winPct = Number(stats.winPercent || 0);
+      const parts = String(confRec).split('-').map(Number);
+      const confWinPct = (parts.length === 2 && (parts[0] + parts[1]) > 0) ? (parts[0] / (parts[0] + parts[1])) : -1;
+      const r = lookupRating(tName);
+
+      return {
+        espnId: tId,
+        code: tId === '152' ? 'NCSU' : (tId === '2429' ? 'CLT' : null),
+        team: tName, conf: confRec, ovr,
+        net: r.net, kp: r.kp, tvk: r.tvk,
+        streak, confWinPct, winPct
+      };
+    });
+
+    rows.sort((a, b) => (b.confWinPct - a.confWinPct) || (b.winPct - a.winPct));
+    map[key] = rows;
+    allNames.push(key);
+  });
+
+  state.standings = map;
+  const quickPresent = QUICK_CONFS.filter(c => map[c]);
+  const others = allNames.filter(c => !QUICK_CONFS.includes(c)).sort();
+  state.standingsOrder = [...quickPresent, ...others];
+}
+
+async function fetchLiveTop25() {
+  const res = await fetch(`${ESPN_BASE}/rankings`);
+  if (!res.ok) return;
+  const data = await res.json();
+  const ap = (data.rankings || []).find(r => (r.name || '').toLowerCase().includes('ap')) || data.rankings?.[0];
+  if (!ap || !ap.ranks) return;
+
+  state.top25 = ap.ranks.map(item => {
+    const tName = item.team?.nickname || item.team?.location || 'Team';
+    const r = lookupRating(tName);
+    return {
+      rank: item.current,
+      team: tName,
+      espnId: String(item.team?.id || ''),
+      rec: item.recordSummary || '—',
+      conf: item.team?.groups?.shortName || '—',
+      net: r.net, kp: r.kp, tvk: r.tvk,
+      trend: item.trend || '—'
+    };
+  });
+}
+
+async function fetchEspnTeamDirect(espnId) {
+  const res = await fetch(`${ESPN_BASE}/teams/${espnId}/schedule`);
+  if (!res.ok) return;
+  const data = await res.json();
+  (data.events || []).forEach(ev => {
+    const g = fromRawEspnEvent(ev);
+    if (g) state.allEventsById.set(g.id, g);
+  });
+}
+
+async function fetchAllLiveData() {
+  const dot = document.getElementById('syncDot');
+  const text = document.getElementById('syncText');
+  const note = document.getElementById('dataSourceNote');
+  dot.className = 'sync-dot syncing';
+  text.textContent = 'Syncing...';
+
+  await Promise.all([loadLocalRatings(), loadLocalSchedules()]);
+
+  try {
+    const sbOffsets = state.schedulesLoaded ? [-1, 0, 1] : [-3, -2, -1, 0, 1, 2, 3];
+    const teamFetches = state.schedulesLoaded
+      ? []
+      : ['152', '2429', '150', '153', '154', '2166', '151', '2026', '235', '2724'].map(fetchEspnTeamDirect);
+
+    const [,, ...sbResList] = await Promise.all([
+      fetchLiveStandings(),
+      fetchLiveTop25(),
+      ...sbOffsets.map(off => fetch(`${ESPN_BASE}/scoreboard?groups=50&limit=300&dates=${formatEspnDateParam(off)}`)),
+      ...teamFetches
+    ]);
+
+    for (const res of sbResList.slice(0, sbOffsets.length)) {
+      if (!res || !res.ok) continue;
+      const sb = await res.json();
+      (sb.events || []).forEach(ev => {
+        const g = fromRawEspnEvent(ev);
+        if (g) state.allEventsById.set(g.id, g);
+      });
+    }
+
+    rebuildDerivedModel();
+    state.loaded = true;
+
+    const hasLive = state.games.some(g => g.state === 'live');
+    if (state.autoRefreshTimer) clearInterval(state.autoRefreshTimer);
+    if (hasLive) state.autoRefreshTimer = setInterval(fetchAllLiveData, 60000);
+
+    const ts = new Date().toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+    const schedLabel = state.schedulesLoaded
+      ? `schedules.json (${state.allEventsById.size} games)`
+      : `ESPN live fallback (${state.allEventsById.size} games)`;
+    note.textContent = `Synced @ ${ts} · ${schedLabel} · ${state.ratingsMeta}${hasLive ? ' · Auto-refresh ON (60s)' : ''}`;
+    dot.className = 'sync-dot';
+    text.textContent = 'Sync Live';
+    renderAll();
+  } catch (err) {
+    dot.className = 'sync-dot error';
+    text.textContent = 'Retry Sync';
+    note.textContent = `Live sync error (${err.message}).`;
+  }
+}
+
+/* ============================================================================
+   7. TODAY-FIRST MATCHDAY PRIORITY SORTING & FILTERING
+   ============================================================================ */
+function getBucket(g) {
+  const today = getLocalTodayKey();
+  const gDay = getDateKeyFromISO(g.dateISO);
+  if (g.state === 'live' || gDay === today) return 0;
+  if (g.state === 'upcoming' && gDay > today) return 1;
+  return 2;
+}
+
+function compareMatchdayPriority(a, b, activeTeam) {
+  const ba = getBucket(a);
+  const bb = getBucket(b);
+  if (ba !== bb) return ba - bb;
+
+  const activeId = PRIMARY_COLORS[activeTeam].espnId;
+
+  if (ba === 0) {
+    const aLive = a.state === 'live' ? 0 : 1;
+    const bLive = b.state === 'live' ? 0 : 1;
+    if (aLive !== bLive) return aLive - bLive;
+
+    const aOurs = (a.awayId === activeId || a.homeId === activeId) ? 0 : 1;
+    const bOurs = (b.awayId === activeId || b.homeId === activeId) ? 0 : 1;
+    if (aOurs !== bOurs) return aOurs - bOurs;
+
+    const aSt = a.state === 'upcoming' ? 0 : 1;
+    const bSt = b.state === 'upcoming' ? 0 : 1;
+    if (aSt !== bSt) return aSt - bSt;
+
+    const aPri = a.upset ? 0 : (a.quad || 5);
+    const bPri = b.upset ? 0 : (b.quad || 5);
+    if (aPri !== bPri) return aPri - bPri;
+
+    return new Date(a.dateISO) - new Date(b.dateISO);
+  }
+
+  const da = getDateKeyFromISO(a.dateISO);
+  const db = getDateKeyFromISO(b.dateISO);
+  if (ba === 1) {
+    if (da !== db) return da < db ? -1 : 1;
+  } else {
+    if (da !== db) return da > db ? -1 : 1;
+  }
+
+  const aOurs = (a.awayId === activeId || a.homeId === activeId) ? 0 : 1;
+  const bOurs = (b.awayId === activeId || b.homeId === activeId) ? 0 : 1;
+  if (aOurs !== bOurs) return aOurs - bOurs;
+
+  return new Date(a.dateISO) - new Date(b.dateISO);
+}
+
+function getGameMetrics(g, teamCode = state.activeTeam) {
+  return g.metricsByTeam?.[teamCode] || { site: g.site, net: g.net, kp: g.kp, tvk: g.tvk, quad: g.quad, oppRankedTop25: false };
+}
+
+function getFilteredGames() {
+  const team = state.activeTeam;
+  const activeId = PRIMARY_COLORS[team].espnId;
+  const today = getLocalTodayKey();
+
+  let list = state.games.filter(g => {
+    const isOurGame = g.awayId === activeId || g.homeId === activeId;
+    if (!isOurGame && !g.forTeams.includes(team)) return false;
+
+    const m = getGameMetrics(g, team);
+    const isRival = g.isRivalFor && g.isRivalFor.includes(team);
+    const isToday = getDateKeyFromISO(g.dateISO) === today || g.state === 'live';
+    const bypassCutoffFilter = ['rivals', 'beaten', 'future', 'lost'].includes(state.filter);
+
+    if (state.windowMode === '14d' && state.filter !== 'ours') {
+      const diff = daysFromToday(g.dateISO);
+      if (Math.abs(diff) > 7 && g.state !== 'live') return false;
+    }
+
+    if (!isOurGame && !g.upset && g.state !== 'live' && !bypassCutoffFilter && state.bigOppCutoff < 999) {
+      const isFuture = g.state === 'upcoming';
+      if (isFuture) {
+        if (!m.quad || m.quad > 2) return false;
+      } else {
+        const rank = m.net || m.kp || m.tvk || 999;
+        if (rank > state.bigOppCutoff && !m.oppRankedTop25) return false;
+      }
+    }
+
+    if (state.filter === 'today') return isToday;
+    if (state.filter === 'live') return g.state === 'live';
+    if (state.filter === 'ours') return isOurGame;
+    if (state.filter === 'beaten') return m.hasPastVictory && !isOurGame;
+    if (state.filter === 'future') return m.hasFutureOpp && !isOurGame;
+    if (state.filter === 'lost') return m.hasPastLoss && !isOurGame;
+    if (state.filter === 'rivals') return isRival;
+    if (state.filter === 'q12') return m.quad === 1 || m.quad === 2;
+    if (state.filter === 'upsets') return g.upset;
+    return true;
+  });
+
+  if (state.sortBy === 'matchday') {
+    list.sort((a, b) => compareMatchdayPriority(a, b, team));
+  } else {
+    const dir = state.sortDir === 'asc' ? 1 : -1;
+    list.sort((a, b) => {
+      const ma = getGameMetrics(a, team);
+      const mb = getGameMetrics(b, team);
+      if (state.sortBy === 'date') return (new Date(a.dateISO) - new Date(b.dateISO)) * dir;
+      if (state.sortBy === 'quad') return ((ma.quad || 9) - (mb.quad || 9)) * dir || compareMatchdayPriority(a, b, team);
+      if (state.sortBy === 'net') return ((ma.net || 999) - (mb.net || 999)) * dir;
+      if (state.sortBy === 'kp') return ((ma.kp || 999) - (mb.kp || 999)) * dir;
+      if (state.sortBy === 'tvk') return ((ma.tvk || 999) - (mb.tvk || 999)) * dir;
+      if (state.sortBy === 'context') return ((ma.contextOrder ?? 9) - (mb.contextOrder ?? 9)) * dir || compareMatchdayPriority(a, b, team);
+      return 0;
+    });
+  }
+
+  return list;
+}
+
+function toggleSort(col) {
+  if (state.sortBy === col) {
+    state.sortDir = state.sortDir === 'asc' ? 'desc' : 'asc';
+  } else {
+    state.sortBy = col;
+    state.sortDir = (col === 'quad' || col === 'net' || col === 'kp' || col === 'tvk' || col === 'context') ? 'asc' : 'desc';
+  }
+  renderViewport();
+}
+
+function sortArrow(col) {
+  if (state.sortBy !== col) return `<span class="sort-indicator">⇅</span>`;
+  return `<span class="sort-indicator">${state.sortDir === 'asc' ? '▲' : '▼'}</span>`;
+}
+
+/* ============================================================================
+   8. RENDER FUNCTIONS (EDITORIAL BROADSHEET)
+   ============================================================================ */
+function renderTopChrome() {
+  const cfg = PRIMARY_COLORS[state.activeTeam];
+  document.documentElement.style.setProperty('--accent', cfg.hex);
+
+  const todayStr = new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+  document.getElementById('mastLeft').innerHTML = `${cfg.edition}<br/>Vol. 2026–27 · ${todayStr}`;
+
+  const ncsuP = state.profiles.NCSU;
+  const cltP = state.profiles.CLT;
+  document.getElementById('pillNcsuText').innerHTML = `NCSU <strong>${ncsuP.overallRec}</strong>${ncsuP.net ? ` · NET #${ncsuP.net}` : ''}`;
+  document.getElementById('pillCltText').innerHTML = `CLT <strong>${cltP.overallRec}</strong>${cltP.net ? ` · NET #${cltP.net}` : ''}`;
+
+  document.getElementById('btnNcsu').className = 'prog-btn' + (state.activeTeam === 'NCSU' ? ' active-ncsu' : '');
+  document.getElementById('btnClt').className = 'prog-btn' + (state.activeTeam === 'CLT' ? ' active-clt' : '');
+
+  document.querySelectorAll('.nav-tab').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.tab === state.activeTab);
+  });
+}
+
+function renderTicker() {
+  const el = document.getElementById('tickerStrip');
+  const team = state.activeTeam;
+  const activeId = PRIMARY_COLORS[team].espnId;
+  const tickerGames = state.games
+    .filter(g => g.forTeams.includes(team) || g.awayId === activeId || g.homeId === activeId)
+    .sort((a, b) => compareMatchdayPriority(a, b, team))
+    .slice(0, 14);
+
+  let html = `<div class="wire-label">NCAA<br/>WIRE</div>`;
+  if (tickerGames.length === 0) {
+    html += `<div style="display:flex;align-items:center;padding:0 16px;color:var(--ink-muted);font-family:var(--mono);font-size:11px;">No games loaded yet.</div>`;
+    el.innerHTML = html;
+    return;
+  }
+
+  tickerGames.forEach(g => {
+    const tracked = getTrackedCodesInGame(g);
+    let edgeStyle = '';
+    if (tracked.length === 2) edgeStyle = `border-top: 2px solid var(--ncsu); background: rgba(20,20,19,0.02);`;
+    else if (tracked.length === 1) edgeStyle = `border-top: 2px solid ${PRIMARY_COLORS[tracked[0]].border}; background: ${PRIMARY_COLORS[tracked[0]].tint};`;
+
+    const isFinal = g.state === 'final';
+    const isLive = g.state === 'live';
+    const awayWon = isFinal && g.awayScore > g.homeScore;
+    const homeWon = isFinal && g.homeScore > g.awayScore;
+    const awayTracked = g.awayId === '152' || g.awayId === '2429';
+    const homeTracked = g.homeId === '152' || g.homeId === '2429';
+
+    const fmtScore = (score, won, isTracked) => {
+      if (score === null || score === undefined) return '';
+      const arrow = (isFinal && won) ? `<span class="win-arrow">◀</span>` : '';
+      if (isFinal && isTracked) return `<span class="ticker-score ${won ? 'tracked-win' : 'tracked-loss'}">${score}${arrow}</span>`;
+      if (isFinal && won) return `<span class="ticker-score winner">${score}${arrow}</span>`;
+      return `<span class="ticker-score">${score}</span>`;
+    };
+
+    html += `
+      <div class="ticker-card" style="${edgeStyle}" onclick="openModal('${g.id}')">
+        <div class="ticker-meta ${isLive ? 'live' : ''}">
+          <span>${isLive ? '● ' + g.timeOrStatus : (isFinal ? 'FINAL · ' + g.dateLabel : g.dateLabel + ' · ' + g.timeOrStatus)}</span>
+          <span>${g.tv || ''}</span>
+        </div>
+        <div class="ticker-row">
+          <div class="ticker-team ${awayWon ? 'winner' : ''}">
+            ${logoImg(g.awayId, 'team-logo-sm')}
+            <span class="ticker-team-name">${g.awayRank ? `<span class="rank-num">${g.awayRank}</span>` : ''}${g.awayCode}</span>
+          </div>
+          ${fmtScore(g.awayScore, awayWon, awayTracked)}
+        </div>
+        <div class="ticker-row">
+          <div class="ticker-team ${homeWon ? 'winner' : ''}">
+            ${logoImg(g.homeId, 'team-logo-sm')}
+            <span class="ticker-team-name">${g.homeRank ? `<span class="rank-num">${g.homeRank}</span>` : ''}${g.homeCode}</span>
+          </div>
+          ${fmtScore(g.homeScore, homeWon, homeTracked)}
+        </div>
+      </div>
+    `;
+  });
+
+  el.innerHTML = html;
+}
+
+function renderHeroSection() {
+  const container = document.getElementById('heroContainer');
+  const cfg = PRIMARY_COLORS[state.activeTeam];
+  const prof = state.profiles[state.activeTeam];
+  const otherCode = state.activeTeam === 'NCSU' ? 'CLT' : 'NCSU';
+  const otherCfg = PRIMARY_COLORS[otherCode];
+  const otherProf = state.profiles[otherCode];
+
+  // On non-Feed tabs, show a crisp compact editorial banner so the table sits immediately above the fold
+  if (state.activeTab !== 'feed') {
+    container.innerHTML = `
+      <section class="compact-banner">
+        <div class="compact-banner-left">
+          ${logoImg(cfg.espnId, 'team-logo-lg')}
+          <h1>${cfg.full}</h1>
+          <span class="hero-rec">${prof.record}</span>
+        </div>
+        <div class="compact-metrics">
+          <span>NET <strong>${prof.net ? '#' + prof.net : '—'}</strong></span>
+          <span>KP <strong>${prof.kp ? '#' + prof.kp : '—'}</strong></span>
+          <span>TVK <strong>${prof.tvk ? '#' + prof.tvk : '—'}</strong></span>
+          <span>SOS <strong>${prof.sos ? '#' + prof.sos : '—'}</strong></span>
+          <span style="color:var(--rule-strong)">|</span>
+          <span>Q1 <strong>${prof.quads.Q1}</strong></span>
+          <span>Q2 <strong>${prof.quads.Q2}</strong></span>
+          <span>Q3 <strong>${prof.quads.Q3}</strong></span>
+          <span>Q4 <strong>${prof.quads.Q4}</strong></span>
+        </div>
+      </section>
+    `;
+    return;
+  }
+
+  // Full Editorial Broadsheet Lead Section on Feed tab
+  const pctStr = prof.net ? `Top ${Math.max(1, Math.round((prof.net / state.ratingsCount) * 100))}% D1` : 'NET Rank';
+
+  const quadBarsHtml = [1, 2, 3, 4].map(q => {
+    const [qw, ql] = prof.quadRaw[q] || [0, 0];
+    const total = qw + ql;
+    const pct = total > 0 ? Math.max(10, Math.round((qw / total) * 100)) : 0;
+    return `
+      <div class="quad-item q${q}-bar">
+        <div class="quad-head"><span class="quad-name">Quad ${q}</span><span class="quad-score">${qw}–${ql}</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div>
+        <div class="quad-note" title="${prof.quadNotes[q] || ''}">${prof.quadNotes[q] || 'No games yet'}</div>
+      </div>
+    `;
+  }).join('');
+
+  const formChipsHtml = prof.last6.length > 0
+    ? prof.last6.map(item => `
+        <span class="f-chip ${item.won ? 'w' : 'l'}" title="${item.dateLabel}: ${item.won ? 'W' : 'L'} vs ${item.oppName} (${item.score})" onclick="openModal('${item.id}')">${item.won ? 'W' : 'L'}</span>
+      `).join('')
+    : `<span class="mono" style="font-size:11px; color:var(--ink-muted)">No completed games</span>`;
+
+  // Next marquee fixture card
+  let nextCardHtml = `<div class="next-card"><div class="mono" style="color:var(--ink-muted)">No upcoming games scheduled.</div></div>`;
+  if (prof.nextGame) {
+    const ng = prof.nextGame;
+    const nm = getGameMetrics(ng, state.activeTeam);
+    const isHome = ng.homeId === cfg.espnId;
+    const opp = isHome ? ng.away : ng.home;
+    const oppRank = isHome ? ng.awayRank : ng.homeRank;
+    const sep = ng.neutral ? 'vs.' : (isHome ? 'vs.' : 'at');
+    const siteLabel = nm.site === 'H' ? 'Home' : (nm.site === 'N' ? 'Neutral' : 'Away');
+    nextCardHtml = `
+      <div class="next-card" onclick="openModal('${ng.id}')">
+        <div class="mono" style="font-size:10.5px; color:${ng.state === 'live' ? 'var(--loss)' : 'var(--ink-muted)'}; text-transform:uppercase; letter-spacing:0.06em;">
+          ${ng.state === 'live' ? '● LIVE · ' + ng.timeOrStatus : `${ng.dateLabel} · ${ng.timeOrStatus}`}${ng.tv ? ' · ' + ng.tv : ''}
+        </div>
+        <div class="next-matchup">${cfg.name} ${sep} ${oppRank ? '#' + oppRank + ' ' : ''}${opp}</div>
+        <div class="next-details">
+          <div>Venue: ${ng.venue} (${siteLabel})</div>
+          <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:6px; margin-top:2px;">
+            <span>${renderQuadBadge(nm.quad, nm.net, nm.site)} · NET ${nm.net ? '#' + nm.net : '—'} · KP ${nm.kp ? '#' + nm.kp : '—'} · TVK ${nm.tvk ? '#' + nm.tvk : '—'}</span>
+            ${ng.state === 'upcoming' ? `<a class="cal-link" href="${buildGoogleCalendarUrl(ng)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">+ Cal</a>` : ''}
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  // Secondary program digest
+  let otherNextStr = 'No upcoming game';
+  if (otherProf.nextGame) {
+    const ong = otherProf.nextGame;
+    const oHome = ong.homeId === otherCfg.espnId;
+    const oOpp = oHome ? ong.away : ong.home;
+    const oSep = ong.neutral ? 'vs.' : (oHome ? 'vs.' : '@');
+    otherNextStr = `Next: ${ong.dateLabel} ${oSep} ${oOpp} (${ong.timeOrStatus}${ong.tv ? ' · ' + ong.tv : ''})`;
+  }
+
+  container.innerHTML = `
+    <section class="lead-grid">
+      <div>
+        <div class="kicker">Primary Resume Briefing · ${cfg.confFull}</div>
+        <div class="team-hero-head">
+          <div class="team-hero-title-group">
+            ${logoImg(cfg.espnId, 'team-logo-lg')}
+            <h1>${cfg.full}</h1>
+          </div>
+          <div class="hero-rec">${prof.record}</div>
+        </div>
+
+        <div class="rank-ledger">
+          <div class="rank-cell">
+            <div class="rank-label">NCAA NET</div>
+            <div class="rank-val">${prof.net ? '#' + prof.net : '—'}</div>
+            <div class="rank-sub">${pctStr}</div>
+          </div>
+          <div class="rank-cell">
+            <div class="rank-label">KenPom</div>
+            <div class="rank-val">${prof.kp ? '#' + prof.kp : '—'}</div>
+            <div class="rank-sub">KP Rank</div>
+          </div>
+          <div class="rank-cell">
+            <div class="rank-label">Torvik</div>
+            <div class="rank-val">${prof.tvk ? '#' + prof.tvk : '—'}</div>
+            <div class="rank-sub">T-Rank</div>
+          </div>
+          <div class="rank-cell">
+            <div class="rank-label">ESPN BPI</div>
+            <div class="rank-val">${prof.bpi ? '#' + prof.bpi : '—'}</div>
+            <div class="rank-sub">Predictive</div>
+          </div>
+          <div class="rank-cell">
+            <div class="rank-label">SOS</div>
+            <div class="rank-val">${prof.sos ? '#' + prof.sos : '—'}</div>
+            <div class="rank-sub">Schedule</div>
+          </div>
+        </div>
+
+        <div class="quad-section-title">Tournament Quadrant Profile (D1 Games)</div>
+        <div class="quad-list">${quadBarsHtml}</div>
+
+        <div class="form-strip">
+          <span class="form-label">Last 6 Games (Newest Right)</span>
+          <div class="form-chips">${formChipsHtml}</div>
+          <span class="mono" style="font-size:11px; color:var(--ink-secondary);">Streak: <strong>${prof.streak}</strong></span>
+        </div>
+      </div>
+
+      <aside class="briefing-col">
+        <div>
+          <div class="kicker">Next Marquee Fixture</div>
+          ${nextCardHtml}
+        </div>
+
+        <div class="secondary-digest" style="border-top-color:${otherCfg.hex};">
+          <div class="kicker" style="color:${otherCfg.hex};">Secondary Program Snapshot · ${otherCfg.conf}</div>
+          <div class="secondary-digest-head">
+            <h3>${otherCfg.full}</h3>
+            <span class="mono" style="font-size:13px; font-weight:600;">${otherProf.record}</span>
+          </div>
+          <div class="secondary-stats">
+            NET ${otherProf.net ? '#' + otherProf.net : '—'} · KP ${otherProf.kp ? '#' + otherProf.kp : '—'} · TVK ${otherProf.tvk ? '#' + otherProf.tvk : '—'} · SOS ${otherProf.sos ? '#' + otherProf.sos : '—'}
+          </div>
+          <div style="font-size:12px; color:var(--ink-secondary); margin-bottom:8px;">
+            D1 Quads: <span class="mono">Q1 ${otherProf.quads.Q1} · Q2 ${otherProf.quads.Q2} · Q3 ${otherProf.quads.Q3} · Q4 ${otherProf.quads.Q4}</span> · Streak: <strong class="mono">${otherProf.streak}</strong>
+          </div>
+          <div class="mono" style="font-size:11px; color:var(--ink-muted);">${otherNextStr}</div>
+          <button class="switch-link" onclick="switchTeam('${otherCode}')">Switch to ${otherCfg.name} Edition →</button>
+        </div>
+      </aside>
+    </section>
+  `;
+}
+
+function renderTableRowsWithDividers(games) {
+  if (!state.loaded) {
+    return `<tr><td colspan="11" class="loading-state">Loading live schedules &amp; ratings...</td></tr>`;
+  }
+  if (games.length === 0) {
+    return `<tr><td colspan="11" style="text-align:center; padding:24px; color:var(--ink-muted); font-family:var(--mono); font-size:12px;">No games match the current filter / window. <button class="clear-btn" onclick="resetFilters()">Reset</button></td></tr>`;
+  }
+
+  let html = '';
+  let lastBucket = null;
+  let dividerCount = 0;
+  const showBuckets = state.sortBy === 'matchday';
+  const bucketCounts = { 0: 0, 1: 0, 2: 0 };
+  games.forEach(g => { bucketCounts[getBucket(g)]++; });
+  const bucketLabels = {
+    0: "Today's Slate",
+    1: 'Upcoming Fixtures',
+    2: 'Recent Results'
+  };
+
+  games.forEach(g => {
+    const b = getBucket(g);
+    if (showBuckets && b !== lastBucket) {
+      lastBucket = b;
+      const firstCls = dividerCount === 0 ? ' first-divider' : '';
+      dividerCount++;
+      const cnt = bucketCounts[b];
+      html += `<tr class="section-divider-row${firstCls}"><td colspan="11">${bucketLabels[b]}<span class="divider-count">${cnt} ${cnt === 1 ? 'game' : 'games'}</span></td></tr>`;
+    }
+
+    const m = getGameMetrics(g, state.activeTeam);
+    const hl = getRowHighlightAttrs(g);
+
+    html += `
+      <tr class="${hl.className}" style="${hl.style}" onclick="openModal('${g.id}')">
+        <td class="mono" style="font-size:11.5px; color:var(--ink-secondary);">${g.dateLabel}</td>
+        <td>${formatInlineScore(g, state.activeTeam)}</td>
+        <td>${renderMatchupCell(g, state.activeTeam)}</td>
+        <td class="col-center mono" style="color:var(--ink-muted); font-size:11px;">${m.site}</td>
+        <td class="tv-cell">${g.tv || '—'}</td>
+        <td class="col-center">${renderQuadBadge(m.quad, m.net, m.site)}</td>
+        <td class="col-num">${m.net ?? '—'}</td>
+        <td class="col-num">${m.kp ?? '—'}</td>
+        <td class="col-num">${m.tvk ?? '—'}</td>
+        <td>${getRelationBadge(g, state.activeTeam)}</td>
+        <td class="col-center" onclick="event.stopPropagation()">
+          ${g.state === 'upcoming' ? `<a class="cal-link" href="${buildGoogleCalendarUrl(g)}" target="_blank" rel="noopener noreferrer">+ Cal</a>` : '<span style="color:var(--ink-muted);">—</span>'}
+        </td>
+      </tr>
+    `;
+  });
+
+  return html;
+}
+
+function renderFeedTab() {
+  const cfg = PRIMARY_COLORS[state.activeTeam];
+  const games = getFilteredGames();
+  const hasActiveFilter = state.filter !== 'all' || state.bigOppCutoff !== 100 || state.sortBy !== 'matchday' || state.windowMode !== '14d';
+
+  let html = `
+    <div class="section-head">
+      <h2>Matchday Ledger &amp; Watchlist</h2>
+      <span class="section-sub">${cfg.name} · ${games.length} ${games.length === 1 ? 'Game' : 'Games'} Shown</span>
+    </div>
+
+    <div class="toolbar">
+      <div class="filter-group">
+        ${[
+          ['all', 'All Games'],
+          ['today', 'Today'],
+          ['live', 'Live'],
+          ['ours', 'Our Games'],
+          ['beaten', 'Teams We Beat'],
+          ['future', 'Future Opps'],
+          ['rivals', 'Rivals'],
+          ['q12', 'Q1 / Q2'],
+          ['upsets', 'Top 25 / Upsets']
+        ].map(([k, lbl]) => `
+          <button class="filter-btn ${state.filter === k ? 'active' : ''}" onclick="setFilter('${k}')">${lbl}</button>
+        `).join('')}
+        ${hasActiveFilter ? `<button class="clear-btn" onclick="resetFilters()">Clear</button>` : ''}
+      </div>
+
+      <div class="toolbar-right">
+        <div class="view-toggle" title="Switch between ±7 Days window and Full Season">
+          <button class="view-btn ${state.windowMode === '14d' ? 'active' : ''}" onclick="setWindowMode('14d')">±7 Days</button>
+          <button class="view-btn ${state.windowMode === 'season' ? 'active' : ''}" onclick="setWindowMode('season')">Season</button>
+        </div>
+
+        <label class="threshold-control">
+          Cutoff:
+          <select onchange="setCutoff(this.value)">
+            <option value="50" ${state.bigOppCutoff === 50 ? 'selected' : ''}>Top 50</option>
+            <option value="100" ${state.bigOppCutoff === 100 ? 'selected' : ''}>Top 100</option>
+            <option value="999" ${state.bigOppCutoff === 999 ? 'selected' : ''}>Show All</option>
+          </select>
+        </label>
+
+        <div class="view-toggle">
+          <button class="view-btn ${state.viewMode === 'table' ? 'active' : ''}" onclick="setViewMode('table')">Table</button>
+          <button class="view-btn ${state.viewMode === 'list' ? 'active' : ''}" onclick="setViewMode('list')">List</button>
+        </div>
+      </div>
+    </div>
+  `;
+
+  if (state.viewMode === 'table') {
+    html += `
+      <div class="panel">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th class="sortable ${state.sortBy === 'date' ? 'sorted' : ''}" onclick="toggleSort('date')">Date ${sortArrow('date')}</th>
+              <th>Score / Tip</th>
+              <th>Matchup</th>
+              <th class="col-center">Site</th>
+              <th>TV</th>
+              <th class="sortable col-center ${state.sortBy === 'quad' ? 'sorted' : ''}" onclick="toggleSort('quad')">Quad ${sortArrow('quad')}</th>
+              <th class="sortable col-num ${state.sortBy === 'net' ? 'sorted' : ''}" onclick="toggleSort('net')">NET ${sortArrow('net')}</th>
+              <th class="sortable col-num ${state.sortBy === 'kp' ? 'sorted' : ''}" onclick="toggleSort('kp')">KP ${sortArrow('kp')}</th>
+              <th class="sortable col-num ${state.sortBy === 'tvk' ? 'sorted' : ''}" onclick="toggleSort('tvk')">TVK ${sortArrow('tvk')}</th>
+              <th class="sortable ${state.sortBy === 'context' ? 'sorted' : ''}" onclick="toggleSort('context')">Context ${sortArrow('context')}</th>
+              <th class="col-center">Cal</th>
+            </tr>
+          </thead>
+          <tbody>${renderTableRowsWithDividers(games)}</tbody>
+        </table>
+      </div>
+    `;
+  } else {
+    const groups = [
+      ["Today's Slate", games.filter(g => getBucket(g) === 0)],
+      ['Upcoming Fixtures (Soonest First)', games.filter(g => getBucket(g) === 1)],
+      ['Recent Results (Most Recent First)', games.filter(g => getBucket(g) === 2)]
+    ].filter(([, arr]) => arr.length > 0);
+
+    html += `<div class="panel">`;
+    if (groups.length === 0) {
+      html += `<div class="loading-state">No games match the current filter.</div>`;
+    } else {
+      groups.forEach(([title, arr]) => {
+        html += `<div class="list-group-header">${title} <span class="divider-count">${arr.length}</span></div>`;
+        arr.forEach(g => {
+          const m = getGameMetrics(g, state.activeTeam);
+          const hl = getRowHighlightAttrs(g);
+          html += `
+            <div class="list-row ${hl.className}" style="${hl.style}" onclick="openModal('${g.id}')">
+              <div class="mono" style="font-size:11.5px; color:var(--ink-secondary);">${g.dateLabel} · <span class="tv-cell">${g.tv || ''}</span></div>
+              ${renderMatchupCell(g, state.activeTeam)}
+              <div>${formatInlineScore(g, state.activeTeam)}</div>
+              <div class="hide-sm">${renderQuadBadge(m.quad, m.net, m.site)}</div>
+              <div class="hide-sm">${getRelationBadge(g, state.activeTeam)}</div>
+              <div class="hide-sm" onclick="event.stopPropagation()">
+                ${g.state === 'upcoming' ? `<a class="cal-link" href="${buildGoogleCalendarUrl(g)}" target="_blank" rel="noopener noreferrer">+ Cal</a>` : ''}
+              </div>
+            </div>
+          `;
+        });
+      });
+    }
+    html += `</div>`;
+  }
+
+  return html;
+}
+
+function renderScheduleTab() {
+  const cfg = PRIMARY_COLORS[state.activeTeam];
+  const prof = state.profiles[state.activeTeam];
+  const ourGames = state.games
+    .filter(g => g.awayId === cfg.espnId || g.homeId === cfg.espnId)
+    .sort((a, b) => new Date(a.dateISO) - new Date(b.dateISO));
+
+  const quadBarsHtml = [1, 2, 3, 4].map(q => {
+    const [qw, ql] = prof.quadRaw[q] || [0, 0];
+    const total = qw + ql;
+    const pct = total > 0 ? Math.max(10, Math.round((qw / total) * 100)) : 0;
+    return `
+      <div class="quad-item q${q}-bar">
+        <div class="quad-head"><span class="quad-name">Quad ${q}</span><span class="quad-score">${qw}–${ql}</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div>
+        <div class="quad-note" title="${prof.quadNotes[q] || ''}">${prof.quadNotes[q] || 'No games yet'}</div>
+      </div>
+    `;
+  }).join('');
+
+  return `
+    <div class="quad-list" style="margin-bottom:24px;">${quadBarsHtml}</div>
+
+    <div class="section-head">
+      <h2>${cfg.full} — Full Season Schedule</h2>
+      <span class="section-sub">${ourGames.length} Games · Non-D1 labeled Q? &amp; excluded from Q1–Q4</span>
+    </div>
+    <div class="panel">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Opponent</th>
+            <th class="col-center">Site</th>
+            <th>TV</th>
+            <th class="col-center">Quad</th>
+            <th class="col-num">Opp NET</th>
+            <th class="col-num">Opp KP</th>
+            <th class="col-num">Opp TVK</th>
+            <th>Result / Tip</th>
+            <th class="col-center">Calendar</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${ourGames.length === 0 ? `<tr><td colspan="10" class="loading-state">Loading schedule...</td></tr>` : ourGames.map(g => {
+            const hl = getRowHighlightAttrs(g);
+            const m = getGameMetrics(g, state.activeTeam);
+            const isHome = g.homeId === cfg.espnId;
+            const opp = isHome ? g.away : g.home;
+            const oppId = isHome ? g.awayId : g.homeId;
+            const oppRank = isHome ? g.awayRank : g.homeRank;
+            const prefix = m.site === 'N' ? 'vs.' : (isHome ? 'vs.' : '@');
+            return `
+              <tr class="${hl.className}" style="${hl.style}" onclick="openModal('${g.id}')">
+                <td class="mono" style="font-size:11.5px; color:var(--ink-secondary);">${g.dateLabel}</td>
+                <td>
+                  <div class="matchup-cell">
+                    <span class="vs-sep">${prefix}</span>
+                    ${logoImg(oppId, 'team-logo-sm')}
+                    <span class="team-name-bold">${oppRank ? `<span class="rank-num">#${oppRank}</span>` : ''}${opp}</span>
+                  </div>
+                </td>
+                <td class="col-center mono" style="color:var(--ink-muted); font-size:11px;">${m.site}</td>
+                <td class="tv-cell">${g.tv || '—'}</td>
+                <td class="col-center">${renderQuadBadge(m.quad, m.net, m.site)}</td>
+                <td class="col-num">${m.net ?? '—'}</td>
+                <td class="col-num">${m.kp ?? '—'}</td>
+                <td class="col-num">${m.tvk ?? '—'}</td>
+                <td>${formatInlineScore(g)}</td>
+                <td class="col-center" onclick="event.stopPropagation()">
+                  ${g.state === 'upcoming' ? `<a class="cal-link" href="${buildGoogleCalendarUrl(g)}" target="_blank" rel="noopener noreferrer">+ Google Cal</a>` : '<span class="mono" style="font-size:10.5px; color:var(--ink-muted);">Final</span>'}
+                </td>
+              </tr>
+            `;
+          }).join('')}
+        </tbody>
+      </table>
+    </div>
+  `;
+}
+
+function buildDynamicSharedOpponents(code) {
+  const cfg = PRIMARY_COLORS[code];
+  const ourGames = state.games.filter(g => g.homeId === cfg.espnId || g.awayId === cfg.espnId);
+  const ourByOpp = new Map();
+
+  ourGames.forEach(g => {
+    const isHome = g.homeId === cfg.espnId;
+    const oppId = isHome ? g.awayId : g.homeId;
+    const oppName = isHome ? g.away : g.home;
+    if (!oppId) return;
+    if (!ourByOpp.has(oppId)) ourByOpp.set(oppId, { oppId, oppName, game: g, isHome });
+  });
+
+  const allEvents = Array.from(state.allEventsById.values());
+  const rows = [];
+
+  cfg.sharedBenchmarks.forEach(rival => {
+    const rGames = allEvents.filter(g => g.homeId === rival.id || g.awayId === rival.id);
+    rGames.forEach(rg => {
+      const rHome = rg.homeId === rival.id;
+      const oppId = rHome ? rg.awayId : rg.homeId;
+      if (!ourByOpp.has(oppId) || oppId === cfg.espnId || oppId === rival.id) return;
+
+      const ours = ourByOpp.get(oppId);
+      const formatShort = (g, isHome) => {
+        const site = g.neutral ? 'N' : (isHome ? 'H' : 'A');
+        if (g.state !== 'final' || g.homeScore === null || g.awayScore === null) return `${g.dateLabel} (${site})`;
+        const myS = isHome ? g.homeScore : g.awayScore;
+        const opS = isHome ? g.awayScore : g.homeScore;
+        return `${myS > opS ? 'W' : 'L'} ${myS}–${opS} (${site})`;
+      };
+
+      let edge = 'TBD';
+      if (ours.game.state === 'final' && rg.state === 'final' && ours.game.homeScore !== null && rg.homeScore !== null) {
+        const ourMargin = ours.isHome ? (ours.game.homeScore - ours.game.awayScore) : (ours.game.awayScore - ours.game.homeScore);
+        const rMargin = rHome ? (rg.homeScore - rg.awayScore) : (rg.awayScore - rg.homeScore);
+        const diff = ourMargin - rMargin;
+        edge = diff > 0 ? `+${diff}` : String(diff);
+      }
+
+      const r = lookupRating(ours.oppName);
+      rows.push({
+        oppId, oppName: ours.oppName, oppNet: r.net,
+        quad: ours.game.metricsByTeam?.[code]?.quad ?? ours.game.quad,
+        ourRes: formatShort(ours.game, ours.isHome),
+        rivalId: rival.id, rivalName: rival.name,
+        rivalRes: formatShort(rg, rHome),
+        edge
+      });
+    });
+  });
+
+  return rows.sort((a, b) => (a.oppNet || 999) - (b.oppNet || 999));
+}
+
+function renderSharedOpponentsTab() {
+  const cfg = PRIMARY_COLORS[state.activeTeam];
+  const rows = buildDynamicSharedOpponents(state.activeTeam);
+
+  return `
+    <div class="section-head">
+      <h2>Shared Opponent Ledger — ${cfg.name}</h2>
+      <span class="section-sub">Benchmarks: ${cfg.sharedBenchmarks.map(r => r.name).join(' · ')}</span>
+    </div>
+    <div class="panel">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Common Opponent</th>
+            <th class="col-num">NET</th>
+            <th class="col-center">Quad</th>
+            <th>${cfg.name} Result</th>
+            <th>Benchmark Team</th>
+            <th>Benchmark Result</th>
+            <th class="col-num">Margin Edge</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${rows.length === 0 ? `<tr><td colspan="7" class="loading-state">No shared opponents loaded yet.</td></tr>` : rows.map(r => {
+            const pos = r.edge.startsWith('+');
+            const neg = r.edge.startsWith('-');
+            return `
+              <tr style="cursor:default;">
+                <td><div class="matchup-cell">${logoImg(r.oppId, 'team-logo-sm')}<span class="team-name-bold">${r.oppName}</span></div></td>
+                <td class="col-num">${r.oppNet ?? '—'}</td>
+                <td class="col-center">${renderQuadBadge(r.quad, r.oppNet, 'N')}</td>
+                <td class="mono" style="font-size:12px; font-weight:600;">${r.ourRes}</td>
+                <td><div class="matchup-cell">${logoImg(r.rivalId, 'team-logo-sm')}<span>${r.rivalName}</span></div></td>
+                <td class="mono" style="font-size:12px;">${r.rivalRes}</td>
+                <td class="col-num" style="font-weight:700; color:${pos ? 'var(--win)' : (neg ? 'var(--loss)' : 'var(--ink-muted)')};">${r.edge}</td>
+              </tr>
+            `;
+          }).join('')}
+        </tbody>
+      </table>
+    </div>
+  `;
+}
+
+function renderStandingsTab() {
+  const quickConfs = QUICK_CONFS.filter(c => state.standings[c]);
+  const otherConfs = state.standingsOrder.filter(c => !QUICK_CONFS.includes(c));
+  const activeConf = state.standings[state.standingsConf] ? state.standingsConf : (state.standingsOrder[0] || 'ACC');
+  const rows = state.standings[activeConf] || [];
+
+  return `
+    <div class="section-head">
+      <h2>Conference Standings — ${activeConf}</h2>
+      <span class="section-sub">Live ESPN Standings + ratings.json</span>
+    </div>
+
+    <div class="toolbar">
+      <div class="filter-group">
+        ${quickConfs.map(c => `
+          <button class="filter-btn ${activeConf === c ? 'active' : ''}" onclick="setStandingsConf('${c}')">${c}</button>
+        `).join('')}
+      </div>
+      ${otherConfs.length > 0 ? `
+        <select class="conf-select" onchange="if(this.value) setStandingsConf(this.value)" aria-label="All D1 Conferences">
+          <option value="">All D1 Conferences (${otherConfs.length})...</option>
+          ${otherConfs.map(c => `<option value="${c}" ${activeConf === c ? 'selected' : ''}>${c}</option>`).join('')}
+        </select>
+      ` : ''}
+    </div>
+
+    <div class="panel">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th class="col-center" style="width:42px;">#</th>
+            <th>Team</th>
+            <th class="col-center">Conf</th>
+            <th class="col-center">Overall</th>
+            <th class="col-num">NET</th>
+            <th class="col-num">KP</th>
+            <th class="col-num">TVK</th>
+            <th class="col-center">Streak</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${rows.length === 0 ? `<tr><td colspan="8" class="loading-state">Loading live standings from ESPN...</td></tr>` : rows.map((r, i) => {
+            const hl = r.code && PRIMARY_COLORS[r.code]
+              ? `box-shadow: inset 3px 0 0 0 ${PRIMARY_COLORS[r.code].border}; background-color: ${PRIMARY_COLORS[r.code].tint};`
+              : '';
+            const stStr = String(r.streak || '—');
+            return `
+              <tr style="${hl} cursor:default;">
+                <td class="col-center mono" style="color:var(--ink-muted); font-size:11.5px;">${i + 1}</td>
+                <td><div class="matchup-cell">${logoImg(r.espnId, 'team-logo-sm')}<span class="team-name-bold">${r.team}</span></div></td>
+                <td class="col-center mono" style="font-weight:600;">${r.conf}</td>
+                <td class="col-center mono">${r.ovr}</td>
+                <td class="col-num">${r.net ?? '—'}</td>
+                <td class="col-num">${r.kp ?? '—'}</td>
+                <td class="col-num">${r.tvk ?? '—'}</td>
+                <td class="col-center mono" style="font-weight:600; color:${stStr.startsWith('W') ? 'var(--win)' : (stStr.startsWith('L') ? 'var(--loss)' : 'var(--ink-muted)')};">${stStr}</td>
+              </tr>
+            `;
+          }).join('')}
+        </tbody>
+      </table>
+    </div>
+  `;
+}
+
+function renderTop25Tab() {
+  return `
+    <div class="section-head">
+      <h2>AP Top 25 Men's Basketball Poll</h2>
+      <span class="section-sub">Live from ESPN Rankings API + ratings.json</span>
+    </div>
+    <div class="panel">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th class="col-center" style="width:48px;">RK</th>
+            <th>Team</th>
+            <th>Conf</th>
+            <th class="col-center">Record</th>
+            <th class="col-num">NET</th>
+            <th class="col-num">KP</th>
+            <th class="col-num">TVK</th>
+            <th class="col-center">Trend</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${state.top25.length === 0 ? `<tr><td colspan="8" class="loading-state">Loading live AP Top 25 from ESPN...</td></tr>` : state.top25.map(t => `
+            <tr style="cursor:default;">
+              <td class="col-center mono" style="font-weight:700;">${t.rank}</td>
+              <td><div class="matchup-cell">${logoImg(t.espnId, 'team-logo-sm')}<span class="team-name-bold">${t.team}</span></div></td>
+              <td style="color:var(--ink-secondary);">${t.conf}</td>
+              <td class="col-center mono" style="font-weight:600;">${t.rec}</td>
+              <td class="col-num">${t.net ?? '—'}</td>
+              <td class="col-num">${t.kp ?? '—'}</td>
+              <td class="col-num">${t.tvk ?? '—'}</td>
+              <td class="col-center mono" style="color:var(--ink-secondary);">${t.trend}</td>
+            </tr>
+          `).join('')}
+        </tbody>
+      </table>
+    </div>
+  `;
+}
+
+function renderViewport() {
+  renderHeroSection();
+  const vp = document.getElementById('tabViewport');
+  if (state.activeTab === 'feed') vp.innerHTML = renderFeedTab();
+  else if (state.activeTab === 'schedule') vp.innerHTML = renderScheduleTab();
+  else if (state.activeTab === 'shared') vp.innerHTML = renderSharedOpponentsTab();
+  else if (state.activeTab === 'standings') vp.innerHTML = renderStandingsTab();
+  else if (state.activeTab === 'top25') vp.innerHTML = renderTop25Tab();
+}
+
+function renderAll() {
+  renderTopChrome();
+  renderTicker();
+  renderViewport();
+}
+
+/* ============================================================================
+   9. LIVE BOX SCORE & GAME STATS MODAL
+   ============================================================================ */
+async function openModal(gameId) {
+  const g = state.games.find(x => x.id === gameId);
+  if (!g) return;
+  state.modalBoxTeamIdx = 0;
+
+  document.getElementById('modalTitle').textContent = `${g.away} ${g.neutral ? 'vs.' : '@'} ${g.home}`;
+  document.getElementById('gameModal').classList.add('open');
+
+  renderModalShell(g, state.summaryCache[g.espnEventId] || null, !state.summaryCache[g.espnEventId]);
+
+  if (!state.summaryCache[g.espnEventId]) {
+    try {
+      const res = await fetch(`${ESPN_BASE}/summary?event=${g.espnEventId}`);
+      if (res.ok) {
+        state.summaryCache[g.espnEventId] = await res.json();
+        renderModalShell(g, state.summaryCache[g.espnEventId], false);
+      } else {
+        renderModalShell(g, null, false);
+      }
+    } catch (_) {
+      renderModalShell(g, null, false);
+    }
+  }
+}
+
+function setModalBoxTeam(gameId, idx) {
+  state.modalBoxTeamIdx = idx;
+  const g = state.games.find(x => x.id === gameId);
+  if (g) renderModalShell(g, state.summaryCache[g.espnEventId] || null, false);
+}
+
+function renderModalShell(g, summary, isLoading) {
+  const espnGameUrl = `https://www.espn.com/mens-college-basketball/game/_/gameId/${g.espnEventId}`;
+  const espnBoxUrl = `https://www.espn.com/mens-college-basketball/boxscore/_/gameId/${g.espnEventId}`;
+
+  const headerComp = summary?.header?.competitions?.[0];
+  const hComp = headerComp?.competitors?.find(c => c.homeAway === 'home');
+  const aComp = headerComp?.competitors?.find(c => c.homeAway === 'away');
+  const awayRec = aComp?.record?.[0]?.displayValue || '';
+  const homeRec = hComp?.record?.[0]?.displayValue || '';
+  const pick = summary?.pickcenter?.[0];
+  const oddsStr = pick ? `${pick.details || ''}${pick.overUnder ? ` · O/U ${pick.overUnder}` : ''}` : '';
+
+  let statsHtml = '';
+  if (isLoading) {
+    statsHtml = `<div class="loading-state" style="padding:18px;">Loading live game stats &amp; box score from ESPN...</div>`;
+  } else if (summary) {
+    const aLines = aComp?.linescores || [];
+    const hLines = hComp?.linescores || [];
+    if (aLines.length > 0 && hLines.length > 0) {
+      const cols = aLines.map((_, i) => i < 2 ? `${i + 1}H` : `OT${i - 1 || ''}`);
+      statsHtml += `
+        <div class="modal-sub-heading"><span>Linescore</span></div>
+        <table class="mini-table">
+          <thead><tr><th>Team</th>${cols.map(c => `<th class="num">${c}</th>`).join('')}<th class="num">T</th></tr></thead>
+          <tbody>
+            <tr><td><strong>${g.away}</strong></td>${aLines.map(x => `<td class="num">${x.displayValue}</td>`).join('')}<td class="num"><strong>${g.awayScore ?? '—'}</strong></td></tr>
+            <tr><td><strong>${g.home}</strong></td>${hLines.map(x => `<td class="num">${x.displayValue}</td>`).join('')}<td class="num"><strong>${g.homeScore ?? '—'}</strong></td></tr>
+          </tbody>
+        </table>
+      `;
+    }
+
+    const boxTeams = summary.boxscore?.teams || [];
+    if (boxTeams.length === 2) {
+      const getStat = (t, names) => {
+        const st = (t.statistics || []).find(s => names.includes(s.name));
+        return st ? st.displayValue : '—';
+      };
+      const tAway = boxTeams.find(t => String(t.team?.id) === g.awayId) || boxTeams[0];
+      const tHome = boxTeams.find(t => String(t.team?.id) === g.homeId) || boxTeams[1];
+
+      const statRows = [
+        ['Field Goals', ['fieldGoalsMade-fieldGoalsAttempted', 'fieldGoalPct']],
+        ['3-Pointers', ['threePointFieldGoalsMade-threePointFieldGoalsAttempted', 'threePointFieldGoalPct']],
+        ['Free Throws', ['freeThrowsMade-freeThrowsAttempted', 'freeThrowPct']],
+        ['Rebounds', ['totalRebounds']],
+        ['Assists', ['assists']],
+        ['Turnovers', ['turnovers']]
+      ];
+
+      statsHtml += `
+        <div class="modal-sub-heading"><span>Team Stats</span></div>
+        <table class="mini-table">
+          <thead><tr><th>Stat</th><th class="num">${g.awayCode}</th><th class="num">${g.homeCode}</th></tr></thead>
+          <tbody>
+            ${statRows.map(([lbl, keys]) => `
+              <tr><td>${lbl}</td><td class="num">${getStat(tAway, keys)}</td><td class="num">${getStat(tHome, keys)}</td></tr>
+            `).join('')}
+          </tbody>
+        </table>
+      `;
+    }
+
+    const playerGroups = summary.boxscore?.players || [];
+    if (playerGroups.length === 2) {
+      const pAway = playerGroups.find(p => String(p.team?.id) === g.awayId) || playerGroups[0];
+      const pHome = playerGroups.find(p => String(p.team?.id) === g.homeId) || playerGroups[1];
+      const activeGroup = state.modalBoxTeamIdx === 0 ? pAway : pHome;
+      const statBlock = activeGroup?.statistics?.[0];
+      const labels = statBlock?.labels || [];
+      const athletes = (statBlock?.athletes || []).filter(a => !a.didNotPlay);
+
+      const idxMin = labels.indexOf('MIN'), idxPts = labels.indexOf('PTS'),
+            idxReb = labels.indexOf('REB'), idxAst = labels.indexOf('AST'),
+            idxFg = labels.indexOf('FG'), idx3p = labels.indexOf('3PT');
+
+      if (athletes.length > 0 && idxPts >= 0) {
+        statsHtml += `
+          <div class="modal-sub-heading">
+            <span>Player Box Score</span>
+            <div class="box-tabs">
+              <button class="box-tab ${state.modalBoxTeamIdx === 0 ? 'active' : ''}" onclick="setModalBoxTeam('${g.id}', 0)">${g.awayCode}</button>
+              <button class="box-tab ${state.modalBoxTeamIdx === 1 ? 'active' : ''}" onclick="setModalBoxTeam('${g.id}', 1)">${g.homeCode}</button>
+            </div>
+          </div>
+          <table class="mini-table">
+            <thead>
+              <tr><th>Player</th><th class="num">MIN</th><th class="num">PTS</th><th class="num">REB</th><th class="num">AST</th><th class="num">FG</th><th class="num">3PT</th></tr>
+            </thead>
+            <tbody>
+              ${athletes.map(a => {
+                const st = a.stats || [];
+                return `
+                  <tr>
+                    <td><strong>${a.athlete?.shortName || a.athlete?.displayName || ''}</strong>${a.starter ? ' <span style="color:var(--ink-muted);font-size:10px;">*</span>' : ''}</td>
+                    <td class="num">${idxMin >= 0 ? st[idxMin] : '—'}</td>
+                    <td class="num"><strong>${idxPts >= 0 ? st[idxPts] : '—'}</strong></td>
+                    <td class="num">${idxReb >= 0 ? st[idxReb] : '—'}</td>
+                    <td class="num">${idxAst >= 0 ? st[idxAst] : '—'}</td>
+                    <td class="num">${idxFg >= 0 ? st[idxFg] : '—'}</td>
+                    <td class="num">${idx3p >= 0 ? st[idx3p] : '—'}</td>
+                  </tr>
+                `;
+              }).join('')}
+            </tbody>
+          </table>
+        `;
+      }
+    }
+  }
+
+  const m = getGameMetrics(g);
+  document.getElementById('modalBody').innerHTML = `
+    <div class="modal-scoreboard">
+      <div class="modal-team">
+        ${logoImg(g.awayId, 'team-logo-lg')}
+        <div class="modal-team-name">${g.awayRank ? '#' + g.awayRank + ' ' : ''}${g.away}</div>
+        ${awayRec ? `<div class="modal-team-rec">${awayRec}</div>` : ''}
+        <div class="modal-score-big">${g.awayScore !== null ? g.awayScore : '—'}</div>
+      </div>
+      <div style="text-align:center;">
+        <div class="mono" style="font-size:10.5px; font-weight:600; text-transform:uppercase; color:var(--ink-muted);">${g.dateLabel}</div>
+        <div class="mono" style="font-size:12px; font-weight:700; margin-top:2px;">${g.timeOrStatus}</div>
+        <div style="margin-top:7px;">${renderQuadBadge(m.quad, m.net, m.site)}</div>
+        ${g.espnNote ? `<div style="font-size:10.5px; color:var(--ink-muted); margin-top:4px;">${g.espnNote}</div>` : ''}
+      </div>
+      <div class="modal-team">
+        ${logoImg(g.homeId, 'team-logo-lg')}
+        <div class="modal-team-name">${g.homeRank ? '#' + g.homeRank + ' ' : ''}${g.home}</div>
+        ${homeRec ? `<div class="modal-team-rec">${homeRec}</div>` : ''}
+        <div class="modal-score-big">${g.homeScore !== null ? g.homeScore : '—'}</div>
+      </div>
+    </div>
+
+    <div class="modal-meta-bar">
+      <span>Venue: <strong>${g.venue}</strong> (${m.site})</span>
+      <span>TV: <strong>${g.tv || 'TBD'}</strong></span>
+      <span>Opp Ratings: <strong>NET ${m.net ?? '—'} · KP ${m.kp ?? '—'} · TVK ${m.tvk ?? '—'}</strong></span>
+      ${oddsStr ? `<span>Line: <strong>${oddsStr}</strong></span>` : ''}
+    </div>
+
+    ${statsHtml}
+
+    <div class="modal-footer">
+      <div class="modal-actions">
+        <a class="espn-link espn-link-primary" href="${espnGameUrl}" target="_blank" rel="noopener noreferrer">ESPN Gamecast ↗</a>
+        <a class="espn-link" href="${espnBoxUrl}" target="_blank" rel="noopener noreferrer">ESPN Box Score ↗</a>
+      </div>
+      <div class="modal-actions">
+        ${g.state === 'upcoming' ? `<a class="cal-link" href="${buildGoogleCalendarUrl(g)}" target="_blank" rel="noopener noreferrer">+ Google Calendar</a>` : ''}
+      </div>
+    </div>
+  `;
+}
+
+function closeModal() { document.getElementById('gameModal').classList.remove('open'); }
+function setFilter(f) { state.filter = f; renderViewport(); }
+function setWindowMode(w) { state.windowMode = w; renderViewport(); }
+function setCutoff(val) { state.bigOppCutoff = Number(val); renderViewport(); }
+function setViewMode(m) { state.viewMode = m; renderViewport(); }
+function setStandingsConf(c) { state.standingsConf = c; renderViewport(); }
+function switchTeam(code) {
+  if (!PRIMARY_COLORS[code]) return;
+  state.activeTeam = code;
+  state.standingsConf = PRIMARY_COLORS[code].conf;
+  writeUrlState();
+  renderAll();
+}
+function resetFilters() {
+  state.filter = 'all';
+  state.windowMode = '14d';
+  state.bigOppCutoff = 100;
+  state.sortBy = 'matchday';
+  state.sortDir = 'asc';
+  renderViewport();
+}
+
+/* ============================================================================
+   10. EVENT LISTENERS & BOOT
+   ============================================================================ */
+document.getElementById('navTabs').addEventListener('click', (e) => {
+  const btn = e.target.closest('.nav-tab');
+  if (!btn) return;
+  state.activeTab = btn.dataset.tab;
+  writeUrlState();
+  renderTopChrome();
+  renderViewport();
+});
+
+document.getElementById('btnNcsu').addEventListener('click', () => switchTeam('NCSU'));
+document.getElementById('btnClt').addEventListener('click', () => switchTeam('CLT'));
+document.getElementById('syncEspnBtn').addEventListener('click', fetchAllLiveData);
+document.getElementById('modalCloseBtn').addEventListener('click', closeModal);
+document.getElementById('gameModal').addEventListener('click', (e) => {
+  if (e.target.id === 'gameModal') closeModal();
+});
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') closeModal();
+});
+
+readUrlState();
+renderTopChrome();
+renderHeroSection();
+fetchAllLiveData();
+</script>
+</body>
+</html>

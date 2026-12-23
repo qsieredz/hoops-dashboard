@@ -1,0 +1,2187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hoops Resume & Matchday Dashboard — NCSU / CLT</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-canvas: #F4F5F7;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #F8F9FA;
+      --bg-hover: #F1F3F5;
+      --nav-bg: #121212;
+      --nav-border: #2A2A2A;
+      --border-hairline: #E2E5E9;
+      --border-strong: #CFD4DC;
+      --text-primary: #111317;
+      --text-secondary: #4B5563;
+      --text-muted: #767E8C;
+      --win-green: #15803D;
+      --loss-red: #C81E1E;
+      --ncsu-red: #CC0000;
+      --clt-green: #00704A;
+      --accent-active: #CC0000;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-cond: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--bg-canvas);
+      color: var(--text-primary);
+      font-size: 13px;
+      line-height: 1.4;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .tabular { font-variant-numeric: tabular-nums; }
+
+    /* ================= ESPN-STYLE TOP NAV ================= */
+    .top-nav {
+      background: var(--nav-bg);
+      color: #FFFFFF;
+      border-bottom: 1px solid var(--nav-border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .top-nav-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 16px;
+      height: 46px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      min-width: 0;
+    }
+
+    .brand-logo {
+      font-family: var(--font-cond);
+      font-weight: 800;
+      font-size: 20px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+      color: #FFFFFF;
+    }
+
+    .brand-slash {
+      display: inline-block;
+      width: 4px;
+      height: 18px;
+      background: var(--accent-active);
+      transform: skewX(-14deg);
+    }
+
+    .nav-tabs {
+      display: flex;
+      align-items: center;
+      height: 46px;
+      gap: 2px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .nav-tabs::-webkit-scrollbar { display: none; }
+
+    .nav-tab {
+      background: transparent;
+      border: none;
+      color: #A3A8B2;
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 0 12px;
+      height: 100%;
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      white-space: nowrap;
+      transition: color 0.15s, border-color 0.15s;
+    }
+    .nav-tab:hover { color: #FFFFFF; }
+    .nav-tab.active {
+      color: #FFFFFF;
+      border-bottom-color: var(--accent-active);
+    }
+
+    .nav-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .team-switcher {
+      display: inline-flex;
+      background: #22252A;
+      border: 1px solid #343840;
+      border-radius: 3px;
+      padding: 2px;
+    }
+
+    .team-btn {
+      border: none;
+      background: transparent;
+      color: #A3A8B2;
+      font-family: var(--font-cond);
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: 0.05em;
+      padding: 3px 10px;
+      cursor: pointer;
+      border-radius: 2px;
+      transition: all 0.15s;
+    }
+    .team-btn.active-ncsu { background: var(--ncsu-red); color: #FFFFFF; }
+    .team-btn.active-clt { background: var(--clt-green); color: #FFFFFF; }
+
+    .sync-btn {
+      background: #22252A;
+      border: 1px solid #343840;
+      color: #D1D5DB;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 3px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+    }
+    .sync-btn:hover { background: #2E3239; color: #FFFFFF; }
+    .sync-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #22C55E;
+      display: inline-block;
+    }
+    .sync-dot.syncing { background: #F59E0B; animation: pulse 1s infinite; }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+
+    /* ================= ESPN HORIZONTAL TICKER ================= */
+    .ticker-wrap {
+      background: #FFFFFF;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .ticker-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      align-items: stretch;
+      overflow-x: auto;
+      scrollbar-width: thin;
+    }
+
+    .ticker-label {
+      flex-shrink: 0;
+      background: #F8F9FA;
+      border-right: 1px solid var(--border-hairline);
+      padding: 8px 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      font-family: var(--font-cond);
+      font-weight: 800;
+      font-size: 12px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      min-width: 74px;
+    }
+
+    .ticker-card {
+      flex: 0 0 162px;
+      border-right: 1px solid var(--border-hairline);
+      padding: 6px 10px;
+      cursor: pointer;
+      background: #FFFFFF;
+      transition: background 0.12s;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
+    .ticker-card:hover { background: var(--bg-hover); }
+
+    .ticker-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      margin-bottom: 4px;
+    }
+    .ticker-meta.live { color: var(--loss-red); }
+
+    .ticker-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 12px;
+      line-height: 1.45;
+    }
+
+    .ticker-team {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      min-width: 0;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+    .ticker-team.winner { color: var(--text-primary); font-weight: 700; }
+    .ticker-team-name {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .ticker-score {
+      font-variant-numeric: tabular-nums;
+      font-weight: 500;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+    }
+    .ticker-score.winner { font-weight: 700; color: var(--text-primary); }
+    .ticker-score.tracked-win { font-weight: 700; color: var(--win-green); }
+    .ticker-score.tracked-loss { font-weight: 700; color: var(--loss-red); }
+
+    .win-arrow {
+      font-size: 9px;
+      color: var(--text-primary);
+      line-height: 1;
+      display: inline-block;
+    }
+
+    /* ================= TEAM LOGO ================= */
+    .team-logo {
+      width: 16px;
+      height: 16px;
+      object-fit: contain;
+      flex-shrink: 0;
+      vertical-align: middle;
+    }
+    .team-logo-sm { width: 14px; height: 14px; }
+    .team-logo-lg { width: 28px; height: 28px; }
+
+    /* ================= MAIN CONTAINER ================= */
+    .main-container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 14px 16px 40px;
+    }
+
+    /* ================= HEADER & BUBBLE BAR ================= */
+    .team-header {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: 3px;
+      padding: 12px 16px;
+      margin-bottom: 12px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .team-title-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .team-title {
+      font-family: var(--font-cond);
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      line-height: 1;
+    }
+
+    .team-record {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .metrics-strip {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-top: 6px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+    .metric-item strong { color: var(--text-primary); font-weight: 700; }
+
+    .bubble-box {
+      min-width: 270px;
+      border-left: 1px solid var(--border-hairline);
+      padding-left: 16px;
+    }
+    .bubble-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-secondary);
+      margin-bottom: 5px;
+    }
+    .bubble-status {
+      color: var(--text-primary);
+      font-weight: 700;
+    }
+    .bubble-track {
+      height: 7px;
+      background: #E5E7EB;
+      border-radius: 2px;
+      overflow: hidden;
+      position: relative;
+    }
+    .bubble-fill {
+      height: 100%;
+      transition: width 0.25s ease;
+    }
+    .bubble-cutline {
+      position: absolute;
+      left: 55%;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: #111317;
+    }
+    .bubble-scale {
+      display: flex;
+      justify-content: space-between;
+      font-size: 10px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* ================= TOOLBAR & FILTERS ================= */
+    .toolbar {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-bottom: none;
+      border-radius: 3px 3px 0 0;
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .filter-group {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    .filter-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 2px;
+      cursor: pointer;
+    }
+    .filter-btn:hover { background: var(--bg-hover); color: var(--text-primary); }
+    .filter-btn.active {
+      background: #111317;
+      color: #FFFFFF;
+    }
+
+    .clear-btn {
+      background: transparent;
+      border: none;
+      color: var(--ncsu-red);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 6px;
+      cursor: pointer;
+      text-decoration: underline;
+      margin-left: 4px;
+    }
+
+    .toolbar-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .threshold-control {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+    .threshold-control select {
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 6px;
+      border: 1px solid var(--border-strong);
+      border-radius: 2px;
+      background: #FFFFFF;
+      color: var(--text-primary);
+    }
+
+    .view-toggle {
+      display: inline-flex;
+      border: 1px solid var(--border-strong);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+    .view-btn {
+      border: none;
+      background: #FFFFFF;
+      color: var(--text-secondary);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      cursor: pointer;
+    }
+    .view-btn.active {
+      background: #111317;
+      color: #FFFFFF;
+    }
+
+    /* ================= COMPACT KENPOM TABLE ================= */
+    .panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: 0 0 3px 3px;
+      overflow-x: auto;
+    }
+    .panel-standalone {
+      border-radius: 3px;
+    }
+
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+    }
+
+    table.data-table thead th {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      background: #F3F4F6;
+      border-bottom: 1px solid var(--border-strong);
+      padding: 7px 10px;
+      text-align: left;
+      font-family: var(--font-cond);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      user-select: none;
+    }
+
+    table.data-table thead th.sortable {
+      cursor: pointer;
+    }
+    table.data-table thead th.sortable:hover {
+      background: #E9ECEF;
+      color: var(--text-primary);
+    }
+    table.data-table thead th.sorted {
+      color: var(--text-primary);
+      background: #E5E8EC;
+    }
+
+    .sort-indicator {
+      display: inline-block;
+      margin-left: 4px;
+      font-size: 10px;
+      color: var(--text-muted);
+    }
+    th.sorted .sort-indicator { color: var(--text-primary); }
+
+    table.data-table tbody tr {
+      border-bottom: 1px solid var(--border-hairline);
+      cursor: pointer;
+      transition: background 0.1s;
+    }
+    table.data-table tbody tr:hover {
+      background-color: var(--bg-hover) !important;
+    }
+
+    table.data-table td {
+      padding: 7px 10px;
+      white-space: nowrap;
+      vertical-align: middle;
+    }
+
+    .col-num { text-align: right; font-variant-numeric: tabular-nums; }
+    .col-center { text-align: center; }
+
+    /* Tracked team row accent bars */
+    .row-split-edge {
+      position: relative;
+      background-color: rgba(17, 19, 23, 0.03);
+    }
+    .row-split-edge td:first-child {
+      box-shadow: inset 3px 0 0 0 var(--ncsu-red);
+      background-image: linear-gradient(to bottom, var(--ncsu-red) 50%, var(--clt-green) 50%);
+      background-size: 3px 100%;
+      background-repeat: no-repeat;
+      background-position: left center;
+    }
+
+    .matchup-cell {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+    .rank-num {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-right: 2px;
+    }
+    .team-name-bold { font-weight: 700; color: var(--text-primary); }
+    .vs-sep { color: var(--text-muted); font-size: 11px; margin: 0 2px; }
+
+    .score-inline {
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+      color: var(--text-primary);
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+    }
+    .score-win { color: var(--win-green); font-weight: 700; }
+    .score-loss { color: var(--loss-red); font-weight: 700; }
+    .score-muted { color: var(--text-secondary); font-weight: 500; }
+    .score-bold { color: var(--text-primary); font-weight: 700; }
+
+    .live-badge {
+      color: var(--loss-red);
+      font-weight: 700;
+      font-size: 11px;
+      letter-spacing: 0.03em;
+    }
+
+    .quad-tag {
+      display: inline-block;
+      font-family: var(--font-cond);
+      font-weight: 700;
+      font-size: 12px;
+      padding: 1px 6px;
+      border-radius: 2px;
+      letter-spacing: 0.03em;
+    }
+    .q1 { background: #FEE2E2; color: #991B1B; }
+    .q2 { background: #FEF3C7; color: #92400E; }
+    .q3 { background: #E0F2FE; color: #075985; }
+    .q4 { background: #F3F4F6; color: #4B5563; }
+
+    .rel-tag {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 1px 6px;
+      border-radius: 2px;
+      display: inline-block;
+    }
+    .rel-win { background: #DCFCE7; color: #166534; }
+    .rel-loss { background: #FEE2E2; color: #991B1B; }
+    .rel-future { background: #F3F4F6; color: #374151; }
+    .rel-upset { background: #FEF3C7; color: #92400E; font-weight: 700; }
+    .rel-tracked { background: #111317; color: #FFFFFF; }
+
+    .tv-cell {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .cal-link {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 6px;
+      border: 1px solid var(--border-strong);
+      border-radius: 2px;
+      background: #FFFFFF;
+      display: inline-block;
+    }
+    .cal-link:hover {
+      background: #111317;
+      color: #FFFFFF;
+      border-color: #111317;
+    }
+
+    /* ================= EDITORIAL LIST VIEW ================= */
+    .list-group-header {
+      background: #F3F4F6;
+      border-bottom: 1px solid var(--border-hairline);
+      padding: 6px 14px;
+      font-family: var(--font-cond);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+    }
+
+    .list-row {
+      display: grid;
+      grid-template-columns: 95px 1fr 110px 75px 150px 70px;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 14px;
+      border-bottom: 1px solid var(--border-hairline);
+      cursor: pointer;
+    }
+    .list-row:hover { background: var(--bg-hover) !important; }
+
+    /* ================= QUAD SUMMARY BAR (SCHEDULE TAB) ================= */
+    .quad-summary-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .quad-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: 3px;
+      padding: 10px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+    .quad-card-title {
+      font-family: var(--font-cond);
+      font-weight: 800;
+      font-size: 14px;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+    }
+    .quad-card-rec {
+      font-family: var(--font-cond);
+      font-weight: 800;
+      font-size: 20px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* ================= SECTION SUBHEADER ================= */
+    .section-bar {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-bottom: none;
+      border-radius: 3px 3px 0 0;
+      padding: 10px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .section-title {
+      font-family: var(--font-cond);
+      font-size: 16px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    /* ================= MODAL ================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(17, 19, 23, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 200;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal-box {
+      background: #FFFFFF;
+      border: 1px solid var(--border-strong);
+      border-radius: 4px;
+      max-width: 500px;
+      width: 100%;
+      overflow: hidden;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
+    }
+    .modal-header {
+      background: #121212;
+      color: #FFFFFF;
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .modal-title {
+      font-family: var(--font-cond);
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .modal-close {
+      background: transparent;
+      border: none;
+      color: #A3A8B2;
+      font-size: 20px;
+      cursor: pointer;
+      line-height: 1;
+    }
+    .modal-close:hover { color: #FFFFFF; }
+
+    .modal-body { padding: 16px; }
+    .modal-scoreboard {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 14px;
+      background: #F8F9FA;
+      border: 1px solid var(--border-hairline);
+      border-radius: 3px;
+      margin-bottom: 14px;
+    }
+    .modal-team {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      width: 40%;
+      text-align: center;
+    }
+    .modal-team-name { font-weight: 700; font-size: 14px; }
+    .modal-score-big {
+      font-family: var(--font-cond);
+      font-size: 28px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+    .modal-details-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .modal-stat {
+      border: 1px solid var(--border-hairline);
+      padding: 8px 10px;
+      border-radius: 2px;
+    }
+    .modal-stat-label {
+      font-size: 10px;
+      text-transform: uppercase;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+    .modal-stat-val { font-size: 13px; font-weight: 700; margin-top: 2px; }
+
+    .modal-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-hairline);
+    }
+
+    .status-footnote {
+      margin-top: 12px;
+      font-size: 11px;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    @media (max-width: 820px) {
+      .team-header { grid-template-columns: 1fr; }
+      .bubble-box { border-left: none; border-top: 1px solid var(--border-hairline); padding-left: 0; padding-top: 10px; }
+      .quad-summary-grid { grid-template-columns: repeat(2, 1fr); }
+      .list-row { grid-template-columns: 75px 1fr 85px; }
+      .list-row .hide-sm { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP ESPN-STYLE NAVIGATION -->
+  <header class="top-nav">
+    <div class="top-nav-inner">
+      <div class="brand-group">
+        <div class="brand-logo">
+          <span class="brand-slash" id="brandSlash"></span>
+          <span id="brandName">WOLFPACK HOOPS</span>
+        </div>
+        <nav class="nav-tabs" id="navTabs">
+          <button class="nav-tab active" data-tab="feed">Feed</button>
+          <button class="nav-tab" data-tab="schedule">Schedule</button>
+          <button class="nav-tab" data-tab="shared">Shared Opponents</button>
+          <button class="nav-tab" data-tab="standings">Standings</button>
+          <button class="nav-tab" data-tab="top25">Top 25</button>
+        </nav>
+      </div>
+      <div class="nav-controls">
+        <button class="sync-btn" id="syncEspnBtn" title="Fetch live scoreboard & rankings from ESPN public API">
+          <span class="sync-dot" id="syncDot"></span>
+          <span id="syncText">Sync ESPN</span>
+        </button>
+        <div class="team-switcher" role="group" aria-label="Tracked Team Switcher">
+          <button class="team-btn active-ncsu" id="btnNcsu" data-team="NCSU">NCSU</button>
+          <button class="team-btn" id="btnClt" data-team="CLT">CLT</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ESPN HORIZONTAL SCOREBOARD TICKER -->
+  <section class="ticker-wrap" aria-label="Scoreboard Ticker">
+    <div class="ticker-inner" id="tickerStrip"></div>
+  </section>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-container">
+    <!-- TEAM HEADER + BUBBLE PROJECTION BAR -->
+    <section class="team-header" id="teamHeader"></section>
+
+    <!-- DYNAMIC TAB VIEWPORT -->
+    <div id="tabViewport"></div>
+
+    <div class="status-footnote">
+      <span id="dataSourceNote">Loaded built-in 2026–27 working dataset. Click "Sync ESPN" to pull live ESPN scoreboard & rankings.</span>
+      <span>Click any game row or ticker card for matchup details & Google Calendar export.</span>
+    </div>
+  </main>
+
+  <!-- GAME SUMMARY MODAL -->
+  <div class="modal-backdrop" id="gameModal">
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-header">
+        <div class="modal-title" id="modalTitle">Game Summary</div>
+        <button class="modal-close" id="modalCloseBtn" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+<script>
+/* ============================================================================
+   1. CORE CONFIGURATION & PRIMARY COLORS
+   ============================================================================ */
+const PRIMARY_COLORS = {
+  NCSU: { border: '#CC0000', tint: 'rgba(204, 0, 0, 0.045)', hex: '#CC0000', espnId: '152', name: 'NC State', short: 'NC State', full: 'NC State Wolfpack', conf: 'ACC' },
+  CLT:  { border: '#00704A', tint: 'rgba(0, 112, 74, 0.055)', hex: '#00704A', espnId: '2429', name: 'Charlotte', short: 'Charlotte', full: 'Charlotte 49ers', conf: 'AAC' }
+};
+
+const TEAM_IDS = {
+  'NC State': '152',
+  'Charlotte': '2429',
+  'Alabama A&M': '2010',
+  'Tennessee': '2633',
+  'Texas': '251',
+  'Elon': '2210',
+  'North Carolina': '153',
+  'UNC': '153',
+  'Ole Miss': '145',
+  'Duke': '150',
+  'Miami': '2390',
+  'Wake Forest': '154',
+  'Clemson': '228',
+  'Virginia': '258',
+  'Kansas': '2305',
+  'Purdue': '2509',
+  'Auburn': '2',
+  'Houston': '248',
+  'Iowa State': '66',
+  'Memphis': '235',
+  'FAU': '2226',
+  'Davidson': '2166',
+  'UAB': '5',
+  'App State': '2026',
+  'Coastal Carolina': '324',
+  'South Florida': '58',
+  'Gonzaga': '2250',
+  'UConn': '41',
+  'Alabama': '333',
+  'Marquette': '269',
+  'Kentucky': '96',
+  'Florida': '57',
+  'Michigan State': '127'
+};
+
+function getLogoUrl(teamName, explicitId) {
+  const id = explicitId || TEAM_IDS[teamName];
+  if (!id) return '';
+  return `https://a.espncdn.com/i/teamlogos/ncaa/500/${id}.png`;
+}
+
+function logoImg(teamName, sizeClass = '', explicitId = '') {
+  const url = getLogoUrl(teamName, explicitId);
+  if (!url) return '';
+  return `<img class="team-logo ${sizeClass}" src="${url}" alt="" loading="lazy" onerror="this.style.display='none'" />`;
+}
+
+/* ============================================================================
+   2. WORKING 2026–27 DATASET (NCSU + CLT + WATCHLIST + SHARED + STANDINGS + TOP 25)
+   ============================================================================ */
+const TEAM_PROFILES = {
+  NCSU: {
+    code: 'NCSU',
+    title: 'NC State Wolfpack',
+    brand: 'WOLFPACK HOOPS',
+    record: '8-4 (1-0 ACC)',
+    net: 46,
+    kp: 44,
+    tvk: 41,
+    sos: 32,
+    bubblePct: 64,
+    bubbleText: 'Last Four In / 10-Seed',
+    quads: { Q1: '1-3', Q2: '2-1', Q3: '2-0', Q4: '3-0' }
+  },
+  CLT: {
+    code: 'CLT',
+    title: 'Charlotte 49ers',
+    brand: '49ERS HOOPS',
+    record: '7-4 (0-0 AAC)',
+    net: 98,
+    kp: 102,
+    tvk: 95,
+    sos: 84,
+    bubblePct: 34,
+    bubbleText: 'Outside Looking In (Need Q1/Q2)',
+    quads: { Q1: '0-2', Q2: '1-1', Q3: '2-1', Q4: '4-0' }
+  }
+};
+
+// Games dataset: dateISO used for accurate sorting
+const INITIAL_GAMES = [
+  // LIVE
+  {
+    id: 'g1',
+    dateISO: '2026-12-22T14:00:00',
+    dateLabel: 'Dec 22',
+    timeOrStatus: '2H 4:12',
+    state: 'live',
+    away: 'Tennessee', awayCode: 'TENN', awayRank: 18, awayScore: 64,
+    home: 'Texas', homeCode: 'TEX', homeRank: null, homeScore: 61,
+    site: 'N', venue: 'Bridgestone Arena', tv: 'ESPN',
+    quad: 1, net: 14, kp: 12, tvk: 15,
+    forTeams: ['NCSU'],
+    relation: 'Past Loss',
+    relationDetail: 'Tennessee beat NC State 76-68 on Nov 28',
+    upset: false,
+    bigOpp: true
+  },
+  // TODAY - NCSU
+  {
+    id: 'g2',
+    dateISO: '2026-12-22T19:00:00',
+    dateLabel: 'Dec 22',
+    timeOrStatus: '7:00 PM',
+    state: 'upcoming',
+    away: 'Alabama A&M', awayCode: 'AAMU', awayRank: null, awayScore: null,
+    home: 'NC State', homeCode: 'NCSU', homeRank: null, homeScore: null,
+    site: 'H', venue: 'Lenovo Center, Raleigh, NC', tv: 'ACCNX',
+    quad: 4, net: 295, kp: 301, tvk: 298,
+    forTeams: ['NCSU'],
+    relation: 'Our Game',
+    relationDetail: 'Non-conference home tune-up before ACC slate',
+    upset: false,
+    bigOpp: false
+  },
+  // TODAY - CHARLOTTE (Also appears in NCSU feed because of shared/local tracking & head-to-head!)
+  {
+    id: 'g3',
+    dateISO: '2026-12-22T19:30:00',
+    dateLabel: 'Dec 22',
+    timeOrStatus: '7:30 PM',
+    state: 'upcoming',
+    away: 'Charlotte', awayCode: 'CLT', awayRank: null, awayScore: null,
+    home: 'Davidson', homeCode: 'DAV', homeRank: null, homeScore: null,
+    site: 'A', venue: 'Belk Arena, Davidson, NC', tv: 'ESPN+',
+    quad: 2, net: 74, kp: 78, tvk: 72,
+    forTeams: ['NCSU', 'CLT'],
+    relation: 'Future Opponent',
+    relationDetail: 'Charlotte rivalry road test; NCSU plays Charlotte Dec 27',
+    upset: false,
+    bigOpp: true
+  },
+  // TODAY - WATCHLIST MARQUEE
+  {
+    id: 'g4',
+    dateISO: '2026-12-22T20:00:00',
+    dateLabel: 'Dec 22',
+    timeOrStatus: '8:00 PM',
+    state: 'upcoming',
+    away: 'Elon', awayCode: 'ELON', awayRank: null, awayScore: null,
+    home: 'North Carolina', homeCode: 'UNC', homeRank: 12, homeScore: null,
+    site: 'A', venue: 'Dean Smith Center, Chapel Hill, NC', tv: 'ACCN',
+    quad: 1, net: 11, kp: 13, tvk: 12,
+    forTeams: ['NCSU'],
+    relation: 'Past Victory',
+    relationDetail: 'Elon (beat 96-72) facing #12 UNC (Future Opponent)',
+    upset: false,
+    bigOpp: true
+  },
+  // UPCOMING HEAD-TO-HEAD (SPLIT BORDER DEMO)
+  {
+    id: 'g5',
+    dateISO: '2026-12-27T14:00:00',
+    dateLabel: 'Dec 27',
+    timeOrStatus: '2:00 PM',
+    state: 'upcoming',
+    away: 'Charlotte', awayCode: 'CLT', awayRank: null, awayScore: null,
+    home: 'NC State', homeCode: 'NCSU', homeRank: null, homeScore: null,
+    site: 'H', venue: 'Lenovo Center, Raleigh, NC', tv: 'ACCN',
+    quad: 3, net: 98, kp: 102, tvk: 95,
+    forTeams: ['NCSU', 'CLT'],
+    relation: 'Our Game',
+    relationDetail: 'In-state matchup between both tracked programs',
+    upset: false,
+    bigOpp: true
+  },
+  // UPCOMING NCSU ACC
+  {
+    id: 'g6',
+    dateISO: '2026-12-29T20:00:00',
+    dateLabel: 'Dec 29',
+    timeOrStatus: '8:00 PM',
+    state: 'upcoming',
+    away: 'NC State', awayCode: 'NCSU', awayRank: null, awayScore: null,
+    home: 'Miami', homeCode: 'MIA', homeRank: null, homeScore: null,
+    site: 'A', venue: 'Watsco Center, Coral Gables, FL', tv: 'ESPN2',
+    quad: 2, net: 62, kp: 59, tvk: 64,
+    forTeams: ['NCSU'],
+    relation: 'Our Game',
+    relationDetail: 'ACC road opener — key Quad 2 opportunity',
+    upset: false,
+    bigOpp: true
+  },
+  // UPCOMING CLT AAC
+  {
+    id: 'g7',
+    dateISO: '2026-12-30T19:00:00',
+    dateLabel: 'Dec 30',
+    timeOrStatus: '7:00 PM',
+    state: 'upcoming',
+    away: 'Memphis', awayCode: 'MEM', awayRank: 19, awayScore: null,
+    home: 'Charlotte', homeCode: 'CLT', homeRank: null, homeScore: null,
+    site: 'H', venue: 'Halton Arena, Charlotte, NC', tv: 'ESPN2',
+    quad: 1, net: 21, kp: 24, tvk: 22,
+    forTeams: ['CLT'],
+    relation: 'Our Game',
+    relationDetail: 'AAC opener vs Top-25 Memphis (Quad 1 home test)',
+    upset: false,
+    bigOpp: true
+  },
+  // RECENT RESULT - UPSET ALERT
+  {
+    id: 'g8',
+    dateISO: '2026-12-20T18:00:00',
+    dateLabel: 'Dec 20',
+    timeOrStatus: 'Final',
+    state: 'final',
+    away: 'Elon', awayCode: 'ELON', awayRank: null, awayScore: 79,
+    home: 'Wake Forest', homeCode: 'WAKE', homeRank: null, homeScore: 75,
+    site: 'A', venue: 'LJVM Coliseum, Winston-Salem, NC', tv: 'ACCN',
+    quad: 3, net: 168, kp: 172, tvk: 170,
+    forTeams: ['NCSU'],
+    relation: 'Upset Alert',
+    relationDetail: 'Past opponent Elon (NET #168) upset ACC rival Wake Forest on the road',
+    upset: true,
+    bigOpp: true
+  },
+  // RECENT RESULT - NCSU LOSS
+  {
+    id: 'g9',
+    dateISO: '2026-12-19T16:00:00',
+    dateLabel: 'Dec 19',
+    timeOrStatus: 'Final',
+    state: 'final',
+    away: 'NC State', awayCode: 'NCSU', awayRank: null, awayScore: 66,
+    home: 'Ole Miss', homeCode: 'MISS', homeRank: 16, homeScore: 84,
+    site: 'N', venue: 'Spectrum Center, Charlotte, NC', tv: 'ESPN2',
+    quad: 1, net: 16, kp: 18, tvk: 17,
+    forTeams: ['NCSU'],
+    relation: 'Our Game',
+    relationDetail: 'Quad 1 neutral-site loss to #16 Ole Miss',
+    upset: false,
+    bigOpp: true
+  },
+  // RECENT RESULT - NCSU WIN
+  {
+    id: 'g10',
+    dateISO: '2026-12-14T19:00:00',
+    dateLabel: 'Dec 14',
+    timeOrStatus: 'Final',
+    state: 'final',
+    away: 'Clemson', awayCode: 'CLEM', awayRank: 22, awayScore: 71,
+    home: 'NC State', homeCode: 'NCSU', homeRank: null, homeScore: 78,
+    site: 'H', venue: 'Lenovo Center, Raleigh, NC', tv: 'ACCN',
+    quad: 1, net: 26, kp: 25, tvk: 28,
+    forTeams: ['NCSU'],
+    relation: 'Our Game',
+    relationDetail: 'Signature Quad 1 ACC win over #22 Clemson',
+    upset: false,
+    bigOpp: true
+  },
+  // RECENT RESULT - CLT WIN
+  {
+    id: 'g11',
+    dateISO: '2026-12-17T19:00:00',
+    dateLabel: 'Dec 17',
+    timeOrStatus: 'Final',
+    state: 'final',
+    away: 'App State', awayCode: 'APP', awayRank: null, awayScore: 63,
+    home: 'Charlotte', homeCode: 'CLT', homeRank: null, homeScore: 72,
+    site: 'H', venue: 'Halton Arena, Charlotte, NC', tv: 'ESPN+',
+    quad: 3, net: 118, kp: 121, tvk: 115,
+    forTeams: ['CLT'],
+    relation: 'Our Game',
+    relationDetail: 'Solid home Quad 3 victory for Charlotte',
+    upset: false,
+    bigOpp: false
+  },
+  // ROUTINE SMALL-TEAM BLOWOUT (Hidden by default unless threshold relaxed)
+  {
+    id: 'g12',
+    dateISO: '2026-12-18T19:00:00',
+    dateLabel: 'Dec 18',
+    timeOrStatus: 'Final',
+    state: 'final',
+    away: 'Coastal Carolina', awayCode: 'CCU', awayRank: null, awayScore: 54,
+    home: 'North Carolina', homeCode: 'UNC', homeRank: 12, homeScore: 98,
+    site: 'H', venue: 'Dean Smith Center, Chapel Hill, NC', tv: 'ACCNX',
+    quad: 4, net: 284, kp: 290, tvk: 288,
+    forTeams: ['NCSU'],
+    relation: 'Future Opponent',
+    relationDetail: 'Routine buy game (filtered out when "Big Opponents" filter is active)',
+    upset: false,
+    bigOpp: false
+  },
+  // UPCOMING BIG NCSU GAME
+  {
+    id: 'g13',
+    dateISO: '2027-01-04T14:00:00',
+    dateLabel: 'Jan 4',
+    timeOrStatus: '2:00 PM',
+    state: 'upcoming',
+    away: 'NC State', awayCode: 'NCSU', awayRank: null, awayScore: null,
+    home: 'Duke', homeCode: 'DUKE', homeRank: 4, homeScore: null,
+    site: 'A', venue: 'Cameron Indoor Stadium, Durham, NC', tv: 'ESPN',
+    quad: 1, net: 4, kp: 3, tvk: 4,
+    forTeams: ['NCSU'],
+    relation: 'Our Game',
+    relationDetail: 'Marquee Quad 1 road trip to #4 Duke',
+    upset: false,
+    bigOpp: true
+  },
+  // CLT PAST LOSS
+  {
+    id: 'g14',
+    dateISO: '2026-12-10T19:00:00',
+    dateLabel: 'Dec 10',
+    timeOrStatus: 'Final',
+    state: 'final',
+    away: 'Charlotte', awayCode: 'CLT', awayRank: null, awayScore: 59,
+    home: 'Florida', homeCode: 'FLA', homeRank: 9, homeScore: 81,
+    site: 'A', venue: 'O\'Connell Center, Gainesville, FL', tv: 'SECN',
+    quad: 1, net: 9, kp: 10, tvk: 8,
+    forTeams: ['CLT'],
+    relation: 'Our Game',
+    relationDetail: 'Quad 1 road test at #9 Florida',
+    upset: false,
+    bigOpp: true
+  }
+];
+
+const SHARED_OPPONENTS = {
+  NCSU: [
+    { opponent: 'Elon', oppNet: 168, ourRes: 'W 96–72 (H)', rival: 'Wake Forest', rivalRes: 'L 75–79 (H)', edge: '+28', quad: 'Q4' },
+    { opponent: 'Clemson', oppNet: 26, ourRes: 'W 78–71 (H)', rival: 'Duke', rivalRes: 'W 82–74 (H)', edge: '-1', quad: 'Q1' },
+    { opponent: 'Tennessee', oppNet: 14, ourRes: 'L 68–76 (N)', rival: 'North Carolina', rivalRes: 'L 79–85 (A)', edge: '-2', quad: 'Q1' },
+    { opponent: 'Ole Miss', oppNet: 16, ourRes: 'L 66–84 (N)', rival: 'Virginia', rivalRes: 'L 61–73 (N)', edge: '-6', quad: 'Q1' },
+    { opponent: 'Miami', oppNet: 62, ourRes: 'Dec 29 (A)', rival: 'North Carolina', rivalRes: 'W 88–77 (H)', edge: 'TBD', quad: 'Q2' }
+  ],
+  CLT: [
+    { opponent: 'Davidson', oppNet: 74, ourRes: 'Dec 22 (A)', rival: 'Wake Forest', rivalRes: 'W 79–68 (H)', edge: 'TBD', quad: 'Q2' },
+    { opponent: 'App State', oppNet: 118, ourRes: 'W 72–63 (H)', rival: 'NC State', rivalRes: 'W 84–65 (H)', edge: '-10', quad: 'Q3' },
+    { opponent: 'Florida', oppNet: 9, ourRes: 'L 59–81 (A)', rival: 'Memphis', rivalRes: 'L 74–82 (N)', edge: '-14', quad: 'Q1' }
+  ]
+};
+
+const STANDINGS_DATA = {
+  ACC: [
+    { team: 'Duke', conf: '2-0', ovr: '11-1', net: 4, kp: 3, streak: 'W7' },
+    { team: 'North Carolina', conf: '1-0', ovr: '10-2', net: 11, kp: 13, streak: 'W4' },
+    { team: 'NC State', conf: '1-0', ovr: '8-4', net: 46, kp: 44, streak: 'L1', code: 'NCSU' },
+    { team: 'Clemson', conf: '1-1', ovr: '9-3', net: 26, kp: 25, streak: 'W2' },
+    { team: 'Wake Forest', conf: '0-1', ovr: '8-4', net: 58, kp: 55, streak: 'L1' },
+    { team: 'Miami', conf: '0-1', ovr: '7-5', net: 62, kp: 59, streak: 'L2' },
+    { team: 'Virginia', conf: '0-2', ovr: '7-5', net: 69, kp: 66, streak: 'L1' }
+  ],
+  AAC: [
+    { team: 'Memphis', conf: '1-0', ovr: '10-2', net: 21, kp: 24, streak: 'W5' },
+    { team: 'UAB', conf: '1-0', ovr: '8-4', net: 79, kp: 82, streak: 'W3' },
+    { team: 'Charlotte', conf: '0-0', ovr: '7-4', net: 98, kp: 102, streak: 'W2', code: 'CLT' },
+    { team: 'FAU', conf: '0-1', ovr: '7-5', net: 88, kp: 91, streak: 'L1' },
+    { team: 'South Florida', conf: '0-1', ovr: '6-6', net: 134, kp: 130, streak: 'L2' }
+  ],
+  SEC: [
+    { team: 'Auburn', conf: '0-0', ovr: '11-1', net: 1, kp: 1, streak: 'W6' },
+    { team: 'Florida', conf: '0-0', ovr: '11-1', net: 9, kp: 10, streak: 'W5' },
+    { team: 'Alabama', conf: '0-0', ovr: '10-2', net: 7, kp: 6, streak: 'W3' },
+    { team: 'Tennessee', conf: '0-0', ovr: '10-2', net: 14, kp: 12, streak: 'W2' },
+    { team: 'Ole Miss', conf: '0-0', ovr: '10-2', net: 16, kp: 18, streak: 'W4' },
+    { team: 'Kentucky', conf: '0-0', ovr: '9-3', net: 15, kp: 17, streak: 'W1' }
+  ],
+  'Big 12': [
+    { team: 'Iowa State', conf: '0-0', ovr: '10-1', net: 2, kp: 4, streak: 'W6' },
+    { team: 'Kansas', conf: '0-0', ovr: '10-2', net: 5, kp: 5, streak: 'W3' },
+    { team: 'Houston', conf: '0-0', ovr: '9-2', net: 3, kp: 2, streak: 'W4' }
+  ],
+  'Big Ten': [
+    { team: 'Purdue', conf: '2-0', ovr: '10-2', net: 8, kp: 9, streak: 'W4' },
+    { team: 'Michigan State', conf: '1-1', ovr: '9-3', net: 19, kp: 20, streak: 'W2' }
+  ],
+  'Big East': [
+    { team: 'Marquette', conf: '1-0', ovr: '10-2', net: 10, kp: 11, streak: 'W3' },
+    { team: 'UConn', conf: '1-0', ovr: '9-3', net: 13, kp: 14, streak: 'W2' }
+  ]
+};
+
+let TOP25_DATA = [
+  { rank: 1, team: 'Auburn', rec: '11-1', conf: 'SEC', net: 1, kp: 1, next: 'Dec 28 vs Monmouth' },
+  { rank: 2, team: 'Iowa State', rec: '10-1', conf: 'Big 12', net: 2, kp: 4, next: 'Dec 29 vs Colorado' },
+  { rank: 3, team: 'Houston', rec: '9-2', conf: 'Big 12', net: 3, kp: 2, next: 'Dec 30 at Oklahoma St' },
+  { rank: 4, team: 'Duke', rec: '11-1', conf: 'ACC', net: 4, kp: 3, next: 'Jan 4 vs NC State' },
+  { rank: 5, team: 'Kansas', rec: '10-2', conf: 'Big 12', net: 5, kp: 5, next: 'Dec 31 vs West Virginia' },
+  { rank: 6, team: 'Alabama', rec: '10-2', conf: 'SEC', net: 7, kp: 6, next: 'Dec 29 vs South Dakota St' },
+  { rank: 7, team: 'Purdue', rec: '10-2', conf: 'Big Ten', net: 8, kp: 9, next: 'Dec 29 vs Toledo' },
+  { rank: 8, team: 'Gonzaga', rec: '9-3', conf: 'WCC', net: 6, kp: 7, next: 'Dec 28 vs UCLA' },
+  { rank: 9, team: 'Florida', rec: '11-1', conf: 'SEC', net: 9, kp: 10, next: 'Dec 29 vs Stetson' },
+  { rank: 10, team: 'Marquette', rec: '10-2', conf: 'Big East', net: 10, kp: 11, next: 'Dec 31 at Providence' },
+  { rank: 12, team: 'North Carolina', rec: '10-2', conf: 'ACC', net: 11, kp: 13, next: 'Dec 22 vs Elon' },
+  { rank: 16, team: 'Ole Miss', rec: '10-2', conf: 'SEC', net: 16, kp: 18, next: 'Dec 28 vs Queens' },
+  { rank: 18, team: 'Tennessee', rec: '10-2', conf: 'SEC', net: 14, kp: 12, next: 'LIVE vs Texas' },
+  { rank: 19, team: 'Memphis', rec: '10-2', conf: 'AAC', net: 21, kp: 24, next: 'Dec 30 at Charlotte' },
+  { rank: 22, team: 'Clemson', rec: '9-3', conf: 'ACC', net: 26, kp: 25, next: 'Dec 29 vs Wake Forest' }
+];
+
+/* ============================================================================
+   3. APPLICATION STATE
+   ============================================================================ */
+const state = {
+  activeTeam: 'NCSU',
+  activeTab: 'feed',
+  viewMode: 'table',       // 'table' (default) | 'list'
+  filter: 'all',           // 'all' | 'live' | 'upcoming' | 'final' | 'q12' | 'upsets' | 'ours'
+  bigOppCutoff: 100,       // 50 | 100 | 999 (show all)
+  sortBy: 'date',          // 'date' | 'quad' | 'net' | 'kp' | 'tvk'
+  sortDir: 'desc',         // 'asc' | 'desc'
+  standingsConf: 'ACC',
+  games: [...INITIAL_GAMES]
+};
+
+/* ============================================================================
+   4. COLORING, ARROW & CALENDAR HELPERS
+   ============================================================================ */
+function getTrackedCodesInGame(g) {
+  const codes = [];
+  if (PRIMARY_COLORS[g.awayCode]) codes.push(g.awayCode);
+  if (PRIMARY_COLORS[g.homeCode]) codes.push(g.homeCode);
+  return codes;
+}
+
+function getRowHighlightAttrs(g) {
+  const tracked = getTrackedCodesInGame(g);
+  if (tracked.length === 2) {
+    return { className: 'row-split-edge', style: '' };
+  }
+  if (tracked.length === 1) {
+    const c = PRIMARY_COLORS[tracked[0]];
+    return {
+      className: '',
+      style: `box-shadow: inset 3px 0 0 0 ${c.border}; background-color: ${c.tint};`
+    };
+  }
+  return { className: '', style: '' };
+}
+
+// Inline horizontal score formatting:
+// - If tracked team (NCSU/CLT) is in game: ONLY tracked team's score gets green (win) or red (loss).
+// - If non-tracked game: winning score is bold with directional arrow pointing INTO the winner:
+//     Left side wins -> ▶ 79–75
+//     Right side wins -> 66–84 ◀
+function formatInlineScore(g) {
+  if (g.state === 'upcoming') {
+    return `<span class="score-muted">${g.timeOrStatus}</span>`;
+  }
+  if (g.state === 'live') {
+    return `<span class="live-badge">${g.timeOrStatus}</span> <span class="score-inline">${g.awayScore}–${g.homeScore}</span>`;
+  }
+
+  const awayWon = g.awayScore > g.homeScore;
+  const homeWon = g.homeScore > g.awayScore;
+  const awayTracked = Boolean(PRIMARY_COLORS[g.awayCode]);
+  const homeTracked = Boolean(PRIMARY_COLORS[g.homeCode]);
+
+  if (awayTracked || homeTracked) {
+    const awayClass = awayTracked ? (awayWon ? 'score-win' : 'score-loss') : (awayWon ? 'score-bold' : 'score-muted');
+    const homeClass = homeTracked ? (homeWon ? 'score-win' : 'score-loss') : (homeWon ? 'score-bold' : 'score-muted');
+    return `<span class="score-inline"><span class="${awayClass}">${g.awayScore}</span><span class="score-muted">–</span><span class="${homeClass}">${g.homeScore}</span></span>`;
+  }
+
+  // Non-tracked game: directional arrow pointing into the winning score
+  if (awayWon) {
+    return `<span class="score-inline"><span class="win-arrow">▶</span><span class="score-bold">${g.awayScore}</span><span class="score-muted">–${g.homeScore}</span></span>`;
+  }
+  if (homeWon) {
+    return `<span class="score-inline"><span class="score-muted">${g.awayScore}–</span><span class="score-bold">${g.homeScore}</span><span class="win-arrow">◀</span></span>`;
+  }
+  return `<span class="score-inline">${g.awayScore}–${g.homeScore}</span>`;
+}
+
+function buildGoogleCalendarUrl(g) {
+  const start = new Date(g.dateISO);
+  const end = new Date(start.getTime() + 2 * 60 * 60 * 1000);
+  const fmt = (d) => d.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
+  const title = `${g.away} at ${g.home} (NCAA Men's Basketball)`;
+  const details = `TV: ${g.tv || 'TBD'} | Quad ${g.quad} | ${g.relationDetail || ''}`;
+  const params = new URLSearchParams({
+    action: 'TEMPLATE',
+    text: title,
+    dates: `${fmt(start)}/${fmt(end)}`,
+    details: details,
+    location: g.venue || ''
+  });
+  return `https://calendar.google.com/calendar/render?${params.toString()}`;
+}
+
+function getRelationBadge(g) {
+  if (g.upset) return `<span class="rel-tag rel-upset">Upset Alert</span>`;
+  if (g.relation === 'Our Game') {
+    const tracked = getTrackedCodesInGame(g);
+    if (tracked.length === 2) return `<span class="rel-tag rel-tracked">NCSU vs CLT</span>`;
+    return `<span class="rel-tag rel-tracked">${tracked[0] || state.activeTeam}</span>`;
+  }
+  if (g.relation === 'Past Victory') return `<span class="rel-tag rel-win">Past Victory</span>`;
+  if (g.relation === 'Past Loss') return `<span class="rel-tag rel-loss">Past Loss</span>`;
+  return `<span class="rel-tag rel-future">Future Opponent</span>`;
+}
+
+/* ============================================================================
+   5. FILTERING & SORTING
+   ============================================================================ */
+function getFilteredGames() {
+  const team = state.activeTeam;
+  let list = state.games.filter(g => {
+    const inTeamFeed = g.forTeams.includes(team) || g.awayCode === team || g.homeCode === team;
+    if (!inTeamFeed) return false;
+
+    const isTrackedGame = g.awayCode === team || g.homeCode === team || g.awayCode === 'CLT' || g.homeCode === 'CLT' || g.awayCode === 'NCSU' || g.homeCode === 'NCSU';
+
+    // Smart "Big vs Small" threshold (never hides tracked games or upsets)
+    if (!isTrackedGame && !g.upset && state.bigOppCutoff < 999) {
+      if (g.net > state.bigOppCutoff) return false;
+    }
+
+    if (state.filter === 'live') return g.state === 'live';
+    if (state.filter === 'upcoming') return g.state === 'upcoming' || g.state === 'live';
+    if (state.filter === 'final') return g.state === 'final';
+    if (state.filter === 'q12') return g.quad === 1 || g.quad === 2;
+    if (state.filter === 'upsets') return g.upset;
+    if (state.filter === 'ours') return g.awayCode === team || g.homeCode === team;
+    return true;
+  });
+
+  // Sort
+  const dir = state.sortDir === 'asc' ? 1 : -1;
+  list.sort((a, b) => {
+    if (state.sortBy === 'date') {
+      return (new Date(a.dateISO) - new Date(b.dateISO)) * dir;
+    }
+    if (state.sortBy === 'quad') {
+      return (a.quad - b.quad) * dir || (new Date(b.dateISO) - new Date(a.dateISO));
+    }
+    if (state.sortBy === 'net') return (a.net - b.net) * dir;
+    if (state.sortBy === 'kp') return (a.kp - b.kp) * dir;
+    if (state.sortBy === 'tvk') return (a.tvk - b.tvk) * dir;
+    return 0;
+  });
+
+  return list;
+}
+
+function toggleSort(col) {
+  if (state.sortBy === col) {
+    state.sortDir = state.sortDir === 'asc' ? 'desc' : 'asc';
+  } else {
+    state.sortBy = col;
+    state.sortDir = (col === 'quad' || col === 'net' || col === 'kp' || col === 'tvk') ? 'asc' : 'desc';
+  }
+  renderViewport();
+}
+
+function sortArrow(col) {
+  if (state.sortBy !== col) return `<span class="sort-indicator">⇅</span>`;
+  return `<span class="sort-indicator">${state.sortDir === 'asc' ? '▲' : '▼'}</span>`;
+}
+
+/* ============================================================================
+   6. RENDER FUNCTIONS
+   ============================================================================ */
+function renderTopChrome() {
+  const prof = TEAM_PROFILES[state.activeTeam];
+  const color = PRIMARY_COLORS[state.activeTeam].hex;
+  document.documentElement.style.setProperty('--accent-active', color);
+  document.getElementById('brandName').textContent = prof.brand;
+
+  const btnNcsu = document.getElementById('btnNcsu');
+  const btnClt = document.getElementById('btnClt');
+  btnNcsu.className = 'team-btn' + (state.activeTeam === 'NCSU' ? ' active-ncsu' : '');
+  btnClt.className = 'team-btn' + (state.activeTeam === 'CLT' ? ' active-clt' : '');
+
+  document.querySelectorAll('.nav-tab').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.tab === state.activeTab);
+  });
+}
+
+function renderTicker() {
+  const el = document.getElementById('tickerStrip');
+  const tickerGames = state.games
+    .filter(g => g.forTeams.includes(state.activeTeam) || g.awayCode === state.activeTeam || g.homeCode === state.activeTeam)
+    .slice(0, 10);
+
+  let html = `<div class="ticker-label">NCAA<br/>SCORES</div>`;
+
+  tickerGames.forEach(g => {
+    const tracked = getTrackedCodesInGame(g);
+    let edgeStyle = '';
+    if (tracked.length === 2) {
+      edgeStyle = `border-top: 2px solid var(--ncsu-red); background: rgba(17,19,23,0.02);`;
+    } else if (tracked.length === 1) {
+      edgeStyle = `border-top: 2px solid ${PRIMARY_COLORS[tracked[0]].border}; background: ${PRIMARY_COLORS[tracked[0]].tint};`;
+    }
+
+    const isFinal = g.state === 'final';
+    const isLive = g.state === 'live';
+    const awayWon = isFinal && g.awayScore > g.homeScore;
+    const homeWon = isFinal && g.homeScore > g.awayScore;
+
+    const awayTracked = Boolean(PRIMARY_COLORS[g.awayCode]);
+    const homeTracked = Boolean(PRIMARY_COLORS[g.homeCode]);
+
+    const formatTickerScore = (score, won, isTracked) => {
+      if (score === null || score === undefined) return '';
+      if (isFinal && isTracked) {
+        return `<span class="ticker-score ${won ? 'tracked-win' : 'tracked-loss'}">${score}</span>`;
+      }
+      if (isFinal && won) {
+        return `<span class="ticker-score winner">${score}<span class="win-arrow">◀</span></span>`;
+      }
+      return `<span class="ticker-score">${score}</span>`;
+    };
+
+    html += `
+      <div class="ticker-card" style="${edgeStyle}" onclick="openModal('${g.id}')">
+        <div class="ticker-meta ${isLive ? 'live' : ''}">
+          <span>${isLive ? '● ' + g.timeOrStatus : (isFinal ? 'FINAL' : g.dateLabel + ' · ' + g.timeOrStatus)}</span>
+          <span>${g.tv || ''}</span>
+        </div>
+        <div class="ticker-row">
+          <div class="ticker-team ${awayWon ? 'winner' : ''}">
+            ${logoImg(g.away, 'team-logo-sm')}
+            <span class="ticker-team-name">${g.awayRank ? `<span class="rank-num">${g.awayRank}</span>` : ''}${g.awayCode}</span>
+          </div>
+          ${formatTickerScore(g.awayScore, awayWon, awayTracked)}
+        </div>
+        <div class="ticker-row">
+          <div class="ticker-team ${homeWon ? 'winner' : ''}">
+            ${logoImg(g.home, 'team-logo-sm')}
+            <span class="ticker-team-name">${g.homeRank ? `<span class="rank-num">${g.homeRank}</span>` : ''}${g.homeCode}</span>
+          </div>
+          ${formatTickerScore(g.homeScore, homeWon, homeTracked)}
+        </div>
+      </div>
+    `;
+  });
+
+  el.innerHTML = html;
+}
+
+function renderTeamHeader() {
+  const prof = TEAM_PROFILES[state.activeTeam];
+  const color = PRIMARY_COLORS[state.activeTeam].hex;
+  const el = document.getElementById('teamHeader');
+
+  el.innerHTML = `
+    <div>
+      <div class="team-title-row">
+        ${logoImg(PRIMARY_COLORS[state.activeTeam].name, 'team-logo-lg')}
+        <h1 class="team-title">${prof.title}</h1>
+        <span class="team-record tabular">${prof.record}</span>
+      </div>
+      <div class="metrics-strip tabular">
+        <span class="metric-item">NET <strong>#${prof.net}</strong></span>
+        <span class="metric-item">KenPom <strong>#${prof.kp}</strong></span>
+        <span class="metric-item">Torvik <strong>#${prof.tvk}</strong></span>
+        <span class="metric-item">SOS <strong>#${prof.sos}</strong></span>
+        <span class="metric-item">Q1 <strong>${prof.quads.Q1}</strong></span>
+        <span class="metric-item">Q2 <strong>${prof.quads.Q2}</strong></span>
+      </div>
+    </div>
+    <div class="bubble-box">
+      <div class="bubble-header">
+        <span>NCAA Bubble Projection</span>
+        <span class="bubble-status">${prof.bubbleText}</span>
+      </div>
+      <div class="bubble-track" title="Vertical line indicates projected 68-team cutline">
+        <div class="bubble-fill" style="width:${prof.bubblePct}%; background:${color};"></div>
+        <div class="bubble-cutline"></div>
+      </div>
+      <div class="bubble-scale">
+        <span>Out</span>
+        <span>Cutline (Last 4 In)</span>
+        <span>Lock</span>
+      </div>
+    </div>
+  `;
+}
+
+function renderFeedTab() {
+  const games = getFilteredGames();
+  const hasActiveFilter = state.filter !== 'all' || state.bigOppCutoff !== 100;
+
+  let html = `
+    <div class="toolbar">
+      <div class="filter-group">
+        ${[
+          ['all', 'All Games'],
+          ['live', 'Live'],
+          ['upcoming', 'Upcoming'],
+          ['final', 'Results'],
+          ['q12', 'Q1 / Q2'],
+          ['upsets', 'Upsets'],
+          ['ours', 'Our Games']
+        ].map(([k, lbl]) => `
+          <button class="filter-btn ${state.filter === k ? 'active' : ''}" onclick="setFilter('${k}')">${lbl}</button>
+        `).join('')}
+        ${hasActiveFilter ? `<button class="clear-btn" onclick="resetFilters()">Clear</button>` : ''}
+      </div>
+
+      <div class="toolbar-right">
+        <label class="threshold-control">
+          Watchlist Cutoff:
+          <select onchange="setCutoff(this.value)">
+            <option value="50" ${state.bigOppCutoff === 50 ? 'selected' : ''}>Top 50 NET</option>
+            <option value="100" ${state.bigOppCutoff === 100 ? 'selected' : ''}>Top 100 NET</option>
+            <option value="999" ${state.bigOppCutoff === 999 ? 'selected' : ''}>Show All</option>
+          </select>
+        </label>
+
+        <div class="view-toggle">
+          <button class="view-btn ${state.viewMode === 'table' ? 'active' : ''}" onclick="setViewMode('table')">Table</button>
+          <button class="view-btn ${state.viewMode === 'list' ? 'active' : ''}" onclick="setViewMode('list')">List</button>
+        </div>
+      </div>
+    </div>
+  `;
+
+  if (state.viewMode === 'table') {
+    html += `
+      <div class="panel">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th class="sortable ${state.sortBy === 'date' ? 'sorted' : ''}" onclick="toggleSort('date')">Date ${sortArrow('date')}</th>
+              <th>Score / Tip</th>
+              <th>Matchup</th>
+              <th class="col-center">Site</th>
+              <th>TV</th>
+              <th class="sortable col-center ${state.sortBy === 'quad' ? 'sorted' : ''}" onclick="toggleSort('quad')">Quad ${sortArrow('quad')}</th>
+              <th class="sortable col-num ${state.sortBy === 'net' ? 'sorted' : ''}" onclick="toggleSort('net')">NET ${sortArrow('net')}</th>
+              <th class="sortable col-num ${state.sortBy === 'kp' ? 'sorted' : ''}" onclick="toggleSort('kp')">KP ${sortArrow('kp')}</th>
+              <th class="sortable col-num ${state.sortBy === 'tvk' ? 'sorted' : ''}" onclick="toggleSort('tvk')">TVK ${sortArrow('tvk')}</th>
+              <th>Context</th>
+              <th class="col-center">Cal</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${games.length === 0 ? `<tr><td colspan="11" style="text-align:center; padding:24px; color:var(--text-muted);">No games match the current filter. <button class="clear-btn" onclick="resetFilters()">Clear filters</button></td></tr>` : games.map(g => {
+              const hl = getRowHighlightAttrs(g);
+              const awayBold = PRIMARY_COLORS[g.awayCode] || (g.state === 'final' && g.awayScore > g.homeScore);
+              const homeBold = PRIMARY_COLORS[g.homeCode] || (g.state === 'final' && g.homeScore > g.awayScore);
+              return `
+                <tr class="${hl.className}" style="${hl.style}" onclick="openModal('${g.id}')">
+                  <td class="tabular" style="font-weight:600; color:var(--text-secondary);">${g.dateLabel}</td>
+                  <td>${formatInlineScore(g)}</td>
+                  <td>
+                    <div class="matchup-cell">
+                      ${logoImg(g.away, 'team-logo-sm')}
+                      <span class="${awayBold ? 'team-name-bold' : ''}">${g.awayRank ? `<span class="rank-num">#${g.awayRank}</span>` : ''}${g.away}</span>
+                      <span class="vs-sep">${g.site === 'N' ? 'vs.' : '@'}</span>
+                      ${logoImg(g.home, 'team-logo-sm')}
+                      <span class="${homeBold ? 'team-name-bold' : ''}">${g.homeRank ? `<span class="rank-num">#${g.homeRank}</span>` : ''}${g.home}</span>
+                    </div>
+                  </td>
+                  <td class="col-center" style="color:var(--text-muted); font-weight:600;">${g.site}</td>
+                  <td class="tv-cell">${g.tv || '—'}</td>
+                  <td class="col-center"><span class="quad-tag q${g.quad}">Q${g.quad}</span></td>
+                  <td class="col-num">${g.net}</td>
+                  <td class="col-num">${g.kp}</td>
+                  <td class="col-num">${g.tvk}</td>
+                  <td>${getRelationBadge(g)}</td>
+                  <td class="col-center" onclick="event.stopPropagation()">
+                    ${g.state === 'upcoming' ? `<a class="cal-link" href="${buildGoogleCalendarUrl(g)}" target="_blank" rel="noopener noreferrer">+ Cal</a>` : '<span style="color:var(--text-muted);">—</span>'}
+                  </td>
+                </tr>
+              `;
+            }).join('')}
+          </tbody>
+        </table>
+      </div>
+    `;
+  } else {
+    // Editorial List View grouped by status
+    const groups = [
+      ['Live Now', games.filter(g => g.state === 'live')],
+      ['Upcoming', games.filter(g => g.state === 'upcoming')],
+      ['Recent Results', games.filter(g => g.state === 'final')]
+    ].filter(([, arr]) => arr.length > 0);
+
+    html += `<div class="panel">`;
+    if (groups.length === 0) {
+      html += `<div style="text-align:center; padding:24px; color:var(--text-muted);">No games match the current filter.</div>`;
+    } else {
+      groups.forEach(([title, arr]) => {
+        html += `<div class="list-group-header">${title}</div>`;
+        arr.forEach(g => {
+          const hl = getRowHighlightAttrs(g);
+          html += `
+            <div class="list-row ${hl.className}" style="${hl.style}" onclick="openModal('${g.id}')">
+              <div class="tabular" style="font-weight:600; color:var(--text-secondary);">${g.dateLabel} · <span class="tv-cell">${g.tv || ''}</span></div>
+              <div class="matchup-cell">
+                ${logoImg(g.away, 'team-logo-sm')}
+                <span class="${PRIMARY_COLORS[g.awayCode] ? 'team-name-bold' : ''}">${g.awayRank ? `<span class="rank-num">#${g.awayRank}</span>` : ''}${g.away}</span>
+                <span class="vs-sep">${g.site === 'N' ? 'vs.' : '@'}</span>
+                ${logoImg(g.home, 'team-logo-sm')}
+                <span class="${PRIMARY_COLORS[g.homeCode] ? 'team-name-bold' : ''}">${g.homeRank ? `<span class="rank-num">#${g.homeRank}</span>` : ''}${g.home}</span>
+              </div>
+              <div>${formatInlineScore(g)}</div>
+              <div class="hide-sm"><span class="quad-tag q${g.quad}">Q${g.quad}</span></div>
+              <div class="hide-sm">${getRelationBadge(g)}</div>
+              <div class="hide-sm" onclick="event.stopPropagation()">
+                ${g.state === 'upcoming' ? `<a class="cal-link" href="${buildGoogleCalendarUrl(g)}" target="_blank" rel="noopener noreferrer">+ Cal</a>` : ''}
+              </div>
+            </div>
+          `;
+        });
+      });
+    }
+    html += `</div>`;
+  }
+
+  return html;
+}
+
+function renderScheduleTab() {
+  const prof = TEAM_PROFILES[state.activeTeam];
+  const ourGames = state.games
+    .filter(g => g.awayCode === state.activeTeam || g.homeCode === state.activeTeam)
+    .sort((a, b) => new Date(a.dateISO) - new Date(b.dateISO));
+
+  return `
+    <div class="quad-summary-grid">
+      ${['Q1', 'Q2', 'Q3', 'Q4'].map(q => `
+        <div class="quad-card">
+          <span class="quad-card-title">Quad ${q[1]} Record</span>
+          <span class="quad-card-rec">${prof.quads[q]}</span>
+        </div>
+      `).join('')}
+    </div>
+
+    <div class="section-bar">
+      <div class="section-title">${prof.title} — 2026–27 Schedule & Results</div>
+      <span style="font-size:11px; color:var(--text-muted);">Sorted chronologically</span>
+    </div>
+    <div class="panel">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Opponent</th>
+            <th class="col-center">Site</th>
+            <th>TV</th>
+            <th class="col-center">Quad</th>
+            <th class="col-num">Opp NET</th>
+            <th class="col-num">Opp KP</th>
+            <th>Result / Tip</th>
+            <th class="col-center">Calendar</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${ourGames.map(g => {
+            const hl = getRowHighlightAttrs(g);
+            const isHome = g.homeCode === state.activeTeam;
+            const opp = isHome ? g.away : g.home;
+            const oppRank = isHome ? g.awayRank : g.homeRank;
+            const prefix = g.site === 'N' ? 'vs.' : (isHome ? 'vs.' : '@');
+            return `
+              <tr class="${hl.className}" style="${hl.style}" onclick="openModal('${g.id}')">
+                <td class="tabular" style="font-weight:600;">${g.dateLabel}</td>
+                <td>
+                  <div class="matchup-cell">
+                    <span class="vs-sep">${prefix}</span>
+                    ${logoImg(opp, 'team-logo-sm')}
+                    <span class="team-name-bold">${oppRank ? `<span class="rank-num">#${oppRank}</span>` : ''}${opp}</span>
+                  </div>
+                </td>
+                <td class="col-center" style="color:var(--text-muted); font-weight:600;">${g.site}</td>
+                <td class="tv-cell">${g.tv || '—'}</td>
+                <td class="col-center"><span class="quad-tag q${g.quad}">Q${g.quad}</span></td>
+                <td class="col-num">${g.net}</td>
+                <td class="col-num">${g.kp}</td>
+                <td>${formatInlineScore(g)}</td>
+                <td class="col-center" onclick="event.stopPropagation()">
+                  ${g.state === 'upcoming' ? `<a class="cal-link" href="${buildGoogleCalendarUrl(g)}" target="_blank" rel="noopener noreferrer">+ Google Cal</a>` : '<span style="color:var(--text-muted);">Final</span>'}
+                </td>
+              </tr>
+            `;
+          }).join('')}
+        </tbody>
+      </table>
+    </div>
+  `;
+}
+
+function renderSharedOpponentsTab() {
+  const rows = SHARED_OPPONENTS[state.activeTeam] || [];
+  const teamName = PRIMARY_COLORS[state.activeTeam].name;
+  return `
+    <div class="section-bar">
+      <div class="section-title">Shared Opponent Tracker — ${teamName} vs. Conference Rivals</div>
+      <span style="font-size:11px; color:var(--text-muted);">Margin comparison against common 2026–27 opponents</span>
+    </div>
+    <div class="panel">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Common Opponent</th>
+            <th class="col-num">NET</th>
+            <th class="col-center">Quad</th>
+            <th>${teamName} Result</th>
+            <th>Benchmark Rival</th>
+            <th>Rival Result</th>
+            <th class="col-num">Margin Edge</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${rows.map(r => {
+            const pos = r.edge.startsWith('+');
+            const neg = r.edge.startsWith('-');
+            return `
+              <tr>
+                <td><div class="matchup-cell">${logoImg(r.opponent, 'team-logo-sm')}<span class="team-name-bold">${r.opponent}</span></div></td>
+                <td class="col-num">${r.oppNet}</td>
+                <td class="col-center"><span class="quad-tag ${r.quad.toLowerCase()}">${r.quad}</span></td>
+                <td class="tabular" style="font-weight:600;">${r.ourRes}</td>
+                <td><div class="matchup-cell">${logoImg(r.rival, 'team-logo-sm')}<span>${r.rival}</span></div></td>
+                <td class="tabular">${r.rivalRes}</td>
+                <td class="col-num" style="font-weight:700; color:${pos ? 'var(--win-green)' : (neg ? 'var(--loss-red)' : 'var(--text-muted)')};">${r.edge}</td>
+              </tr>
+            `;
+          }).join('')}
+        </tbody>
+      </table>
+    </div>
+  `;
+}
+
+function renderStandingsTab() {
+  const confs = Object.keys(STANDINGS_DATA);
+  const rows = STANDINGS_DATA[state.standingsConf] || [];
+  return `
+    <div class="section-bar">
+      <div class="section-title">Conference Standings — ${state.standingsConf}</div>
+      <div class="filter-group">
+        ${confs.map(c => `
+          <button class="filter-btn ${state.standingsConf === c ? 'active' : ''}" onclick="setStandingsConf('${c}')">${c}</button>
+        `).join('')}
+      </div>
+    </div>
+    <div class="panel">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th class="col-center" style="width:42px;">#</th>
+            <th>Team</th>
+            <th class="col-center">Conf</th>
+            <th class="col-center">Overall</th>
+            <th class="col-num">NET</th>
+            <th class="col-num">KenPom</th>
+            <th class="col-center">Streak</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${rows.map((r, i) => {
+            const hl = r.code && PRIMARY_COLORS[r.code]
+              ? `box-shadow: inset 3px 0 0 0 ${PRIMARY_COLORS[r.code].border}; background-color: ${PRIMARY_COLORS[r.code].tint};`
+              : '';
+            return `
+              <tr style="${hl}">
+                <td class="col-center tabular" style="color:var(--text-muted); font-weight:600;">${i + 1}</td>
+                <td><div class="matchup-cell">${logoImg(r.team, 'team-logo-sm')}<span class="team-name-bold">${r.team}</span></div></td>
+                <td class="col-center tabular" style="font-weight:600;">${r.conf}</td>
+                <td class="col-center tabular">${r.ovr}</td>
+                <td class="col-num">${r.net}</td>
+                <td class="col-num">${r.kp}</td>
+                <td class="col-center tabular" style="font-weight:600; color:${r.streak.startsWith('W') ? 'var(--win-green)' : 'var(--loss-red)'};">${r.streak}</td>
+              </tr>
+            `;
+          }).join('')}
+        </tbody>
+      </table>
+    </div>
+  `;
+}
+
+function renderTop25Tab() {
+  return `
+    <div class="section-bar">
+      <div class="section-title">AP Top 25 Men's Basketball Rankings</div>
+      <span style="font-size:11px; color:var(--text-muted);">Click "Sync ESPN" in the top bar to refresh live AP Poll</span>
+    </div>
+    <div class="panel">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th class="col-center" style="width:48px;">RK</th>
+            <th>Team</th>
+            <th>Conf</th>
+            <th class="col-center">Record</th>
+            <th class="col-num">NET</th>
+            <th class="col-num">KP</th>
+            <th>Next / Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${TOP25_DATA.map(t => `
+            <tr>
+              <td class="col-center tabular" style="font-weight:700;">${t.rank}</td>
+              <td><div class="matchup-cell">${logoImg(t.team, 'team-logo-sm', t.espnId)}<span class="team-name-bold">${t.team}</span></div></td>
+              <td style="color:var(--text-secondary);">${t.conf || '—'}</td>
+              <td class="col-center tabular" style="font-weight:600;">${t.rec}</td>
+              <td class="col-num">${t.net || '—'}</td>
+              <td class="col-num">${t.kp || '—'}</td>
+              <td style="color:var(--text-secondary);">${t.next || '—'}</td>
+            </tr>
+          `).join('')}
+        </tbody>
+      </table>
+    </div>
+  `;
+}
+
+function renderViewport() {
+  const vp = document.getElementById('tabViewport');
+  if (state.activeTab === 'feed') vp.innerHTML = renderFeedTab();
+  else if (state.activeTab === 'schedule') vp.innerHTML = renderScheduleTab();
+  else if (state.activeTab === 'shared') vp.innerHTML = renderSharedOpponentsTab();
+  else if (state.activeTab === 'standings') vp.innerHTML = renderStandingsTab();
+  else if (state.activeTab === 'top25') vp.innerHTML = renderTop25Tab();
+}
+
+function renderAll() {
+  renderTopChrome();
+  renderTicker();
+  renderTeamHeader();
+  renderViewport();
+}
+
+/* ============================================================================
+   7. MODAL & USER INTERACTIONS
+   ============================================================================ */
+function openModal(gameId) {
+  const g = state.games.find(x => x.id === gameId);
+  if (!g) return;
+  document.getElementById('modalTitle').textContent = `${g.away} ${g.site === 'N' ? 'vs.' : '@'} ${g.home}`;
+
+  const body = document.getElementById('modalBody');
+  body.innerHTML = `
+    <div class="modal-scoreboard">
+      <div class="modal-team">
+        ${logoImg(g.away, 'team-logo-lg')}
+        <div class="modal-team-name">${g.awayRank ? '#' + g.awayRank + ' ' : ''}${g.away}</div>
+        <div class="modal-score-big">${g.awayScore !== null ? g.awayScore : '—'}</div>
+      </div>
+      <div style="text-align:center;">
+        <div style="font-size:11px; font-weight:700; text-transform:uppercase; color:var(--text-muted);">${g.dateLabel}</div>
+        <div style="font-size:12px; font-weight:700; margin-top:2px;">${g.timeOrStatus}</div>
+        <div style="margin-top:6px;"><span class="quad-tag q${g.quad}">Quad ${g.quad}</span></div>
+      </div>
+      <div class="modal-team">
+        ${logoImg(g.home, 'team-logo-lg')}
+        <div class="modal-team-name">${g.homeRank ? '#' + g.homeRank + ' ' : ''}${g.home}</div>
+        <div class="modal-score-big">${g.homeScore !== null ? g.homeScore : '—'}</div>
+      </div>
+    </div>
+
+    <div class="modal-details-grid">
+      <div class="modal-stat">
+        <div class="modal-stat-label">Venue & Site</div>
+        <div class="modal-stat-val">${g.venue || 'TBD'} (${g.site})</div>
+      </div>
+      <div class="modal-stat">
+        <div class="modal-stat-label">Broadcast</div>
+        <div class="modal-stat-val">${g.tv || 'TBD'}</div>
+      </div>
+      <div class="modal-stat">
+        <div class="modal-stat-label">Ratings (NET / KP / TVK)</div>
+        <div class="modal-stat-val tabular">#${g.net} / #${g.kp} / #${g.tvk}</div>
+      </div>
+      <div class="modal-stat">
+        <div class="modal-stat-label">Resume Tag</div>
+        <div class="modal-stat-val">${getRelationBadge(g)}</div>
+      </div>
+    </div>
+
+    <div style="font-size:12px; color:var(--text-secondary); margin-bottom:14px;">
+      ${g.relationDetail || 'Tracked college basketball matchup.'}
+    </div>
+
+    <div class="modal-footer">
+      <span style="font-size:11px; color:var(--text-muted);">ID: ${g.id}</span>
+      ${g.state === 'upcoming'
+        ? `<a class="cal-link" href="${buildGoogleCalendarUrl(g)}" target="_blank" rel="noopener noreferrer">+ Add to Google Calendar</a>`
+        : `<span style="font-size:11px; font-weight:600; color:var(--text-secondary);">Completed / In Progress</span>`}
+    </div>
+  `;
+
+  document.getElementById('gameModal').classList.add('open');
+}
+
+function closeModal() {
+  document.getElementById('gameModal').classList.remove('open');
+}
+
+function setFilter(f) { state.filter = f; renderViewport(); }
+function setCutoff(val) { state.bigOppCutoff = Number(val); renderViewport(); }
+function setViewMode(m) { state.viewMode = m; renderViewport(); }
+function setStandingsConf(c) { state.standingsConf = c; renderViewport(); }
+function resetFilters() {
+  state.filter = 'all';
+  state.bigOppCutoff = 100;
+  renderViewport();
+}
+
+/* ============================================================================
+   8. LIVE ESPN PUBLIC API SYNC (READ-ONLY, SAFE FALLBACK)
+   ============================================================================ */
+async function syncLiveEspn() {
+  const dot = document.getElementById('syncDot');
+  const text = document.getElementById('syncText');
+  const note = document.getElementById('dataSourceNote');
+  dot.classList.add('syncing');
+  text.textContent = 'Syncing...';
+
+  try {
+    const [sbRes, rankRes] = await Promise.all([
+      fetch('https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?limit=100'),
+      fetch('https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/rankings')
+    ]);
+
+    let addedCount = 0;
+    if (sbRes.ok) {
+      const sb = await sbRes.json();
+      const events = sb.events || [];
+      const liveMapped = [];
+
+      events.forEach(ev => {
+        const comp = ev.competitions && ev.competitions[0];
+        if (!comp) return;
+        const home = comp.competitors.find(c => c.homeAway === 'home');
+        const away = comp.competitors.find(c => c.homeAway === 'away');
+        if (!home || !away) return;
+
+        const homeId = String(home.team.id);
+        const awayId = String(away.team.id);
+        const isNcsu = homeId === '152' || awayId === '152';
+        const isClt = homeId === '2429' || awayId === '2429';
+        const hasRanked = (home.curatedRank && home.curatedRank.current <= 25) || (away.curatedRank && away.curatedRank.current <= 25);
+
+        if (!isNcsu && !isClt && !hasRanked) return;
+
+        const stType = ev.status?.type?.state;
+        const gameState = stType === 'in' ? 'live' : (stType === 'post' ? 'final' : 'upcoming');
+        const dt = new Date(ev.date);
+        const dateLabel = dt.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+        const timeOrStatus = gameState === 'upcoming'
+          ? dt.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' })
+          : (ev.status?.type?.shortDetail || 'Final');
+
+        const hCode = homeId === '152' ? 'NCSU' : (homeId === '2429' ? 'CLT' : (home.team.abbreviation || home.team.shortDisplayName));
+        const aCode = awayId === '152' ? 'NCSU' : (awayId === '2429' ? 'CLT' : (away.team.abbreviation || away.team.shortDisplayName));
+
+        TEAM_IDS[home.team.shortDisplayName] = homeId;
+        TEAM_IDS[away.team.shortDisplayName] = awayId;
+
+        liveMapped.push({
+          id: 'espn-' + ev.id,
+          dateISO: ev.date,
+          dateLabel,
+          timeOrStatus,
+          state: gameState,
+          away: away.team.shortDisplayName,
+          awayCode: aCode,
+          awayRank: away.curatedRank?.current <= 25 ? away.curatedRank.current : null,
+          awayScore: gameState === 'upcoming' ? null : Number(away.score),
+          home: home.team.shortDisplayName,
+          homeCode: hCode,
+          homeRank: home.curatedRank?.current <= 25 ? home.curatedRank.current : null,
+          homeScore: gameState === 'upcoming' ? null : Number(home.score),
+          site: comp.neutralSite ? 'N' : (isHomeOrAway(homeId, awayId)),
+          venue: comp.venue?.fullName || 'TBD',
+          tv: comp.broadcasts?.[0]?.names?.[0] || 'ESPN+',
+          quad: hasRanked ? 1 : 2,
+          net: hasRanked ? 18 : 65,
+          kp: hasRanked ? 18 : 65,
+          tvk: hasRanked ? 18 : 65,
+          forTeams: isClt && !isNcsu ? ['CLT'] : (isNcsu && !isClt ? ['NCSU'] : ['NCSU', 'CLT']),
+          relation: (isNcsu || isClt) ? 'Our Game' : 'Future Opponent',
+          relationDetail: 'Synced live from ESPN Scoreboard API',
+          upset: false,
+          bigOpp: true
+        });
+      });
+
+      if (liveMapped.length > 0) {
+        // Merge live ESPN games at top while retaining built-in demo games for full context
+        const existingIds = new Set(liveMapped.map(x => x.id));
+        state.games = [...liveMapped, ...INITIAL_GAMES.filter(x => !existingIds.has(x.id))];
+        addedCount = liveMapped.length;
+      }
+    }
+
+    if (rankRes.ok) {
+      const rData = await rankRes.json();
+      const ap = (rData.rankings || []).find(r => (r.name || '').toLowerCase().includes('ap')) || rData.rankings?.[0];
+      if (ap && ap.ranks && ap.ranks.length > 0) {
+        TOP25_DATA = ap.ranks.map(item => ({
+          rank: item.current,
+          team: item.team.nickname || item.team.location,
+          espnId: String(item.team.id),
+          rec: item.recordSummary || '—',
+          conf: item.team.groups?.shortName || '—',
+          net: item.current,
+          kp: item.current,
+          next: item.trend ? `Trend: ${item.trend}` : '—'
+        }));
+      }
+    }
+
+    const ts = new Date().toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+    note.textContent = `Synced with ESPN live API at ${ts} (${addedCount} live/ranked games merged + AP Top 25 updated).`;
+    renderAll();
+  } catch (err) {
+    note.textContent = `Live ESPN sync unavailable from this browser context (${err.message}). Showing built-in working dataset.`;
+  } finally {
+    dot.classList.remove('syncing');
+    text.textContent = 'Sync ESPN';
+  }
+}
+
+function isHomeOrAway(homeId, awayId) {
+  if (homeId === '152' || homeId === '2429') return 'H';
+  if (awayId === '152' || awayId === '2429') return 'A';
+  return 'H';
+}
+
+/* ============================================================================
+   9. EVENT LISTENERS & BOOT
+   ============================================================================ */
+document.getElementById('navTabs').addEventListener('click', (e) => {
+  const btn = e.target.closest('.nav-tab');
+  if (!btn) return;
+  state.activeTab = btn.dataset.tab;
+  renderTopChrome();
+  renderViewport();
+});
+
+document.getElementById('btnNcsu').addEventListener('click', () => {
+  state.activeTeam = 'NCSU';
+  state.standingsConf = 'ACC';
+  renderAll();
+});
+
+document.getElementById('btnClt').addEventListener('click', () => {
+  state.activeTeam = 'CLT';
+  state.standingsConf = 'AAC';
+  renderAll();
+});
+
+document.getElementById('syncEspnBtn').addEventListener('click', syncLiveEspn);
+document.getElementById('modalCloseBtn').addEventListener('click', closeModal);
+document.getElementById('gameModal').addEventListener('click', (e) => {
+  if (e.target.id === 'gameModal') closeModal();
+});
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') closeModal();
+});
+
+renderAll();
+</script>
+</body>
+</html>
