@@ -4,6 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>The Tobacco Road Ledger — NC State &amp; Charlotte Hoops</title>
+  <link id="dynamicFavicon" rel="icon" type="image/png" href="https://a.espncdn.com/i/teamlogos/ncaa/500/152.png" />
+  <link id="dynamicAppleIcon" rel="apple-touch-icon" href="https://a.espncdn.com/i/teamlogos/ncaa/500/152.png" />
   <style>
     :root {
       --paper: #FAF8F4;
@@ -463,6 +465,77 @@
       overflow: hidden;
       text-overflow: ellipsis;
     }
+    .quad-games-list {
+      margin-top: 7px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .quad-game-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 11px;
+      padding: 2px 4px;
+      margin: 0 -4px;
+      border-radius: 3px;
+      cursor: pointer;
+      transition: background 0.12s;
+    }
+    .quad-game-row:hover { background: var(--surface-alt); }
+    .quad-game-left {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      min-width: 0;
+    }
+    .quad-wl {
+      font-family: var(--mono);
+      font-size: 9.5px;
+      font-weight: 700;
+      width: 15px;
+      height: 15px;
+      line-height: 15px;
+      text-align: center;
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+    .quad-wl.w { color: var(--win); background: #F0FDF4; border: 1px solid #BBF7D0; }
+    .quad-wl.l { color: var(--loss); background: #FEF2F2; border: 1px solid #FECACA; }
+    .quad-opp-name {
+      color: var(--ink);
+      font-weight: 500;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .quad-opp-net {
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--ink-muted);
+      margin-left: 2px;
+    }
+    .quad-game-score {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      color: var(--ink-secondary);
+      flex-shrink: 0;
+    }
+    .quad-expand-btn {
+      margin-top: 4px;
+      padding: 2px 0;
+      border: none;
+      background: transparent;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--accent);
+      cursor: pointer;
+      text-align: left;
+      align-self: flex-start;
+    }
+    .quad-expand-btn:hover { text-decoration: underline; }
 
     /* Recent Form Strip */
     .form-strip {
@@ -927,6 +1000,110 @@
     .care-team.care-upset { border-bottom-color: #D97706; }
     .non-care-team { color: var(--ink-secondary); }
 
+    .filter-sep {
+      width: 1px;
+      height: 18px;
+      background: var(--rule-strong);
+      margin: 0 4px;
+      align-self: center;
+    }
+    .quad-chip-btn {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 8px;
+    }
+    .underline-legend {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px 16px;
+      padding: 8px 12px;
+      margin-bottom: 12px;
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: 4px;
+      font-size: 11.5px;
+      color: var(--ink-secondary);
+    }
+    .legend-title {
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .row-clickable { cursor: pointer !important; }
+    .row-clickable:hover td { background: rgba(15, 23, 42, 0.035); }
+    .row-played-t25 {
+      box-shadow: inset 3px 0 0 0 #0369A1;
+      background-color: rgba(3, 105, 161, 0.06);
+    }
+    .row-played-t25:hover td { background-color: rgba(3, 105, 161, 0.10); }
+    .opp-pill {
+      display: inline-flex;
+      align-items: center;
+      font-family: var(--mono);
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      padding: 1px 6px;
+      border-radius: 3px;
+      margin-left: 8px;
+      flex-shrink: 0;
+    }
+    .opp-pill.played { color: #0369A1; background: #E0F2FE; border: 1px solid #BAE6FD; }
+    .opp-pill.beat { color: var(--win); background: #F0FDF4; border: 1px solid #BBF7D0; }
+    .opp-pill.lost { color: var(--loss); background: #FEF2F2; border: 1px solid #FECACA; }
+    .opp-pill.sched { color: #57534E; background: #F5F5F4; border: 1px solid #D6D3D1; }
+    .opp-pill.live { color: #B91C1C; background: #FEE2E2; border: 1px solid #FECACA; }
+    .rel-clickable { cursor: pointer; }
+    .rel-clickable:hover { filter: brightness(0.92); text-decoration: underline; }
+    .key-toggle-btn {
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      background: transparent;
+      border: 1px solid var(--rule-strong);
+      border-radius: 3px;
+      padding: 2px 7px;
+      cursor: pointer;
+    }
+    .key-toggle-btn:hover { color: var(--ink); border-color: var(--ink); }
+    .key-bar-collapsed {
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+    }
+    .section-head-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .ics-btn {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ink);
+      background: var(--surface);
+      border: 1px solid var(--rule-strong);
+      border-radius: 4px;
+      padding: 5px 10px;
+      cursor: pointer;
+      transition: background 0.12s, border-color 0.12s;
+    }
+    .ics-btn:hover { background: var(--surface-alt); border-color: var(--ink); }
+
     .tv-cell { font-family: var(--mono); font-size: 10.5px; color: var(--ink-muted); }
 
     .cal-link, .espn-link {
@@ -1175,7 +1352,7 @@
           <span class="sync-dot syncing" id="syncDot"></span>
           <span id="syncText">Loading...</span>
         </button>
-        <span id="mastRatingsMeta">Ratings: Warren Nolan &amp; BartTorvik</span>
+        <span id="mastRatingsMeta">D1 Ratings</span>
       </div>
     </header>
   </div>
@@ -1186,8 +1363,8 @@
       <nav class="sub-nav" id="navTabs">
         <button class="nav-tab active" data-tab="feed">Feed</button>
         <button class="nav-tab" data-tab="schedule">Schedule</button>
-        <button class="nav-tab" data-tab="shared">Shared Opponents</button>
-        <button class="nav-tab" data-tab="standings">Standings</button>
+        <!-- Temporarily disabled: <button class="nav-tab" data-tab="shared">Shared Opponents</button> -->
+        <button class="nav-tab" data-tab="standings" id="navStandingsTab">ACC Standings</button>
         <button class="nav-tab" data-tab="top25">Top 25</button>
       </nav>
       <div class="program-strip" role="group" aria-label="Tracked Program Switcher">
@@ -1285,11 +1462,14 @@ const QUICK_CONFS = ['ACC', 'AAC', 'SEC', 'Big 12', 'Big Ten', 'Big East'];
 const state = {
   activeTeam: 'NCSU',
   activeTab: 'feed',
-  viewMode: 'table',       // 'table' | 'list'
-  filter: 'all',           // 'all' | 'today' | 'live' | 'rivals' | 'q12' | 'upsets' | 'ours'
+  filter: 'all',           // 'all' | 'today' | 'live' | 'beaten' | 'future' | 'rivals' | 'upsets'
+  quadFilter: [],          // [] or subset of [1, 2, 3, 4]
+  schedQuadFilter: [],     // [] or subset of [1, 2, 3, 4] for Schedule tab
+  expandAllQuads: false,   // expands/collapses all 4 quad cards together
+  showKey: false,
   windowMode: '14d',       // '14d' | 'season'
-  bigOppCutoff: 100,       // 50 | 100 | 999
-  sortBy: 'matchday',      // 'matchday' | 'date' | 'quad' | 'net' | 'kp' | 'tvk'
+  bigOppCutoff: 50,        // 50 | 100 | 999
+  sortBy: 'matchday',      // 'matchday' | 'date' | 'quad' | 'net' | 'kp' | 'tvk' | 'context'
   sortDir: 'asc',
   standingsConf: 'ACC',
 
@@ -1306,8 +1486,8 @@ const state = {
   standingsOrder: [],
   top25: [],
   profiles: {
-    NCSU: { record: '—', overallRec: '—', net: null, kp: null, tvk: null, bpi: null, sos: null, quads: { Q1: '0-0', Q2: '0-0', Q3: '0-0', Q4: '0-0' }, quadRaw: { 1: [0,0], 2: [0,0], 3: [0,0], 4: [0,0] }, quadNotes: { 1: '', 2: '', 3: '', 4: '' }, last6: [], streak: '—', nextGame: null },
-    CLT:  { record: '—', overallRec: '—', net: null, kp: null, tvk: null, bpi: null, sos: null, quads: { Q1: '0-0', Q2: '0-0', Q3: '0-0', Q4: '0-0' }, quadRaw: { 1: [0,0], 2: [0,0], 3: [0,0], 4: [0,0] }, quadNotes: { 1: '', 2: '', 3: '', 4: '' }, last6: [], streak: '—', nextGame: null }
+    NCSU: { record: '—', overallRec: '—', net: null, kp: null, tvk: null, bpi: null, sos: null, quads: { Q1: '0-0', Q2: '0-0', Q3: '0-0', Q4: '0-0' }, quadRaw: { 1: [0,0], 2: [0,0], 3: [0,0], 4: [0,0] }, quadNotes: { 1: '', 2: '', 3: '', 4: '' }, quadGames: { 1: [], 2: [], 3: [], 4: [] }, last6: [], streak: '—', nextGame: null },
+    CLT:  { record: '—', overallRec: '—', net: null, kp: null, tvk: null, bpi: null, sos: null, quads: { Q1: '0-0', Q2: '0-0', Q3: '0-0', Q4: '0-0' }, quadRaw: { 1: [0,0], 2: [0,0], 3: [0,0], 4: [0,0] }, quadNotes: { 1: '', 2: '', 3: '', 4: '' }, quadGames: { 1: [], 2: [], 3: [], 4: [] }, last6: [], streak: '—', nextGame: null }
   },
   summaryCache: {},
   modalBoxTeamIdx: 0,
@@ -1388,7 +1568,7 @@ function readUrlState() {
     state.standingsConf = PRIMARY_COLORS[t].conf;
   }
   const tab = (params.get('tab') || '').toLowerCase();
-  if (['feed', 'schedule', 'shared', 'standings', 'top25'].includes(tab)) {
+  if (['feed', 'schedule', 'standings', 'top25'].includes(tab)) {
     state.activeTab = tab;
   }
 }
@@ -1584,8 +1764,16 @@ function getRelationBadge(g, teamCode) {
 
   const focalShort = shortTeamName(m.focalName || '');
   const rel = m.focalRel || g.relByTeam?.[teamCode] || 'Future Opponent';
-  if (rel === 'Past Victory') return `<span class="rel-tag rel-win" title="${tip}">Beat · ${focalShort}</span>`;
-  if (rel === 'Past Loss') return `<span class="rel-tag rel-loss" title="${tip}">Lost · ${focalShort}</span>`;
+  if (rel === 'Past Victory' || rel === 'Past Loss') {
+    const ourMatch = findOurGameVsOpponent(teamCode, m.focalId);
+    const cls = rel === 'Past Victory' ? 'rel-win' : 'rel-loss';
+    const label = rel === 'Past Victory' ? `Beat · ${focalShort}` : `Lost · ${focalShort}`;
+    if (ourMatch) {
+      const clickTip = `Click to view our game vs ${m.focalName}`;
+      return `<span class="rel-tag ${cls} rel-clickable" title="${clickTip}" onclick="event.stopPropagation(); openModal('${ourMatch.id}')">${label}</span>`;
+    }
+    return `<span class="rel-tag ${cls}" title="${tip}">${label}</span>`;
+  }
   if (rel === 'Rival') return `<span class="rel-tag rel-rival" title="${tip}">Rival · ${focalShort}</span>`;
   return `<span class="rel-tag rel-future" title="${tip}">Future · ${focalShort}</span>`;
 }
@@ -1923,6 +2111,7 @@ function rebuildDerivedModel() {
     const qRec = { 1: [0, 0], 2: [0, 0], 3: [0, 0], 4: [0, 0] };
     const qWins = { 1: [], 2: [], 3: [], 4: [] };
     const qLosses = { 1: [], 2: [], 3: [], 4: [] };
+    const quadGames = { 1: [], 2: [], 3: [], 4: [] };
     const completed = [];
 
     ourGames.forEach(g => {
@@ -1937,10 +2126,26 @@ function rebuildDerivedModel() {
       completed.push({ id: g.id, won, oppName, score: `${myScore}–${oppScore}`, dateLabel: g.dateLabel });
 
       const q = g.metricsByTeam?.[code]?.quad ?? g.quad;
+      const oppNet = g.metricsByTeam?.[code]?.net ?? g.net;
+      const site = g.metricsByTeam?.[code]?.site ?? g.site;
       if (q && qRec[q]) {
         if (won) { qRec[q][0]++; qWins[q].push(oppName); }
         else { qRec[q][1]++; qLosses[q].push(oppName); }
+        quadGames[q].push({
+          id: g.id,
+          won,
+          oppName,
+          oppNet,
+          site,
+          score: `${myScore}–${oppScore}`,
+          dateLabel: g.dateLabel,
+          dateISO: g.dateISO
+        });
       }
+    });
+
+    [1, 2, 3, 4].forEach(q => {
+      quadGames[q].sort((a, b) => new Date(b.dateISO) - new Date(a.dateISO));
     });
 
     const quadNotes = {};
@@ -1987,6 +2192,7 @@ function rebuildDerivedModel() {
       },
       quadRaw: qRec,
       quadNotes,
+      quadGames,
       last6: completed.slice(-6),
       streak,
       nextGame
@@ -2013,7 +2219,7 @@ async function loadLocalRatings() {
       ? `ratings.json (${cnt} D1 teams${data.updated_at ? ', ' + new Date(data.updated_at).toLocaleDateString() : ''})`
       : 'ratings.json empty — run python3 update_data.py';
     document.getElementById('mastRatingsMeta').textContent = cnt > 0
-      ? `Warren Nolan & BartTorvik · ${cnt} D1 Teams`
+      ? `D1 Ratings · ${cnt} Teams`
       : 'ratings.json not loaded';
     return cnt > 0;
   } catch (_) {
@@ -2242,9 +2448,9 @@ function getFilteredGames() {
     const m = getGameMetrics(g, team);
     const isRival = g.isRivalFor && g.isRivalFor.includes(team);
     const isToday = getDateKeyFromISO(g.dateISO) === today || g.state === 'live';
-    const bypassCutoffFilter = ['rivals', 'beaten', 'future', 'lost'].includes(state.filter);
+    const bypassCutoffFilter = ['rivals', 'beaten', 'future', 'lost'].includes(state.filter) || state.quadFilter.length > 0;
 
-    if (state.windowMode === '14d' && state.filter !== 'ours') {
+    if (state.windowMode === '14d') {
       const diff = daysFromToday(g.dateISO);
       if (Math.abs(diff) > 7 && g.state !== 'live') return false;
     }
@@ -2259,14 +2465,14 @@ function getFilteredGames() {
       }
     }
 
+    if (state.quadFilter.length > 0 && !state.quadFilter.includes(m.quad)) return false;
+
     if (state.filter === 'today') return isToday;
     if (state.filter === 'live') return g.state === 'live';
-    if (state.filter === 'ours') return isOurGame;
     if (state.filter === 'beaten') return m.hasPastVictory && !isOurGame;
     if (state.filter === 'future') return m.hasFutureOpp && !isOurGame;
     if (state.filter === 'lost') return m.hasPastLoss && !isOurGame;
     if (state.filter === 'rivals') return isRival;
-    if (state.filter === 'q12') return m.quad === 1 || m.quad === 2;
     if (state.filter === 'upsets') return g.upset;
     return true;
   });
@@ -2309,9 +2515,25 @@ function sortArrow(col) {
 /* ============================================================================
    8. RENDER FUNCTIONS (EDITORIAL BROADSHEET)
    ============================================================================ */
+const CLASSIC_FAVICONS = {
+  NCSU: 'https://trademarks.ncsu.edu/wp-content/uploads/sites/489/2026/08/slobbering-wolf-1024x576.jpg',
+  CLT: 'https://cdn.dribbble.com/userupload/7379165/file/original-181d62e13f547820a299e859aad4f42f.jpg?crop=0x0-2568x1926'
+};
+
+function updateFavicon(teamCode, espnId, activeTab) {
+  const url = (activeTab === 'feed' && CLASSIC_FAVICONS[teamCode])
+    ? CLASSIC_FAVICONS[teamCode]
+    : `https://a.espncdn.com/i/teamlogos/ncaa/500/${espnId}.png`;
+  const fav = document.getElementById('dynamicFavicon');
+  const apple = document.getElementById('dynamicAppleIcon');
+  if (fav && fav.getAttribute('href') !== url) fav.setAttribute('href', url);
+  if (apple && apple.getAttribute('href') !== url) apple.setAttribute('href', url);
+}
+
 function renderTopChrome() {
   const cfg = PRIMARY_COLORS[state.activeTeam];
   document.documentElement.style.setProperty('--accent', cfg.hex);
+  updateFavicon(state.activeTeam, cfg.espnId, state.activeTab);
 
   const todayStr = new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
   document.getElementById('mastLeft').innerHTML = `${cfg.edition}<br/>Vol. 2026–27 · ${todayStr}`;
@@ -2323,6 +2545,9 @@ function renderTopChrome() {
 
   document.getElementById('btnNcsu').className = 'prog-btn' + (state.activeTeam === 'NCSU' ? ' active-ncsu' : '');
   document.getElementById('btnClt').className = 'prog-btn' + (state.activeTeam === 'CLT' ? ' active-clt' : '');
+
+  const stTab = document.getElementById('navStandingsTab');
+  if (stTab) stTab.textContent = `${cfg.conf} Standings`;
 
   document.querySelectorAll('.nav-tab').forEach(btn => {
     btn.classList.toggle('active', btn.dataset.tab === state.activeTab);
@@ -2429,18 +2654,7 @@ function renderHeroSection() {
   // Full Editorial Broadsheet Lead Section on Feed tab
   const pctStr = prof.net ? `Top ${Math.max(1, Math.round((prof.net / state.ratingsCount) * 100))}% D1` : 'NET Rank';
 
-  const quadBarsHtml = [1, 2, 3, 4].map(q => {
-    const [qw, ql] = prof.quadRaw[q] || [0, 0];
-    const total = qw + ql;
-    const pct = total > 0 ? Math.max(10, Math.round((qw / total) * 100)) : 0;
-    return `
-      <div class="quad-item q${q}-bar">
-        <div class="quad-head"><span class="quad-name">Quad ${q}</span><span class="quad-score">${qw}–${ql}</span></div>
-        <div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div>
-        <div class="quad-note" title="${prof.quadNotes[q] || ''}">${prof.quadNotes[q] || 'No games yet'}</div>
-      </div>
-    `;
-  }).join('');
+  const quadBarsHtml = renderQuadProfileHtml(prof, state.activeTeam);
 
   const formChipsHtml = prof.last6.length > 0
     ? prof.last6.map(item => `
@@ -2616,10 +2830,51 @@ function renderTableRowsWithDividers(games) {
   return html;
 }
 
+function renderQuadProfileHtml(prof, teamCode) {
+  return [1, 2, 3, 4].map(q => {
+    const [qw, ql] = prof.quadRaw[q] || [0, 0];
+    const total = qw + ql;
+    const pct = total > 0 ? Math.max(10, Math.round((qw / total) * 100)) : 0;
+    const allGames = (prof.quadGames && prof.quadGames[q]) ? prof.quadGames[q] : [];
+    const isExpanded = !!state.expandAllQuads;
+    const visibleGames = isExpanded ? allGames : allGames.slice(0, 2);
+    const remaining = allGames.length - visibleGames.length;
+
+    const gamesHtml = allGames.length === 0
+      ? `<div class="quad-note">No D1 games yet</div>`
+      : `
+        <div class="quad-games-list">
+          ${visibleGames.map(item => `
+            <div class="quad-game-row" onclick="openModal('${item.id}')" title="${item.dateLabel} (${item.site}): ${item.won ? 'W' : 'L'} vs ${item.oppName} ${item.score}">
+              <div class="quad-game-left">
+                <span class="quad-wl ${item.won ? 'w' : 'l'}">${item.won ? 'W' : 'L'}</span>
+                <span class="quad-opp-name">${item.oppName}${item.oppNet ? `<span class="quad-opp-net">#${item.oppNet}</span>` : ''}</span>
+              </div>
+              <span class="quad-game-score">${item.score}</span>
+            </div>
+          `).join('')}
+          ${allGames.length > 2 ? `
+            <button class="quad-expand-btn" onclick="toggleQuadExpand()">
+              ${isExpanded ? 'Show less' : `+ ${remaining} more`}
+            </button>
+          ` : ''}
+        </div>
+      `;
+
+    return `
+      <div class="quad-item q${q}-bar">
+        <div class="quad-head"><span class="quad-name">Quad ${q}</span><span class="quad-score">${qw}–${ql}</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div>
+        ${gamesHtml}
+      </div>
+    `;
+  }).join('');
+}
+
 function renderFeedTab() {
   const cfg = PRIMARY_COLORS[state.activeTeam];
   const games = getFilteredGames();
-  const hasActiveFilter = state.filter !== 'all' || state.bigOppCutoff !== 100 || state.sortBy !== 'matchday' || state.windowMode !== '14d';
+  const hasActiveFilter = state.filter !== 'all' || state.quadFilter.length > 0 || state.bigOppCutoff !== 50 || state.sortBy !== 'matchday' || state.windowMode !== '14d';
 
   let html = `
     <div class="section-head">
@@ -2633,14 +2888,16 @@ function renderFeedTab() {
           ['all', 'All Games'],
           ['today', 'Today'],
           ['live', 'Live'],
-          ['ours', 'Our Games'],
           ['beaten', 'Teams We Beat'],
           ['future', 'Future Opps'],
           ['rivals', 'Rivals'],
-          ['q12', 'Q1 / Q2'],
           ['upsets', 'Top 25 / Upsets']
         ].map(([k, lbl]) => `
           <button class="filter-btn ${state.filter === k ? 'active' : ''}" onclick="setFilter('${k}')">${lbl}</button>
+        `).join('')}
+        <span class="filter-sep" aria-hidden="true"></span>
+        ${[1, 2, 3, 4].map(q => `
+          <button class="filter-btn quad-chip-btn ${state.quadFilter.includes(q) ? 'active' : ''}" onclick="toggleQuadFilter(${q})" title="Toggle Quad ${q} games">Q${q}</button>
         `).join('')}
         ${hasActiveFilter ? `<button class="clear-btn" onclick="resetFilters()">Clear</button>` : ''}
       </div>
@@ -2659,71 +2916,54 @@ function renderFeedTab() {
             <option value="999" ${state.bigOppCutoff === 999 ? 'selected' : ''}>Show All</option>
           </select>
         </label>
-
-        <div class="view-toggle">
-          <button class="view-btn ${state.viewMode === 'table' ? 'active' : ''}" onclick="setViewMode('table')">Table</button>
-          <button class="view-btn ${state.viewMode === 'list' ? 'active' : ''}" onclick="setViewMode('list')">List</button>
-        </div>
       </div>
     </div>
+
+    ${(() => {
+      const rivalNames = (cfg.rivals || []).map(r => r.name).join(', ');
+      const showRivals = state.filter === 'rivals' && rivalNames;
+      if (state.showKey) {
+        return `
+          <div class="underline-legend" aria-label="Team key">
+            <button class="key-toggle-btn" onclick="toggleKey()" title="Hide key">Key ▾</button>
+            <span class="legend-item"><span class="care-team">${cfg.name}</span></span>
+            <span class="legend-item"><span class="care-team care-win">Team We Beat</span></span>
+            <span class="legend-item"><span class="care-team care-loss">Lost To</span></span>
+            <span class="legend-item"><span class="care-team care-future">Future Opp</span></span>
+            <span class="legend-item"><span class="care-team care-rival">Rival</span>${showRivals ? `<span style="color:var(--ink-muted)">(${rivalNames})</span>` : ''}</span>
+            <span class="legend-item"><span class="care-team care-upset">Top 25 / Upset</span></span>
+          </div>
+        `;
+      }
+      return `
+        <div class="key-bar-collapsed">
+          <button class="key-toggle-btn" onclick="toggleKey()" title="Show key">Key ▸</button>
+          ${showRivals ? `<span class="mono" style="font-size:10.5px; color:var(--ink-muted); margin-left:10px;">Rivals: ${rivalNames}</span>` : ''}
+        </div>
+      `;
+    })()}
+
+    <div class="panel">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th class="sortable ${state.sortBy === 'date' ? 'sorted' : ''}" onclick="toggleSort('date')">Date ${sortArrow('date')}</th>
+            <th>Score / Tip</th>
+            <th>Matchup</th>
+            <th class="col-center">Site</th>
+            <th>TV</th>
+            <th class="sortable col-center ${state.sortBy === 'quad' ? 'sorted' : ''}" onclick="toggleSort('quad')">Quad ${sortArrow('quad')}</th>
+            <th class="sortable col-num ${state.sortBy === 'net' ? 'sorted' : ''}" onclick="toggleSort('net')">NET ${sortArrow('net')}</th>
+            <th class="sortable col-num ${state.sortBy === 'kp' ? 'sorted' : ''}" onclick="toggleSort('kp')">KP ${sortArrow('kp')}</th>
+            <th class="sortable col-num ${state.sortBy === 'tvk' ? 'sorted' : ''}" onclick="toggleSort('tvk')">TVK ${sortArrow('tvk')}</th>
+            <th class="sortable ${state.sortBy === 'context' ? 'sorted' : ''}" onclick="toggleSort('context')">Context ${sortArrow('context')}</th>
+            <th class="col-center">Cal</th>
+          </tr>
+        </thead>
+        <tbody>${renderTableRowsWithDividers(games)}</tbody>
+      </table>
+    </div>
   `;
-
-  if (state.viewMode === 'table') {
-    html += `
-      <div class="panel">
-        <table class="data-table">
-          <thead>
-            <tr>
-              <th class="sortable ${state.sortBy === 'date' ? 'sorted' : ''}" onclick="toggleSort('date')">Date ${sortArrow('date')}</th>
-              <th>Score / Tip</th>
-              <th>Matchup</th>
-              <th class="col-center">Site</th>
-              <th>TV</th>
-              <th class="sortable col-center ${state.sortBy === 'quad' ? 'sorted' : ''}" onclick="toggleSort('quad')">Quad ${sortArrow('quad')}</th>
-              <th class="sortable col-num ${state.sortBy === 'net' ? 'sorted' : ''}" onclick="toggleSort('net')">NET ${sortArrow('net')}</th>
-              <th class="sortable col-num ${state.sortBy === 'kp' ? 'sorted' : ''}" onclick="toggleSort('kp')">KP ${sortArrow('kp')}</th>
-              <th class="sortable col-num ${state.sortBy === 'tvk' ? 'sorted' : ''}" onclick="toggleSort('tvk')">TVK ${sortArrow('tvk')}</th>
-              <th class="sortable ${state.sortBy === 'context' ? 'sorted' : ''}" onclick="toggleSort('context')">Context ${sortArrow('context')}</th>
-              <th class="col-center">Cal</th>
-            </tr>
-          </thead>
-          <tbody>${renderTableRowsWithDividers(games)}</tbody>
-        </table>
-      </div>
-    `;
-  } else {
-    const groups = [
-      ["Today's Slate", games.filter(g => getBucket(g) === 0)],
-      ['Upcoming Fixtures (Soonest First)', games.filter(g => getBucket(g) === 1)],
-      ['Recent Results (Most Recent First)', games.filter(g => getBucket(g) === 2)]
-    ].filter(([, arr]) => arr.length > 0);
-
-    html += `<div class="panel">`;
-    if (groups.length === 0) {
-      html += `<div class="loading-state">No games match the current filter.</div>`;
-    } else {
-      groups.forEach(([title, arr]) => {
-        html += `<div class="list-group-header">${title} <span class="divider-count">${arr.length}</span></div>`;
-        arr.forEach(g => {
-          const m = getGameMetrics(g, state.activeTeam);
-          const hl = getRowHighlightAttrs(g);
-          html += `
-            <div class="list-row ${hl.className}" style="${hl.style}" onclick="openModal('${g.id}')">
-              <div class="mono" style="font-size:11.5px; color:var(--ink-secondary);">${g.dateLabel} · <span class="tv-cell">${g.tv || ''}</span></div>
-              ${renderMatchupCell(g, state.activeTeam)}
-              <div>${formatInlineScore(g, state.activeTeam)}</div>
-              <div class="hide-sm">${renderQuadBadge(m.quad, m.net, m.site)}</div>
-              <div class="hide-sm">${getRelationBadge(g, state.activeTeam)}</div>
-              <div class="hide-sm" onclick="event.stopPropagation()">
-                ${g.state === 'upcoming' ? `<a class="cal-link" href="${buildGoogleCalendarUrl(g)}" target="_blank" rel="noopener noreferrer">+ Cal</a>` : ''}
-              </div>
-            </div>
-          `;
-        });
-      });
-    }
-    html += `</div>`;
-  }
 
   return html;
 }
@@ -2731,29 +2971,88 @@ function renderFeedTab() {
 function renderScheduleTab() {
   const cfg = PRIMARY_COLORS[state.activeTeam];
   const prof = state.profiles[state.activeTeam];
-  const ourGames = state.games
+  const allOurGames = state.games
     .filter(g => g.awayId === cfg.espnId || g.homeId === cfg.espnId)
-    .sort((a, b) => new Date(a.dateISO) - new Date(b.dateISO));
+    .sort((a, b) => compareMatchdayPriority(a, b, state.activeTeam));
+  const upcomingCount = allOurGames.filter(g => g.state === 'upcoming').length;
+  const ourGames = state.schedQuadFilter.length > 0
+    ? allOurGames.filter(g => {
+        const m = getGameMetrics(g, state.activeTeam);
+        return state.schedQuadFilter.includes(m.quad);
+      })
+    : allOurGames;
+  const quadBarsHtml = renderQuadProfileHtml(prof, state.activeTeam);
 
-  const quadBarsHtml = [1, 2, 3, 4].map(q => {
-    const [qw, ql] = prof.quadRaw[q] || [0, 0];
-    const total = qw + ql;
-    const pct = total > 0 ? Math.max(10, Math.round((qw / total) * 100)) : 0;
-    return `
-      <div class="quad-item q${q}-bar">
-        <div class="quad-head"><span class="quad-name">Quad ${q}</span><span class="quad-score">${qw}–${ql}</span></div>
-        <div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div>
-        <div class="quad-note" title="${prof.quadNotes[q] || ''}">${prof.quadNotes[q] || 'No games yet'}</div>
-      </div>
-    `;
-  }).join('');
+  const bucketCounts = { 0: 0, 1: 0, 2: 0 };
+  ourGames.forEach(g => { bucketCounts[getBucket(g)]++; });
+  const bucketLabels = {
+    0: "Today's Slate",
+    1: 'Upcoming Fixtures',
+    2: 'Recent Results'
+  };
+
+  let rowsHtml = '';
+  if (allOurGames.length === 0) {
+    rowsHtml = `<tr><td colspan="10" class="loading-state">Loading schedule...</td></tr>`;
+  } else if (ourGames.length === 0) {
+    rowsHtml = `<tr><td colspan="10" style="text-align:center; padding:24px; color:var(--ink-muted); font-family:var(--mono); font-size:12px;">No games match the selected quadrant filter. <button class="clear-btn" onclick="clearSchedQuadFilter()">Clear</button></td></tr>`;
+  } else {
+    let lastBucket = null;
+    let dividerCount = 0;
+    ourGames.forEach(g => {
+      const b = getBucket(g);
+      if (b !== lastBucket) {
+        lastBucket = b;
+        const firstCls = dividerCount === 0 ? ' first-divider' : '';
+        dividerCount++;
+        const cnt = bucketCounts[b];
+        rowsHtml += `<tr class="section-divider-row${firstCls}"><td colspan="10">${bucketLabels[b]}<span class="divider-count">${cnt} ${cnt === 1 ? 'game' : 'games'}</span></td></tr>`;
+      }
+      const m = getGameMetrics(g, state.activeTeam);
+      const isHome = g.homeId === cfg.espnId;
+      const opp = isHome ? g.away : g.home;
+      const oppId = isHome ? g.awayId : g.homeId;
+      const oppRank = isHome ? g.awayRank : g.homeRank;
+      const prefix = m.site === 'N' ? 'vs.' : (isHome ? 'vs.' : '@');
+      rowsHtml += `
+        <tr onclick="openModal('${g.id}')">
+          <td class="mono" style="font-size:11.5px; color:var(--ink-secondary);">${g.dateLabel}</td>
+          <td>
+            <div class="matchup-cell">
+              <span class="vs-sep">${prefix}</span>
+              ${logoImg(oppId, 'team-logo-sm')}
+              <span class="team-name-bold">${oppRank ? `<span class="rank-num">#${oppRank}</span>` : ''}${opp}</span>
+            </div>
+          </td>
+          <td class="col-center mono" style="color:var(--ink-muted); font-size:11px;">${m.site}</td>
+          <td>${formatInlineScore(g)}</td>
+          <td class="col-center">${renderQuadBadge(m.quad, m.net, m.site)}</td>
+          <td class="col-num">${m.net ?? '—'}</td>
+          <td class="col-num">${m.kp ?? '—'}</td>
+          <td class="col-num">${m.tvk ?? '—'}</td>
+          <td class="tv-cell">${g.tv || '—'}</td>
+          <td class="col-center" onclick="event.stopPropagation()">
+            ${g.state === 'upcoming' ? `<a class="cal-link" href="${buildGoogleCalendarUrl(g)}" target="_blank" rel="noopener noreferrer">+ Google Cal</a>` : '<span class="mono" style="font-size:10.5px; color:var(--ink-muted);">Final</span>'}
+          </td>
+        </tr>
+      `;
+    });
+  }
 
   return `
     <div class="quad-list" style="margin-bottom:24px;">${quadBarsHtml}</div>
 
     <div class="section-head">
       <h2>${cfg.full} — Full Season Schedule</h2>
-      <span class="section-sub">${ourGames.length} Games · Non-D1 labeled Q? &amp; excluded from Q1–Q4</span>
+      ${upcomingCount > 0 ? `<button class="ics-btn" onclick="downloadTeamIcs('${state.activeTeam}')" title="Download .ics to import all ${upcomingCount} upcoming games into Google Calendar">+ Download All Upcoming (.ics)</button>` : ''}
+    </div>
+    <div class="toolbar">
+      <div class="filter-group">
+        ${[1, 2, 3, 4].map(q => `
+          <button class="filter-btn quad-chip-btn ${state.schedQuadFilter.includes(q) ? 'active' : ''}" onclick="toggleSchedQuadFilter(${q})" title="Toggle Quad ${q} games">Q${q}</button>
+        `).join('')}
+        ${state.schedQuadFilter.length > 0 ? `<button class="clear-btn" onclick="clearSchedQuadFilter()">Clear</button>` : ''}
+      </div>
     </div>
     <div class="panel">
       <table class="data-table">
@@ -2762,48 +3061,16 @@ function renderScheduleTab() {
             <th>Date</th>
             <th>Opponent</th>
             <th class="col-center">Site</th>
-            <th>TV</th>
+            <th>Result / Tip</th>
             <th class="col-center">Quad</th>
             <th class="col-num">Opp NET</th>
             <th class="col-num">Opp KP</th>
             <th class="col-num">Opp TVK</th>
-            <th>Result / Tip</th>
+            <th>TV</th>
             <th class="col-center">Calendar</th>
           </tr>
         </thead>
-        <tbody>
-          ${ourGames.length === 0 ? `<tr><td colspan="10" class="loading-state">Loading schedule...</td></tr>` : ourGames.map(g => {
-            const hl = getRowHighlightAttrs(g);
-            const m = getGameMetrics(g, state.activeTeam);
-            const isHome = g.homeId === cfg.espnId;
-            const opp = isHome ? g.away : g.home;
-            const oppId = isHome ? g.awayId : g.homeId;
-            const oppRank = isHome ? g.awayRank : g.homeRank;
-            const prefix = m.site === 'N' ? 'vs.' : (isHome ? 'vs.' : '@');
-            return `
-              <tr class="${hl.className}" style="${hl.style}" onclick="openModal('${g.id}')">
-                <td class="mono" style="font-size:11.5px; color:var(--ink-secondary);">${g.dateLabel}</td>
-                <td>
-                  <div class="matchup-cell">
-                    <span class="vs-sep">${prefix}</span>
-                    ${logoImg(oppId, 'team-logo-sm')}
-                    <span class="team-name-bold">${oppRank ? `<span class="rank-num">#${oppRank}</span>` : ''}${opp}</span>
-                  </div>
-                </td>
-                <td class="col-center mono" style="color:var(--ink-muted); font-size:11px;">${m.site}</td>
-                <td class="tv-cell">${g.tv || '—'}</td>
-                <td class="col-center">${renderQuadBadge(m.quad, m.net, m.site)}</td>
-                <td class="col-num">${m.net ?? '—'}</td>
-                <td class="col-num">${m.kp ?? '—'}</td>
-                <td class="col-num">${m.tvk ?? '—'}</td>
-                <td>${formatInlineScore(g)}</td>
-                <td class="col-center" onclick="event.stopPropagation()">
-                  ${g.state === 'upcoming' ? `<a class="cal-link" href="${buildGoogleCalendarUrl(g)}" target="_blank" rel="noopener noreferrer">+ Google Cal</a>` : '<span class="mono" style="font-size:10.5px; color:var(--ink-muted);">Final</span>'}
-                </td>
-              </tr>
-            `;
-          }).join('')}
-        </tbody>
+        <tbody>${rowsHtml}</tbody>
       </table>
     </div>
   `;
@@ -2908,7 +3175,44 @@ function renderSharedOpponentsTab() {
   `;
 }
 
+function findOurGameVsOpponent(teamCode, oppEspnId) {
+  if (!oppEspnId) return null;
+  const activeId = String(PRIMARY_COLORS[teamCode].espnId);
+  const oppId = String(oppEspnId);
+  if (oppId === activeId) return null;
+  const matches = state.games.filter(g =>
+    (String(g.homeId) === activeId && String(g.awayId) === oppId) ||
+    (String(g.awayId) === activeId && String(g.homeId) === oppId)
+  );
+  if (matches.length === 0) return null;
+  const live = matches.find(g => g.state === 'live');
+  if (live) return live;
+  const finals = matches.filter(g => g.state === 'final').sort((a, b) => new Date(b.dateISO) - new Date(a.dateISO));
+  if (finals.length > 0) return finals[0];
+  const upcoming = matches.filter(g => g.state === 'upcoming').sort((a, b) => new Date(a.dateISO) - new Date(b.dateISO));
+  return upcoming[0] || matches[0];
+}
+
+function renderOppStatusPill(match, teamCode) {
+  if (!match) return '';
+  if (match.state === 'live') return `<span class="opp-pill live">LIVE ↗</span>`;
+  if (match.state === 'final') {
+    const activeId = String(PRIMARY_COLORS[teamCode].espnId);
+    const isHome = String(match.homeId) === activeId;
+    const myScore = isHome ? match.homeScore : match.awayScore;
+    const oppScore = isHome ? match.awayScore : match.homeScore;
+    if (myScore !== null && oppScore !== null) {
+      return myScore > oppScore
+        ? `<span class="opp-pill beat">BEAT ↗</span>`
+        : `<span class="opp-pill lost">LOST ↗</span>`;
+    }
+    return `<span class="opp-pill played">FINAL ↗</span>`;
+  }
+  return `<span class="opp-pill sched">SCHED ↗</span>`;
+}
+
 function renderStandingsTab() {
+  const cfg = PRIMARY_COLORS[state.activeTeam];
   const quickConfs = QUICK_CONFS.filter(c => state.standings[c]);
   const otherConfs = state.standingsOrder.filter(c => !QUICK_CONFS.includes(c));
   const activeConf = state.standings[state.standingsConf] ? state.standingsConf : (state.standingsOrder[0] || 'ACC');
@@ -2917,7 +3221,6 @@ function renderStandingsTab() {
   return `
     <div class="section-head">
       <h2>Conference Standings — ${activeConf}</h2>
-      <span class="section-sub">Live ESPN Standings + ratings.json</span>
     </div>
 
     <div class="toolbar">
@@ -2953,11 +3256,15 @@ function renderStandingsTab() {
             const hl = r.code && PRIMARY_COLORS[r.code]
               ? `box-shadow: inset 3px 0 0 0 ${PRIMARY_COLORS[r.code].border}; background-color: ${PRIMARY_COLORS[r.code].tint};`
               : '';
+            const match = findOurGameVsOpponent(state.activeTeam, r.espnId);
+            const rowClass = match ? 'row-clickable' : '';
+            const rowClick = match ? `onclick="openModal('${match.id}')"` : '';
+            const rowTitle = match ? `title="Click to view ${cfg.name} vs ${r.team}"` : '';
             const stStr = String(r.streak || '—');
             return `
-              <tr style="${hl} cursor:default;">
+              <tr class="${rowClass}" style="${hl}${match ? '' : ' cursor:default;'}" ${rowClick} ${rowTitle}>
                 <td class="col-center mono" style="color:var(--ink-muted); font-size:11.5px;">${i + 1}</td>
-                <td><div class="matchup-cell">${logoImg(r.espnId, 'team-logo-sm')}<span class="team-name-bold">${r.team}</span></div></td>
+                <td><div class="matchup-cell">${logoImg(r.espnId, 'team-logo-sm')}<span class="team-name-bold">${r.team}</span>${renderOppStatusPill(match, state.activeTeam)}</div></td>
                 <td class="col-center mono" style="font-weight:600;">${r.conf}</td>
                 <td class="col-center mono">${r.ovr}</td>
                 <td class="col-num">${r.net ?? '—'}</td>
@@ -2974,10 +3281,12 @@ function renderStandingsTab() {
 }
 
 function renderTop25Tab() {
+  const cfg = PRIMARY_COLORS[state.activeTeam];
+  const activeId = String(cfg.espnId);
   return `
     <div class="section-head">
       <h2>AP Top 25 Men's Basketball Poll</h2>
-      <span class="section-sub">Live from ESPN Rankings API + ratings.json</span>
+      <span class="section-sub">Blue highlight = Played by ${cfg.name} · Click any matched team for game details</span>
     </div>
     <div class="panel">
       <table class="data-table">
@@ -2994,18 +3303,29 @@ function renderTop25Tab() {
           </tr>
         </thead>
         <tbody>
-          ${state.top25.length === 0 ? `<tr><td colspan="8" class="loading-state">Loading live AP Top 25 from ESPN...</td></tr>` : state.top25.map(t => `
-            <tr style="cursor:default;">
-              <td class="col-center mono" style="font-weight:700;">${t.rank}</td>
-              <td><div class="matchup-cell">${logoImg(t.espnId, 'team-logo-sm')}<span class="team-name-bold">${t.team}</span></div></td>
-              <td style="color:var(--ink-secondary);">${t.conf}</td>
-              <td class="col-center mono" style="font-weight:600;">${t.rec}</td>
-              <td class="col-num">${t.net ?? '—'}</td>
-              <td class="col-num">${t.kp ?? '—'}</td>
-              <td class="col-num">${t.tvk ?? '—'}</td>
-              <td class="col-center mono" style="color:var(--ink-secondary);">${t.trend}</td>
-            </tr>
-          `).join('')}
+          ${state.top25.length === 0 ? `<tr><td colspan="8" class="loading-state">Loading live AP Top 25 from ESPN...</td></tr>` : state.top25.map(t => {
+            const isSelf = String(t.espnId) === activeId;
+            const match = isSelf ? null : findOurGameVsOpponent(state.activeTeam, t.espnId);
+            const hasPlayed = !!(match && (match.state === 'final' || match.state === 'live'));
+            const classes = [match ? 'row-clickable' : '', hasPlayed ? 'row-played-t25' : ''].filter(Boolean).join(' ');
+            const selfStyle = isSelf
+              ? `box-shadow: inset 3px 0 0 0 ${cfg.border}; background-color: ${cfg.tint}; cursor:default;`
+              : (match ? '' : 'cursor:default;');
+            const rowClick = match ? `onclick="openModal('${match.id}')"` : '';
+            const rowTitle = match ? `title="Click to view ${cfg.name} vs ${t.team}"` : '';
+            return `
+              <tr class="${classes}" style="${selfStyle}" ${rowClick} ${rowTitle}>
+                <td class="col-center mono" style="font-weight:700;">${t.rank}</td>
+                <td><div class="matchup-cell">${logoImg(t.espnId, 'team-logo-sm')}<span class="team-name-bold">${t.team}</span>${renderOppStatusPill(match, state.activeTeam)}</div></td>
+                <td style="color:var(--ink-secondary);">${t.conf}</td>
+                <td class="col-center mono" style="font-weight:600;">${t.rec}</td>
+                <td class="col-num">${t.net ?? '—'}</td>
+                <td class="col-num">${t.kp ?? '—'}</td>
+                <td class="col-num">${t.tvk ?? '—'}</td>
+                <td class="col-center mono" style="color:var(--ink-secondary);">${t.trend}</td>
+              </tr>
+            `;
+          }).join('')}
         </tbody>
       </table>
     </div>
@@ -3219,9 +3539,29 @@ function renderModalShell(g, summary, isLoading) {
 
 function closeModal() { document.getElementById('gameModal').classList.remove('open'); }
 function setFilter(f) { state.filter = f; renderViewport(); }
+function toggleQuadFilter(q) {
+  const idx = state.quadFilter.indexOf(q);
+  if (idx >= 0) state.quadFilter.splice(idx, 1);
+  else state.quadFilter.push(q);
+  renderViewport();
+}
+function toggleKey() { state.showKey = !state.showKey; renderViewport(); }
+function toggleQuadExpand() {
+  state.expandAllQuads = !state.expandAllQuads;
+  renderViewport();
+}
+function toggleSchedQuadFilter(q) {
+  const idx = state.schedQuadFilter.indexOf(q);
+  if (idx >= 0) state.schedQuadFilter.splice(idx, 1);
+  else state.schedQuadFilter.push(q);
+  renderViewport();
+}
+function clearSchedQuadFilter() {
+  state.schedQuadFilter = [];
+  renderViewport();
+}
 function setWindowMode(w) { state.windowMode = w; renderViewport(); }
 function setCutoff(val) { state.bigOppCutoff = Number(val); renderViewport(); }
-function setViewMode(m) { state.viewMode = m; renderViewport(); }
 function setStandingsConf(c) { state.standingsConf = c; renderViewport(); }
 function switchTeam(code) {
   if (!PRIMARY_COLORS[code]) return;
@@ -3232,11 +3572,67 @@ function switchTeam(code) {
 }
 function resetFilters() {
   state.filter = 'all';
+  state.quadFilter = [];
   state.windowMode = '14d';
-  state.bigOppCutoff = 100;
+  state.bigOppCutoff = 50;
   state.sortBy = 'matchday';
   state.sortDir = 'asc';
   renderViewport();
+}
+function downloadTeamIcs(teamCode) {
+  const cfg = PRIMARY_COLORS[teamCode];
+  if (!cfg) return;
+  const upcoming = state.games
+    .filter(g => (g.awayId === cfg.espnId || g.homeId === cfg.espnId) && g.state === 'upcoming' && g.dateISO)
+    .sort((a, b) => new Date(a.dateISO) - new Date(b.dateISO));
+  if (upcoming.length === 0) {
+    alert(`No upcoming games left on the ${cfg.name} schedule to export.`);
+    return;
+  }
+  const fmtUtc = (d) => d.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}Z$/, 'Z');
+  const esc = (s) => String(s || '').replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n');
+  const nowStamp = fmtUtc(new Date());
+  const lines = [
+    'BEGIN:VCALENDAR',
+    'VERSION:2.0',
+    'PRODID:-//Tobacco Road Ledger//NCAA Hoops//EN',
+    'CALSCALE:GREGORIAN',
+    'METHOD:PUBLISH',
+    `X-WR-CALNAME:${esc(cfg.full + ' Schedule')}`
+  ];
+  upcoming.forEach(g => {
+    const start = new Date(g.dateISO);
+    if (isNaN(start.getTime())) return;
+    const end = new Date(start.getTime() + 2 * 60 * 60 * 1000);
+    const m = getGameMetrics(g, teamCode);
+    const summary = g.neutral ? `${g.away} vs. ${g.home}` : `${g.away} at ${g.home}`;
+    const descParts = [];
+    if (g.tv) descParts.push(`TV: ${g.tv}`);
+    if (m.quad) descParts.push(`Quad ${m.quad}`);
+    if (m.net) descParts.push(`Opp NET #${m.net}`);
+    descParts.push(`ESPN: https://www.espn.com/mens-college-basketball/game/_/gameId/${g.id}`);
+    lines.push(
+      'BEGIN:VEVENT',
+      `UID:hoops-${g.id}-${teamCode.toLowerCase()}@tobaccoroadledger`,
+      `DTSTAMP:${nowStamp}`,
+      `DTSTART:${fmtUtc(start)}`,
+      `DTEND:${fmtUtc(end)}`,
+      `SUMMARY:${esc(summary)}`,
+      `LOCATION:${esc(g.venue || '')}`,
+      `DESCRIPTION:${esc(descParts.join(' | '))}`,
+      'END:VEVENT'
+    );
+  });
+  lines.push('END:VCALENDAR');
+  const blob = new Blob([lines.join('\r\n') + '\r\n'], { type: 'text/calendar;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `${teamCode.toLowerCase()}_upcoming_schedule.ics`;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
 /* ============================================================================
