@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-24T17:07:16.881684+00:00",
+  "checked_at": "2026-12-25T17:08:56.400094+00:00",
   "normalized_index": {
     "abilene christian": "Abilene Christian",
     "air force": "Air Force",
@@ -36,7 +36,6 @@
     "buffalo": "Buffalo",
     "butler": "Butler",
     "byu": "BYU",
-    "cal baptist": "California Baptist",
     "cal poly": "Cal Poly",
     "cal state bakersfield": "Cal State Bakersfield",
     "cal state fullerton": "Cal State Fullerton",
@@ -96,7 +95,6 @@
     "florida": "Florida",
     "florida a m": "Florida A&M",
     "florida atlantic": "Florida Atlantic",
-    "florida gulf coast": "FGCU",
     "florida state": "Florida State",
     "fordham": "Fordham",
     "fresno state": "Fresno State",
@@ -126,7 +124,6 @@
     "idaho": "Idaho",
     "idaho state": "Idaho State",
     "illinois": "Illinois",
-    "illinois chicago": "UIC",
     "illinois state": "Illinois State",
     "incarnate word": "Incarnate Word",
     "indiana": "Indiana",
@@ -135,7 +132,6 @@
     "iowa": "Iowa",
     "iowa state": "Iowa State",
     "iu indianapolis": "IU Indianapolis",
-    "iu indy": "IU Indianapolis",
     "jackson state": "Jackson State",
     "jacksonville": "Jacksonville",
     "jacksonville state": "Jacksonville State",
@@ -160,13 +156,11 @@
     "long island": "LIU",
     "longwood": "Longwood",
     "louisiana": "Louisiana",
-    "louisiana monroe": "UL Monroe",
     "louisiana tech": "Louisiana Tech",
     "louisville": "Louisville",
     "loyola chicago": "Loyola Chicago",
     "loyola maryland": "Loyola Maryland",
     "loyola marymount": "Loyola-Marymount",
-    "loyola md": "Loyola Maryland",
     "lsu": "LSU",
     "lsu new orleans": "New Orleans",
     "maine": "Maine",
@@ -176,9 +170,7 @@
     "marshall": "Marshall",
     "maryland": "Maryland",
     "maryland eastern shore": "Maryland Eastern Shore",
-    "massachusetts": "UMass",
     "mcneese": "McNeese",
-    "mcneese state": "McNeese",
     "memphis": "Memphis",
     "mercer": "Mercer",
     "mercyhurst": "Mercyhurst",
@@ -191,7 +183,6 @@
     "middle tennessee": "Middle Tennessee",
     "milwaukee": "Milwaukee",
     "minnesota": "Minnesota",
-    "mississippi": "Ole Miss",
     "mississippi state": "Mississippi State",
     "mississippi valley state": "Mississippi Valley State",
     "missouri": "Missouri",
@@ -208,7 +199,6 @@
     "nc central": "NC Central",
     "nc state": "NC State",
     "nebraska": "Nebraska",
-    "nebraska omaha": "Omaha",
     "nevada": "Nevada",
     "new hampshire": "New Hampshire",
     "new haven": "New Haven",
@@ -217,7 +207,6 @@
     "new orleans": "New Orleans",
     "niagara": "Niagara",
     "nicholls": "Nicholls",
-    "nicholls state": "Nicholls",
     "njit": "NJIT",
     "norfolk state": "Norfolk State",
     "north alabama": "North Alabama",
@@ -291,7 +280,6 @@
     "san jose state": "San Jose State",
     "santa clara": "Santa Clara",
     "se louisiana": "SE Louisiana",
-    "seattle": "Seattle U",
     "seattle u": "Seattle U",
     "seattle university": "Seattle U",
     "seton hall": "Seton Hall",
@@ -330,7 +318,6 @@
     "texas": "Texas",
     "texas a m": "Texas A&M",
     "texas a m cc": "Texas A&M-CC",
-    "texas a m corpus chris": "Texas A&M-CC",
     "texas a m corpus christi": "Texas A&M-CC",
     "texas southern": "Texas Southern",
     "texas state": "Texas State",
@@ -410,8 +397,7 @@
   },
   "season": 2027,
   "sources": [
-    "https://www.warrennolan.com/basketball/2027/compare-rankings",
-    "https://barttorvik.com/2027_team_results.json"
+    "https://www.warrennolan.com/basketball/2027/compare-rankings"
   ],
   "team_count": 365,
   "teams": {
@@ -419,2557 +405,2557 @@
       "bpi": 252,
       "kp": 227,
       "net": 234,
-      "sos": 328,
+      "sos": null,
       "tvk": 244
     },
     "Air Force": {
       "bpi": 295,
       "kp": 260,
       "net": 246,
-      "sos": 341,
+      "sos": null,
       "tvk": 261
     },
     "Akron": {
       "bpi": 103,
       "kp": 106,
       "net": 112,
-      "sos": 338,
+      "sos": null,
       "tvk": 100
     },
     "Alabama": {
       "bpi": 30,
       "kp": 30,
       "net": 43,
-      "sos": 6,
+      "sos": null,
       "tvk": 36
     },
     "Alabama A&M": {
       "bpi": 325,
       "kp": 316,
       "net": 321,
-      "sos": 240,
+      "sos": null,
       "tvk": 300
     },
     "Alabama State": {
       "bpi": 361,
       "kp": 331,
       "net": 341,
-      "sos": 92,
+      "sos": null,
       "tvk": 317
     },
     "Alcorn State": {
       "bpi": 362,
       "kp": 359,
       "net": 362,
-      "sos": 5,
+      "sos": null,
       "tvk": 362
     },
     "American": {
       "bpi": 188,
       "kp": 197,
       "net": 192,
-      "sos": 120,
+      "sos": null,
       "tvk": 189
     },
     "Appalachian State": {
       "bpi": 129,
       "kp": 140,
       "net": 125,
-      "sos": 140,
+      "sos": null,
       "tvk": 137
     },
     "Arizona": {
       "bpi": 9,
       "kp": 6,
       "net": 6,
-      "sos": 10,
+      "sos": null,
       "tvk": 5
     },
     "Arizona State": {
       "bpi": 73,
       "kp": 67,
       "net": 64,
-      "sos": 152,
+      "sos": null,
       "tvk": 67
     },
     "Arkansas": {
       "bpi": 35,
       "kp": 33,
       "net": 52,
-      "sos": 100,
+      "sos": null,
       "tvk": 35
     },
     "Arkansas State": {
       "bpi": 145,
       "kp": 141,
       "net": 144,
-      "sos": 344,
+      "sos": null,
       "tvk": 139
     },
     "Arkansas-Pine Bluff": {
       "bpi": 365,
       "kp": 365,
       "net": 365,
-      "sos": 19,
+      "sos": null,
       "tvk": 364
     },
     "Army": {
       "bpi": 292,
       "kp": 337,
       "net": 329,
-      "sos": 342,
+      "sos": null,
       "tvk": 345
     },
     "Auburn": {
       "bpi": 27,
       "kp": 25,
       "net": 32,
-      "sos": 83,
+      "sos": null,
       "tvk": 30
     },
     "Austin Peay": {
       "bpi": 272,
       "kp": 255,
       "net": 265,
-      "sos": 248,
+      "sos": null,
       "tvk": 231
     },
     "BYU": {
       "bpi": 20,
       "kp": 26,
       "net": 25,
-      "sos": 47,
+      "sos": null,
       "tvk": 24
     },
     "Ball State": {
       "bpi": 265,
       "kp": 284,
       "net": 299,
-      "sos": 193,
+      "sos": null,
       "tvk": 314
     },
     "Baylor": {
       "bpi": 29,
       "kp": 32,
       "net": 36,
-      "sos": 82,
+      "sos": null,
       "tvk": 33
     },
     "Bellarmine": {
       "bpi": 262,
       "kp": 239,
       "net": 210,
-      "sos": 242,
+      "sos": null,
       "tvk": 257
     },
     "Belmont": {
       "bpi": 146,
       "kp": 158,
       "net": 155,
-      "sos": 196,
+      "sos": null,
       "tvk": 136
     },
     "Bethune-Cookman": {
       "bpi": 169,
       "kp": 154,
       "net": 153,
-      "sos": 4,
+      "sos": null,
       "tvk": 160
     },
     "Binghamton": {
       "bpi": 334,
       "kp": 326,
       "net": 295,
-      "sos": 360,
+      "sos": null,
       "tvk": 325
     },
     "Boise State": {
       "bpi": 80,
       "kp": 83,
       "net": 92,
-      "sos": 102,
+      "sos": null,
       "tvk": 85
     },
     "Boston College": {
       "bpi": 94,
       "kp": 95,
       "net": 93,
-      "sos": 253,
+      "sos": null,
       "tvk": 96
     },
     "Boston University": {
       "bpi": 183,
       "kp": 181,
       "net": 130,
-      "sos": 285,
+      "sos": null,
       "tvk": 203
     },
     "Bowling Green": {
       "bpi": 197,
       "kp": 187,
       "net": 168,
-      "sos": 178,
+      "sos": null,
       "tvk": 171
     },
     "Bradley": {
       "bpi": 249,
       "kp": 298,
       "net": 325,
-      "sos": 273,
+      "sos": null,
       "tvk": 275
     },
     "Brown": {
       "bpi": 264,
       "kp": 286,
       "net": 288,
-      "sos": 362,
+      "sos": null,
       "tvk": 273
     },
     "Bryant": {
       "bpi": 300,
       "kp": 281,
       "net": 256,
-      "sos": 170,
+      "sos": null,
       "tvk": 306
     },
     "Bucknell": {
       "bpi": 314,
       "kp": 300,
       "net": 276,
-      "sos": 107,
+      "sos": null,
       "tvk": 316
     },
     "Buffalo": {
       "bpi": 198,
       "kp": 195,
       "net": 199,
-      "sos": 146,
+      "sos": null,
       "tvk": 195
     },
     "Butler": {
       "bpi": 84,
       "kp": 87,
       "net": 85,
-      "sos": 77,
+      "sos": null,
       "tvk": 82
     },
     "Cal Poly": {
       "bpi": 223,
       "kp": 204,
       "net": 207,
-      "sos": 34,
+      "sos": null,
       "tvk": 209
     },
     "Cal State Bakersfield": {
       "bpi": 234,
       "kp": 180,
       "net": 149,
-      "sos": 278,
+      "sos": null,
       "tvk": 226
     },
     "Cal State Fullerton": {
       "bpi": 155,
       "kp": 128,
       "net": 117,
-      "sos": 195,
+      "sos": null,
       "tvk": 152
     },
     "Cal State Northridge": {
       "bpi": 195,
       "kp": 178,
       "net": 187,
-      "sos": 288,
+      "sos": null,
       "tvk": 186
     },
     "California": {
       "bpi": 89,
       "kp": 77,
       "net": 69,
-      "sos": 194,
+      "sos": null,
       "tvk": 83
     },
     "California Baptist": {
       "bpi": 288,
       "kp": 291,
       "net": 313,
-      "sos": 173,
+      "sos": null,
       "tvk": 284
     },
     "Campbell": {
       "bpi": 189,
       "kp": 184,
       "net": 157,
-      "sos": 75,
+      "sos": null,
       "tvk": 178
     },
     "Canisius": {
       "bpi": 360,
       "kp": 361,
       "net": 361,
-      "sos": 243,
+      "sos": null,
       "tvk": 359
     },
     "Central Arkansas": {
       "bpi": 128,
       "kp": 124,
       "net": 103,
-      "sos": 153,
+      "sos": null,
       "tvk": 138
     },
     "Central Connecticut": {
       "bpi": 313,
       "kp": 339,
       "net": 327,
-      "sos": 299,
+      "sos": null,
       "tvk": 346
     },
     "Central Michigan": {
       "bpi": 277,
       "kp": 271,
       "net": 252,
-      "sos": 80,
+      "sos": null,
       "tvk": 266
     },
     "Charleston": {
       "bpi": 132,
       "kp": 156,
       "net": 194,
-      "sos": 238,
+      "sos": null,
       "tvk": 148
     },
     "Charleston Southern": {
       "bpi": 276,
       "kp": 274,
       "net": 248,
-      "sos": 325,
+      "sos": null,
       "tvk": 297
     },
     "Charlotte": {
       "bpi": 112,
       "kp": 103,
       "net": 95,
-      "sos": 216,
+      "sos": null,
       "tvk": 101
     },
     "Chattanooga": {
       "bpi": 200,
       "kp": 229,
       "net": 235,
-      "sos": 356,
+      "sos": null,
       "tvk": 218
     },
     "Chicago State": {
       "bpi": 336,
       "kp": 307,
       "net": 320,
-      "sos": 40,
+      "sos": null,
       "tvk": 329
     },
     "Cincinnati": {
       "bpi": 31,
       "kp": 34,
       "net": 34,
-      "sos": 124,
+      "sos": null,
       "tvk": 32
     },
     "Clemson": {
       "bpi": 85,
       "kp": 99,
       "net": 126,
-      "sos": 52,
+      "sos": null,
       "tvk": 104
     },
     "Cleveland State": {
       "bpi": 333,
       "kp": 314,
       "net": 317,
-      "sos": 224,
+      "sos": null,
       "tvk": 322
     },
     "Coastal Carolina": {
       "bpi": 241,
       "kp": 220,
       "net": 226,
-      "sos": 229,
+      "sos": null,
       "tvk": 227
     },
     "Colgate": {
       "bpi": 148,
       "kp": 171,
       "net": 156,
-      "sos": 121,
+      "sos": null,
       "tvk": 180
     },
     "Colorado": {
       "bpi": 75,
       "kp": 81,
       "net": 75,
-      "sos": 54,
+      "sos": null,
       "tvk": 87
     },
     "Colorado State": {
       "bpi": 99,
       "kp": 102,
       "net": 108,
-      "sos": 49,
+      "sos": null,
       "tvk": 106
     },
     "Columbia": {
       "bpi": 153,
       "kp": 165,
       "net": 162,
-      "sos": 350,
+      "sos": null,
       "tvk": 188
     },
     "Coppin State": {
       "bpi": 346,
       "kp": 349,
       "net": 349,
-      "sos": 51,
+      "sos": null,
       "tvk": 351
     },
     "Cornell": {
       "bpi": 170,
       "kp": 200,
       "net": 176,
-      "sos": 347,
+      "sos": null,
       "tvk": 201
     },
     "Creighton": {
       "bpi": 41,
       "kp": 38,
       "net": 50,
-      "sos": 9,
+      "sos": null,
       "tvk": 41
     },
     "Dartmouth": {
       "bpi": 230,
       "kp": 263,
       "net": 242,
-      "sos": 365,
+      "sos": null,
       "tvk": 271
     },
     "Davidson": {
       "bpi": 92,
       "kp": 90,
       "net": 81,
-      "sos": 220,
+      "sos": null,
       "tvk": 94
     },
     "Dayton": {
       "bpi": 105,
       "kp": 121,
       "net": 131,
-      "sos": 134,
+      "sos": null,
       "tvk": 112
     },
     "DePaul": {
       "bpi": 63,
       "kp": 51,
       "net": 60,
-      "sos": 111,
+      "sos": null,
       "tvk": 57
     },
     "Delaware": {
       "bpi": 161,
       "kp": 146,
       "net": 133,
-      "sos": 182,
+      "sos": null,
       "tvk": 162
     },
     "Delaware State": {
       "bpi": 356,
       "kp": 344,
       "net": 319,
-      "sos": 363,
+      "sos": null,
       "tvk": 334
     },
     "Denver": {
       "bpi": 211,
       "kp": 218,
       "net": 197,
-      "sos": 165,
+      "sos": null,
       "tvk": 223
     },
     "Detroit Mercy": {
       "bpi": 347,
       "kp": 341,
       "net": 357,
-      "sos": 96,
+      "sos": null,
       "tvk": 326
     },
     "Drake": {
       "bpi": 137,
       "kp": 162,
       "net": 193,
-      "sos": 244,
+      "sos": null,
       "tvk": 158
     },
     "Drexel": {
       "bpi": 243,
       "kp": 252,
       "net": 217,
-      "sos": 197,
+      "sos": null,
       "tvk": 243
     },
     "Duke": {
       "bpi": 2,
       "kp": 4,
       "net": 9,
-      "sos": 31,
+      "sos": null,
       "tvk": 4
     },
     "Duquesne": {
       "bpi": 191,
       "kp": 175,
       "net": 208,
-      "sos": 349,
+      "sos": null,
       "tvk": 156
     },
     "ETSU": {
       "bpi": 180,
       "kp": 189,
       "net": 160,
-      "sos": 302,
+      "sos": null,
       "tvk": 191
     },
     "East Carolina": {
       "bpi": 253,
       "kp": 261,
       "net": 258,
-      "sos": 322,
+      "sos": null,
       "tvk": 236
     },
     "East Texas A&M": {
       "bpi": 311,
       "kp": 292,
       "net": 271,
-      "sos": 85,
+      "sos": null,
       "tvk": 311
     },
     "Eastern Illinois": {
       "bpi": 350,
       "kp": 356,
       "net": 351,
-      "sos": 125,
+      "sos": null,
       "tvk": 354
     },
     "Eastern Kentucky": {
       "bpi": 290,
       "kp": 288,
       "net": 289,
-      "sos": 312,
+      "sos": null,
       "tvk": 290
     },
     "Eastern Michigan": {
       "bpi": 147,
       "kp": 174,
       "net": 171,
-      "sos": 250,
+      "sos": null,
       "tvk": 170
     },
     "Eastern Washington": {
       "bpi": 229,
       "kp": 217,
       "net": 250,
-      "sos": 101,
+      "sos": null,
       "tvk": 238
     },
     "Elon": {
       "bpi": 214,
       "kp": 201,
       "net": 175,
-      "sos": 156,
+      "sos": null,
       "tvk": 212
     },
     "Evansville": {
       "bpi": 256,
       "kp": 211,
       "net": 184,
-      "sos": 247,
+      "sos": null,
       "tvk": 228
     },
     "FGCU": {
       "bpi": 202,
       "kp": 207,
       "net": 213,
-      "sos": 210,
+      "sos": null,
       "tvk": 221
     },
     "FIU": {
       "bpi": 160,
       "kp": 172,
       "net": 191,
-      "sos": 301,
+      "sos": null,
       "tvk": 169
     },
     "Fairfield": {
       "bpi": 235,
       "kp": 236,
       "net": 244,
-      "sos": 353,
+      "sos": null,
       "tvk": 254
     },
     "Fairleigh Dickinson": {
       "bpi": 278,
       "kp": 259,
       "net": 237,
-      "sos": 144,
+      "sos": null,
       "tvk": 292
     },
     "Florida": {
       "bpi": 4,
       "kp": 8,
       "net": 17,
-      "sos": 22,
+      "sos": null,
       "tvk": 12
     },
     "Florida A&M": {
       "bpi": 364,
       "kp": 363,
       "net": 364,
-      "sos": 73,
+      "sos": null,
       "tvk": 363
     },
     "Florida Atlantic": {
       "bpi": 194,
       "kp": 168,
       "net": 189,
-      "sos": 154,
+      "sos": null,
       "tvk": 165
     },
     "Florida State": {
       "bpi": 72,
       "kp": 70,
       "net": 82,
-      "sos": 148,
+      "sos": null,
       "tvk": 73
     },
     "Fordham": {
       "bpi": 126,
       "kp": 119,
       "net": 121,
-      "sos": 348,
+      "sos": null,
       "tvk": 122
     },
     "Fresno State": {
       "bpi": 242,
       "kp": 191,
       "net": 198,
-      "sos": 281,
+      "sos": null,
       "tvk": 174
     },
     "Furman": {
       "bpi": 124,
       "kp": 129,
       "net": 129,
-      "sos": 358,
+      "sos": null,
       "tvk": 129
     },
     "Gardner-Webb": {
       "bpi": 354,
       "kp": 343,
       "net": 343,
-      "sos": 155,
+      "sos": null,
       "tvk": 342
     },
     "George Mason": {
       "bpi": 93,
       "kp": 97,
       "net": 91,
-      "sos": 343,
+      "sos": null,
       "tvk": 84
     },
     "George Washington": {
       "bpi": 82,
       "kp": 73,
       "net": 49,
-      "sos": 287,
+      "sos": null,
       "tvk": 60
     },
     "Georgetown": {
       "bpi": 97,
       "kp": 93,
       "net": 113,
-      "sos": 105,
+      "sos": null,
       "tvk": 90
     },
     "Georgia": {
       "bpi": 56,
       "kp": 61,
       "net": 70,
-      "sos": 128,
+      "sos": null,
       "tvk": 53
     },
     "Georgia Southern": {
       "bpi": 280,
       "kp": 289,
       "net": 270,
-      "sos": 271,
+      "sos": null,
       "tvk": 309
     },
     "Georgia State": {
       "bpi": 201,
       "kp": 190,
       "net": 204,
-      "sos": 265,
+      "sos": null,
       "tvk": 190
     },
     "Georgia Tech": {
       "bpi": 157,
       "kp": 148,
       "net": 195,
-      "sos": 203,
+      "sos": null,
       "tvk": 150
     },
     "Gonzaga": {
       "bpi": 24,
       "kp": 22,
       "net": 30,
-      "sos": 12,
+      "sos": null,
       "tvk": 18
     },
     "Grambling": {
       "bpi": 270,
       "kp": 262,
       "net": 221,
-      "sos": 168,
+      "sos": null,
       "tvk": 276
     },
     "Grand Canyon": {
       "bpi": 45,
       "kp": 46,
       "net": 48,
-      "sos": 108,
+      "sos": null,
       "tvk": 48
     },
     "Green Bay": {
       "bpi": 231,
       "kp": 238,
       "net": 241,
-      "sos": 219,
+      "sos": null,
       "tvk": 216
     },
     "Hampton": {
       "bpi": 326,
       "kp": 329,
       "net": 339,
-      "sos": 296,
+      "sos": null,
       "tvk": 315
     },
     "Harvard": {
       "bpi": 237,
       "kp": 242,
       "net": 286,
-      "sos": 162,
+      "sos": null,
       "tvk": 225
     },
     "Hawaii": {
       "bpi": 186,
       "kp": 163,
       "net": 170,
-      "sos": 318,
+      "sos": null,
       "tvk": 145
     },
     "High Point": {
       "bpi": 64,
       "kp": 68,
       "net": 57,
-      "sos": 267,
+      "sos": null,
       "tvk": 70
     },
     "Hofstra": {
       "bpi": 208,
       "kp": 224,
       "net": 251,
-      "sos": 117,
+      "sos": null,
       "tvk": 229
     },
     "Holy Cross": {
       "bpi": 353,
       "kp": 357,
       "net": 354,
-      "sos": 225,
+      "sos": null,
       "tvk": 357
     },
     "Houston": {
       "bpi": 3,
       "kp": 2,
       "net": 2,
-      "sos": 15,
+      "sos": null,
       "tvk": 2
     },
     "Houston Christian": {
       "bpi": 205,
       "kp": 177,
       "net": 163,
-      "sos": 361,
+      "sos": null,
       "tvk": 200
     },
     "Howard": {
       "bpi": 221,
       "kp": 221,
       "net": 219,
-      "sos": 261,
+      "sos": null,
       "tvk": 196
     },
     "IU Indianapolis": {
       "bpi": 275,
       "kp": 249,
       "net": 236,
-      "sos": 313,
+      "sos": null,
       "tvk": 248
     },
     "Idaho": {
       "bpi": 212,
       "kp": 212,
       "net": 216,
-      "sos": 264,
+      "sos": null,
       "tvk": 199
     },
     "Idaho State": {
       "bpi": 312,
       "kp": 311,
       "net": 302,
-      "sos": 151,
+      "sos": null,
       "tvk": 310
     },
     "Illinois": {
       "bpi": 1,
       "kp": 1,
       "net": 1,
-      "sos": 23,
+      "sos": null,
       "tvk": 1
     },
     "Illinois State": {
       "bpi": 102,
       "kp": 112,
       "net": 116,
-      "sos": 184,
+      "sos": null,
       "tvk": 111
     },
     "Incarnate Word": {
       "bpi": 330,
       "kp": 321,
       "net": 340,
-      "sos": 60,
+      "sos": null,
       "tvk": 331
     },
     "Indiana": {
       "bpi": 18,
       "kp": 10,
       "net": 7,
-      "sos": 68,
+      "sos": null,
       "tvk": 9
     },
     "Indiana State": {
       "bpi": 213,
       "kp": 268,
       "net": 292,
-      "sos": 189,
+      "sos": null,
       "tvk": 265
     },
     "Iona": {
       "bpi": 224,
       "kp": 234,
       "net": 249,
-      "sos": 223,
+      "sos": null,
       "tvk": 233
     },
     "Iowa": {
       "bpi": 32,
       "kp": 39,
       "net": 33,
-      "sos": 46,
+      "sos": null,
       "tvk": 39
     },
     "Iowa State": {
       "bpi": 13,
       "kp": 20,
       "net": 29,
-      "sos": 109,
+      "sos": null,
       "tvk": 16
     },
     "Jackson State": {
       "bpi": 339,
       "kp": 320,
       "net": 308,
-      "sos": 3,
+      "sos": null,
       "tvk": 320
     },
     "Jacksonville": {
       "bpi": 271,
       "kp": 251,
       "net": 293,
-      "sos": 71,
+      "sos": null,
       "tvk": 241
     },
     "Jacksonville State": {
       "bpi": 217,
       "kp": 203,
       "net": 225,
-      "sos": 211,
+      "sos": null,
       "tvk": 208
     },
     "James Madison": {
       "bpi": 114,
       "kp": 116,
       "net": 111,
-      "sos": 280,
+      "sos": null,
       "tvk": 116
     },
     "Kansas": {
       "bpi": 8,
       "kp": 5,
       "net": 10,
-      "sos": 11,
+      "sos": null,
       "tvk": 3
     },
     "Kansas City": {
       "bpi": 259,
       "kp": 247,
       "net": 243,
-      "sos": 333,
+      "sos": null,
       "tvk": 239
     },
     "Kansas State": {
       "bpi": 108,
       "kp": 114,
       "net": 138,
-      "sos": 61,
+      "sos": null,
       "tvk": 107
     },
     "Kennesaw State": {
       "bpi": 121,
       "kp": 133,
       "net": 137,
-      "sos": 327,
+      "sos": null,
       "tvk": 132
     },
     "Kent State": {
       "bpi": 138,
       "kp": 137,
       "net": 140,
-      "sos": 274,
+      "sos": null,
       "tvk": 146
     },
     "Kentucky": {
       "bpi": 38,
       "kp": 37,
       "net": 35,
-      "sos": 50,
+      "sos": null,
       "tvk": 45
     },
     "LIU": {
       "bpi": 320,
       "kp": 295,
       "net": 298,
-      "sos": 20,
+      "sos": null,
       "tvk": 283
     },
     "LSU": {
       "bpi": 40,
       "kp": 16,
       "net": 5,
-      "sos": 76,
+      "sos": null,
       "tvk": 25
     },
     "La Salle": {
       "bpi": 239,
       "kp": 248,
       "net": 247,
-      "sos": 215,
+      "sos": null,
       "tvk": 210
     },
     "Lafayette": {
       "bpi": 293,
       "kp": 282,
       "net": 253,
-      "sos": 202,
+      "sos": null,
       "tvk": 293
     },
     "Lamar": {
       "bpi": 181,
       "kp": 186,
       "net": 173,
-      "sos": 332,
+      "sos": null,
       "tvk": 192
     },
     "Le Moyne": {
       "bpi": 308,
       "kp": 304,
       "net": 294,
-      "sos": 206,
+      "sos": null,
       "tvk": 330
     },
     "Lehigh": {
       "bpi": 250,
       "kp": 278,
       "net": 297,
-      "sos": 257,
+      "sos": null,
       "tvk": 270
     },
     "Liberty": {
       "bpi": 107,
       "kp": 126,
       "net": 123,
-      "sos": 311,
+      "sos": null,
       "tvk": 121
     },
     "Lindenwood": {
       "bpi": 251,
       "kp": 293,
       "net": 284,
-      "sos": 298,
+      "sos": null,
       "tvk": 287
     },
     "Lipscomb": {
       "bpi": 257,
       "kp": 279,
       "net": 296,
-      "sos": 161,
+      "sos": null,
       "tvk": 269
     },
     "Little Rock": {
       "bpi": 260,
       "kp": 254,
       "net": 268,
-      "sos": 163,
+      "sos": null,
       "tvk": 256
     },
     "Long Beach State": {
       "bpi": 254,
       "kp": 245,
       "net": 239,
-      "sos": 56,
+      "sos": null,
       "tvk": 253
     },
     "Longwood": {
       "bpi": 226,
       "kp": 241,
       "net": 231,
-      "sos": 303,
+      "sos": null,
       "tvk": 240
     },
     "Louisiana": {
       "bpi": 244,
       "kp": 244,
       "net": 266,
-      "sos": 139,
+      "sos": null,
       "tvk": 242
     },
     "Louisiana Tech": {
       "bpi": 187,
       "kp": 182,
       "net": 159,
-      "sos": 262,
+      "sos": null,
       "tvk": 184
     },
     "Louisville": {
       "bpi": 33,
       "kp": 31,
       "net": 42,
-      "sos": 13,
+      "sos": null,
       "tvk": 27
     },
     "Loyola Chicago": {
       "bpi": 125,
       "kp": 111,
       "net": 101,
-      "sos": 150,
+      "sos": null,
       "tvk": 124
     },
     "Loyola Maryland": {
       "bpi": 355,
       "kp": 353,
       "net": 356,
-      "sos": 297,
+      "sos": null,
       "tvk": 356
     },
     "Loyola-Marymount": {
       "bpi": 176,
       "kp": 196,
       "net": 203,
-      "sos": 234,
+      "sos": null,
       "tvk": 177
     },
     "Maine": {
       "bpi": 344,
       "kp": 348,
       "net": 330,
-      "sos": 293,
+      "sos": null,
       "tvk": 340
     },
     "Manhattan": {
       "bpi": 302,
       "kp": 296,
       "net": 285,
-      "sos": 354,
+      "sos": null,
       "tvk": 324
     },
     "Marist": {
       "bpi": 283,
       "kp": 310,
       "net": 304,
-      "sos": 266,
+      "sos": null,
       "tvk": 288
     },
     "Marquette": {
       "bpi": 14,
       "kp": 23,
       "net": 21,
-      "sos": 59,
+      "sos": null,
       "tvk": 13
     },
     "Marshall": {
       "bpi": 159,
       "kp": 142,
       "net": 134,
-      "sos": 260,
+      "sos": null,
       "tvk": 163
     },
     "Maryland": {
       "bpi": 70,
       "kp": 91,
       "net": 98,
-      "sos": 28,
+      "sos": null,
       "tvk": 79
     },
     "Maryland Eastern Shore": {
       "bpi": 363,
       "kp": 364,
       "net": 363,
-      "sos": 88,
+      "sos": null,
       "tvk": 365
     },
     "McNeese": {
       "bpi": 117,
       "kp": 109,
       "net": 99,
-      "sos": 277,
+      "sos": null,
       "tvk": 108
     },
     "Memphis": {
       "bpi": 65,
       "kp": 57,
       "net": 63,
-      "sos": 7,
+      "sos": null,
       "tvk": 72
     },
     "Mercer": {
       "bpi": 207,
       "kp": 205,
       "net": 181,
-      "sos": 94,
+      "sos": null,
       "tvk": 222
     },
     "Mercyhurst": {
       "bpi": 310,
       "kp": 302,
       "net": 290,
-      "sos": 172,
+      "sos": null,
       "tvk": 313
     },
     "Merrimack": {
       "bpi": 204,
       "kp": 208,
       "net": 206,
-      "sos": 169,
+      "sos": null,
       "tvk": 213
     },
     "Miami": {
       "bpi": 6,
       "kp": 11,
       "net": 19,
-      "sos": 138,
+      "sos": null,
       "tvk": 8
     },
     "Miami (OH)": {
       "bpi": 118,
       "kp": 108,
       "net": 97,
-      "sos": 213,
+      "sos": null,
       "tvk": 103
     },
     "Michigan": {
       "bpi": 42,
       "kp": 45,
       "net": 72,
-      "sos": 14,
+      "sos": null,
       "tvk": 31
     },
     "Michigan State": {
       "bpi": 17,
       "kp": 18,
       "net": 23,
-      "sos": 58,
+      "sos": null,
       "tvk": 19
     },
     "Middle Tennessee": {
       "bpi": 184,
       "kp": 173,
       "net": 174,
-      "sos": 236,
+      "sos": null,
       "tvk": 172
     },
     "Milwaukee": {
       "bpi": 248,
       "kp": 280,
       "net": 260,
-      "sos": 21,
+      "sos": null,
       "tvk": 252
     },
     "Minnesota": {
       "bpi": 53,
       "kp": 40,
       "net": 38,
-      "sos": 72,
+      "sos": null,
       "tvk": 58
     },
     "Mississippi State": {
       "bpi": 49,
       "kp": 62,
       "net": 46,
-      "sos": 37,
+      "sos": null,
       "tvk": 55
     },
     "Mississippi Valley State": {
       "bpi": 357,
       "kp": 350,
       "net": 338,
-      "sos": 1,
+      "sos": null,
       "tvk": 338
     },
     "Missouri": {
       "bpi": 48,
       "kp": 58,
       "net": 58,
-      "sos": 81,
+      "sos": null,
       "tvk": 54
     },
     "Missouri State": {
       "bpi": 319,
       "kp": 319,
       "net": 316,
-      "sos": 269,
+      "sos": null,
       "tvk": 308
     },
     "Monmouth": {
       "bpi": 246,
       "kp": 270,
       "net": 269,
-      "sos": 43,
+      "sos": null,
       "tvk": 262
     },
     "Montana": {
       "bpi": 225,
       "kp": 240,
       "net": 245,
-      "sos": 159,
+      "sos": null,
       "tvk": 250
     },
     "Montana State": {
       "bpi": 100,
       "kp": 123,
       "net": 119,
-      "sos": 149,
+      "sos": null,
       "tvk": 119
     },
     "Morehead State": {
       "bpi": 286,
       "kp": 275,
       "net": 264,
-      "sos": 282,
+      "sos": null,
       "tvk": 277
     },
     "Morgan State": {
       "bpi": 359,
       "kp": 362,
       "net": 360,
-      "sos": 337,
+      "sos": null,
       "tvk": 361
     },
     "Mount Saint Mary's": {
       "bpi": 337,
       "kp": 351,
       "net": 358,
-      "sos": 239,
+      "sos": null,
       "tvk": 352
     },
     "Murray State": {
       "bpi": 66,
       "kp": 43,
       "net": 40,
-      "sos": 217,
+      "sos": null,
       "tvk": 49
     },
     "NC A&T": {
       "bpi": 298,
       "kp": 294,
       "net": 254,
-      "sos": 351,
+      "sos": null,
       "tvk": 267
     },
     "NC Central": {
       "bpi": 335,
       "kp": 358,
       "net": 355,
-      "sos": 106,
+      "sos": null,
       "tvk": 358
     },
     "NC State": {
       "bpi": 39,
       "kp": 50,
       "net": 44,
-      "sos": 87,
+      "sos": null,
       "tvk": 42
     },
     "NJIT": {
       "bpi": 352,
       "kp": 352,
       "net": 353,
-      "sos": 199,
+      "sos": null,
       "tvk": 348
     },
     "Navy": {
       "bpi": 318,
       "kp": 342,
       "net": 344,
-      "sos": 357,
+      "sos": null,
       "tvk": 349
     },
     "Nebraska": {
       "bpi": 12,
       "kp": 14,
       "net": 14,
-      "sos": 95,
+      "sos": null,
       "tvk": 17
     },
     "Nevada": {
       "bpi": 76,
       "kp": 74,
       "net": 59,
-      "sos": 103,
+      "sos": null,
       "tvk": 76
     },
     "New Hampshire": {
       "bpi": 303,
       "kp": 317,
       "net": 300,
-      "sos": 323,
+      "sos": null,
       "tvk": 307
     },
     "New Haven": {
       "bpi": 348,
       "kp": 355,
       "net": 348,
-      "sos": 306,
+      "sos": null,
       "tvk": 355
     },
     "New Mexico": {
       "bpi": 74,
       "kp": 75,
       "net": 54,
-      "sos": 67,
+      "sos": null,
       "tvk": 78
     },
     "New Mexico State": {
       "bpi": 179,
       "kp": 170,
       "net": 212,
-      "sos": 129,
+      "sos": null,
       "tvk": 182
     },
     "New Orleans": {
       "bpi": 340,
       "kp": 323,
       "net": 331,
-      "sos": 235,
+      "sos": null,
       "tvk": 301
     },
     "Niagara": {
       "bpi": 343,
       "kp": 338,
       "net": 318,
-      "sos": 336,
+      "sos": null,
       "tvk": 333
     },
     "Nicholls": {
       "bpi": 323,
       "kp": 335,
       "net": 336,
-      "sos": 179,
+      "sos": null,
       "tvk": 339
     },
     "Norfolk State": {
       "bpi": 342,
       "kp": 340,
       "net": 352,
-      "sos": 218,
+      "sos": null,
       "tvk": 344
     },
     "North Alabama": {
       "bpi": 328,
       "kp": 303,
       "net": 278,
-      "sos": 284,
+      "sos": null,
       "tvk": 302
     },
     "North Carolina": {
       "bpi": 52,
       "kp": 71,
       "net": 79,
-      "sos": 26,
+      "sos": null,
       "tvk": 51
     },
     "North Dakota": {
       "bpi": 299,
       "kp": 287,
       "net": 291,
-      "sos": 214,
+      "sos": null,
       "tvk": 291
     },
     "North Dakota State": {
       "bpi": 258,
       "kp": 253,
       "net": 272,
-      "sos": 115,
+      "sos": null,
       "tvk": 235
     },
     "North Florida": {
       "bpi": 285,
       "kp": 232,
       "net": 202,
-      "sos": 279,
+      "sos": null,
       "tvk": 249
     },
     "North Texas": {
       "bpi": 120,
       "kp": 136,
       "net": 164,
-      "sos": 252,
+      "sos": null,
       "tvk": 133
     },
     "Northeastern": {
       "bpi": 220,
       "kp": 216,
       "net": 200,
-      "sos": 53,
+      "sos": null,
       "tvk": 206
     },
     "Northern Arizona": {
       "bpi": 273,
       "kp": 202,
       "net": 186,
-      "sos": 66,
+      "sos": null,
       "tvk": 230
     },
     "Northern Colorado": {
       "bpi": 240,
       "kp": 256,
       "net": 287,
-      "sos": 259,
+      "sos": null,
       "tvk": 263
     },
     "Northern Illinois": {
       "bpi": 178,
       "kp": 159,
       "net": 124,
-      "sos": 175,
+      "sos": null,
       "tvk": 185
     },
     "Northern Iowa": {
       "bpi": 219,
       "kp": 225,
       "net": 267,
-      "sos": 123,
+      "sos": null,
       "tvk": 181
     },
     "Northern Kentucky": {
       "bpi": 261,
       "kp": 265,
       "net": 282,
-      "sos": 316,
+      "sos": null,
       "tvk": 272
     },
     "Northwestern": {
       "bpi": 127,
       "kp": 131,
       "net": 165,
-      "sos": 35,
+      "sos": null,
       "tvk": 120
     },
     "Northwestern State": {
       "bpi": 238,
       "kp": 215,
       "net": 177,
-      "sos": 130,
+      "sos": null,
       "tvk": 220
     },
     "Notre Dame": {
       "bpi": 69,
       "kp": 53,
       "net": 45,
-      "sos": 90,
+      "sos": null,
       "tvk": 59
     },
     "Oakland": {
       "bpi": 281,
       "kp": 266,
       "net": 315,
-      "sos": 2,
+      "sos": null,
       "tvk": 255
     },
     "Ohio": {
       "bpi": 139,
       "kp": 144,
       "net": 148,
-      "sos": 315,
+      "sos": null,
       "tvk": 164
     },
     "Ohio State": {
       "bpi": 44,
       "kp": 41,
       "net": 61,
-      "sos": 38,
+      "sos": null,
       "tvk": 38
     },
     "Oklahoma": {
       "bpi": 62,
       "kp": 84,
       "net": 89,
-      "sos": 114,
+      "sos": null,
       "tvk": 81
     },
     "Oklahoma State": {
       "bpi": 28,
       "kp": 28,
       "net": 24,
-      "sos": 41,
+      "sos": null,
       "tvk": 29
     },
     "Old Dominion": {
       "bpi": 156,
       "kp": 122,
       "net": 100,
-      "sos": 232,
+      "sos": null,
       "tvk": 134
     },
     "Ole Miss": {
       "bpi": 19,
       "kp": 12,
       "net": 15,
-      "sos": 110,
+      "sos": null,
       "tvk": 20
     },
     "Omaha": {
       "bpi": 306,
       "kp": 267,
       "net": 259,
-      "sos": 183,
+      "sos": null,
       "tvk": 281
     },
     "Oral Roberts": {
       "bpi": 193,
       "kp": 213,
       "net": 172,
-      "sos": 176,
+      "sos": null,
       "tvk": 197
     },
     "Oregon": {
       "bpi": 77,
       "kp": 78,
       "net": 83,
-      "sos": 91,
+      "sos": null,
       "tvk": 71
     },
     "Oregon State": {
       "bpi": 91,
       "kp": 85,
       "net": 73,
-      "sos": 233,
+      "sos": null,
       "tvk": 89
     },
     "Pacific": {
       "bpi": 151,
       "kp": 132,
       "net": 151,
-      "sos": 300,
+      "sos": null,
       "tvk": 130
     },
     "Penn": {
       "bpi": 140,
       "kp": 130,
       "net": 136,
-      "sos": 304,
+      "sos": null,
       "tvk": 128
     },
     "Penn State": {
       "bpi": 104,
       "kp": 107,
       "net": 110,
-      "sos": 141,
+      "sos": null,
       "tvk": 110
     },
     "Pepperdine": {
       "bpi": 130,
       "kp": 135,
       "net": 142,
-      "sos": 346,
+      "sos": null,
       "tvk": 131
     },
     "Pittsburgh": {
       "bpi": 55,
       "kp": 44,
       "net": 37,
-      "sos": 79,
+      "sos": null,
       "tvk": 64
     },
     "Portland": {
       "bpi": 222,
       "kp": 210,
       "net": 223,
-      "sos": 198,
+      "sos": null,
       "tvk": 214
     },
     "Portland State": {
       "bpi": 143,
       "kp": 161,
       "net": 135,
-      "sos": 204,
+      "sos": null,
       "tvk": 151
     },
     "Prairie View A&M": {
       "bpi": 332,
       "kp": 313,
       "net": 323,
-      "sos": 70,
+      "sos": null,
       "tvk": 299
     },
     "Presbyterian": {
       "bpi": 206,
       "kp": 223,
       "net": 228,
-      "sos": 136,
+      "sos": null,
       "tvk": 232
     },
     "Princeton": {
       "bpi": 158,
       "kp": 169,
       "net": 190,
-      "sos": 221,
+      "sos": null,
       "tvk": 176
     },
     "Providence": {
       "bpi": 60,
       "kp": 64,
       "net": 71,
-      "sos": 29,
+      "sos": null,
       "tvk": 65
     },
     "Purdue": {
       "bpi": 37,
       "kp": 47,
       "net": 67,
-      "sos": 16,
+      "sos": null,
       "tvk": 44
     },
     "Purdue Fort Wayne": {
       "bpi": 282,
       "kp": 324,
       "net": 334,
-      "sos": 329,
+      "sos": null,
       "tvk": 318
     },
     "Queens": {
       "bpi": 185,
       "kp": 188,
       "net": 185,
-      "sos": 86,
+      "sos": null,
       "tvk": 187
     },
     "Quinnipiac": {
       "bpi": 309,
       "kp": 305,
       "net": 335,
-      "sos": 222,
+      "sos": null,
       "tvk": 296
     },
     "Radford": {
       "bpi": 190,
       "kp": 230,
       "net": 230,
-      "sos": 171,
+      "sos": null,
       "tvk": 247
     },
     "Rhode Island": {
       "bpi": 133,
       "kp": 120,
       "net": 115,
-      "sos": 326,
+      "sos": null,
       "tvk": 127
     },
     "Rice": {
       "bpi": 192,
       "kp": 164,
       "net": 150,
-      "sos": 268,
+      "sos": null,
       "tvk": 173
     },
     "Richmond": {
       "bpi": 122,
       "kp": 125,
       "net": 122,
-      "sos": 181,
+      "sos": null,
       "tvk": 125
     },
     "Rider": {
       "bpi": 358,
       "kp": 360,
       "net": 359,
-      "sos": 191,
+      "sos": null,
       "tvk": 360
     },
     "Robert Morris": {
       "bpi": 297,
       "kp": 330,
       "net": 350,
-      "sos": 143,
+      "sos": null,
       "tvk": 298
     },
     "Rutgers": {
       "bpi": 71,
       "kp": 65,
       "net": 62,
-      "sos": 116,
+      "sos": null,
       "tvk": 68
     },
     "SE Louisiana": {
       "bpi": 291,
       "kp": 273,
       "net": 257,
-      "sos": 42,
+      "sos": null,
       "tvk": 278
     },
     "SIU Edwardsville": {
       "bpi": 247,
       "kp": 269,
       "net": 275,
-      "sos": 335,
+      "sos": null,
       "tvk": 280
     },
     "SMU": {
       "bpi": 59,
       "kp": 56,
       "net": 41,
-      "sos": 118,
+      "sos": null,
       "tvk": 47
     },
     "Sacramento State": {
       "bpi": 245,
       "kp": 231,
       "net": 263,
-      "sos": 145,
+      "sos": null,
       "tvk": 211
     },
     "Sacred Heart": {
       "bpi": 304,
       "kp": 334,
       "net": 326,
-      "sos": 270,
+      "sos": null,
       "tvk": 319
     },
     "Saint Bonaventure": {
       "bpi": 141,
       "kp": 138,
       "net": 128,
-      "sos": 290,
+      "sos": null,
       "tvk": 113
     },
     "Saint Joseph's": {
       "bpi": 116,
       "kp": 117,
       "net": 105,
-      "sos": 317,
+      "sos": null,
       "tvk": 118
     },
     "Saint Louis": {
       "bpi": 58,
       "kp": 76,
       "net": 77,
-      "sos": 112,
+      "sos": null,
       "tvk": 75
     },
     "Saint Mary's": {
       "bpi": 68,
       "kp": 52,
       "net": 53,
-      "sos": 74,
+      "sos": null,
       "tvk": 62
     },
     "Saint Peter's": {
       "bpi": 327,
       "kp": 336,
       "net": 337,
-      "sos": 275,
+      "sos": null,
       "tvk": 337
     },
     "Sam Houston": {
       "bpi": 131,
       "kp": 118,
       "net": 114,
-      "sos": 55,
+      "sos": null,
       "tvk": 123
     },
     "Samford": {
       "bpi": 196,
       "kp": 222,
       "net": 211,
-      "sos": 319,
+      "sos": null,
       "tvk": 215
     },
     "San Diego": {
       "bpi": 162,
       "kp": 115,
       "net": 107,
-      "sos": 135,
+      "sos": null,
       "tvk": 115
     },
     "San Diego State": {
       "bpi": 46,
       "kp": 42,
       "net": 28,
-      "sos": 36,
+      "sos": null,
       "tvk": 37
     },
     "San Francisco": {
       "bpi": 144,
       "kp": 143,
       "net": 145,
-      "sos": 122,
+      "sos": null,
       "tvk": 147
     },
     "San Jose State": {
       "bpi": 171,
       "kp": 134,
       "net": 166,
-      "sos": 192,
+      "sos": null,
       "tvk": 140
     },
     "Santa Clara": {
       "bpi": 87,
       "kp": 82,
       "net": 86,
-      "sos": 24,
+      "sos": null,
       "tvk": 88
     },
     "Seattle U": {
       "bpi": 96,
       "kp": 89,
       "net": 90,
-      "sos": 292,
+      "sos": null,
       "tvk": 93
     },
     "Seton Hall": {
       "bpi": 61,
       "kp": 54,
       "net": 51,
-      "sos": 62,
+      "sos": null,
       "tvk": 56
     },
     "Siena": {
       "bpi": 182,
       "kp": 166,
       "net": 143,
-      "sos": 177,
+      "sos": null,
       "tvk": 161
     },
     "South Alabama": {
       "bpi": 274,
       "kp": 257,
       "net": 274,
-      "sos": 212,
+      "sos": null,
       "tvk": 246
     },
     "South Carolina": {
       "bpi": 81,
       "kp": 80,
       "net": 76,
-      "sos": 186,
+      "sos": null,
       "tvk": 77
     },
     "South Carolina State": {
       "bpi": 331,
       "kp": 333,
       "net": 314,
-      "sos": 208,
+      "sos": null,
       "tvk": 328
     },
     "South Dakota": {
       "bpi": 255,
       "kp": 250,
       "net": 232,
-      "sos": 340,
+      "sos": null,
       "tvk": 264
     },
     "South Dakota State": {
       "bpi": 175,
       "kp": 192,
       "net": 179,
-      "sos": 359,
+      "sos": null,
       "tvk": 202
     },
     "South Florida": {
       "bpi": 98,
       "kp": 98,
       "net": 106,
-      "sos": 97,
+      "sos": null,
       "tvk": 102
     },
     "Southeast Missouri State": {
       "bpi": 301,
       "kp": 315,
       "net": 312,
-      "sos": 283,
+      "sos": null,
       "tvk": 289
     },
     "Southern": {
       "bpi": 315,
       "kp": 297,
       "net": 324,
-      "sos": 8,
+      "sos": null,
       "tvk": 305
     },
     "Southern Illinois": {
       "bpi": 154,
       "kp": 155,
       "net": 180,
-      "sos": 254,
+      "sos": null,
       "tvk": 167
     },
     "Southern Indiana": {
       "bpi": 305,
       "kp": 306,
       "net": 283,
-      "sos": 295,
+      "sos": null,
       "tvk": 327
     },
     "Southern Miss": {
       "bpi": 279,
       "kp": 290,
       "net": 273,
-      "sos": 167,
+      "sos": null,
       "tvk": 274
     },
     "Southern Utah": {
       "bpi": 266,
       "kp": 309,
       "net": 345,
-      "sos": 147,
+      "sos": null,
       "tvk": 295
     },
     "St. John's": {
       "bpi": 21,
       "kp": 15,
       "net": 16,
-      "sos": 17,
+      "sos": null,
       "tvk": 10
     },
     "St. Thomas": {
       "bpi": 135,
       "kp": 153,
       "net": 169,
-      "sos": 276,
+      "sos": null,
       "tvk": 149
     },
     "Stanford": {
       "bpi": 88,
       "kp": 86,
       "net": 104,
-      "sos": 113,
+      "sos": null,
       "tvk": 92
     },
     "Stephen F. Austin": {
       "bpi": 134,
       "kp": 151,
       "net": 146,
-      "sos": 289,
+      "sos": null,
       "tvk": 143
     },
     "Stetson": {
       "bpi": 287,
       "kp": 299,
       "net": 303,
-      "sos": 45,
+      "sos": null,
       "tvk": 286
     },
     "Stonehill": {
       "bpi": 307,
       "kp": 301,
       "net": 280,
-      "sos": 188,
+      "sos": null,
       "tvk": 323
     },
     "Stony Brook": {
       "bpi": 150,
       "kp": 167,
       "net": 158,
-      "sos": 364,
+      "sos": null,
       "tvk": 175
     },
     "Syracuse": {
       "bpi": 43,
       "kp": 48,
       "net": 27,
-      "sos": 246,
+      "sos": null,
       "tvk": 46
     },
     "TCU": {
       "bpi": 36,
       "kp": 35,
       "net": 31,
-      "sos": 119,
+      "sos": null,
       "tvk": 43
     },
     "Tarleton State": {
       "bpi": 268,
       "kp": 237,
       "net": 233,
-      "sos": 330,
+      "sos": null,
       "tvk": 219
     },
     "Temple": {
       "bpi": 123,
       "kp": 149,
       "net": 154,
-      "sos": 158,
+      "sos": null,
       "tvk": 135
     },
     "Tennessee": {
       "bpi": 23,
       "kp": 36,
       "net": 39,
-      "sos": 30,
+      "sos": null,
       "tvk": 28
     },
     "Tennessee State": {
       "bpi": 164,
       "kp": 160,
       "net": 139,
-      "sos": 286,
+      "sos": null,
       "tvk": 142
     },
     "Tennessee Tech": {
       "bpi": 115,
       "kp": 105,
       "net": 65,
-      "sos": 256,
+      "sos": null,
       "tvk": 109
     },
     "Texas": {
       "bpi": 5,
       "kp": 9,
       "net": 4,
-      "sos": 127,
+      "sos": null,
       "tvk": 15
     },
     "Texas A&M": {
       "bpi": 34,
       "kp": 29,
       "net": 26,
-      "sos": 131,
+      "sos": null,
       "tvk": 34
     },
     "Texas A&M-CC": {
       "bpi": 174,
       "kp": 198,
       "net": 188,
-      "sos": 137,
+      "sos": null,
       "tvk": 194
     },
     "Texas Southern": {
       "bpi": 345,
       "kp": 328,
       "net": 322,
-      "sos": 18,
+      "sos": null,
       "tvk": 336
     },
     "Texas State": {
       "bpi": 83,
       "kp": 79,
       "net": 66,
-      "sos": 314,
+      "sos": null,
       "tvk": 80
     },
     "Texas Tech": {
       "bpi": 15,
       "kp": 27,
       "net": 20,
-      "sos": 63,
+      "sos": null,
       "tvk": 22
     },
     "The Citadel": {
       "bpi": 316,
       "kp": 308,
       "net": 305,
-      "sos": 226,
+      "sos": null,
       "tvk": 335
     },
     "Toledo": {
       "bpi": 166,
       "kp": 179,
       "net": 201,
-      "sos": 104,
+      "sos": null,
       "tvk": 179
     },
     "Towson": {
       "bpi": 165,
       "kp": 150,
       "net": 147,
-      "sos": 132,
+      "sos": null,
       "tvk": 153
     },
     "Troy": {
       "bpi": 284,
       "kp": 264,
       "net": 281,
-      "sos": 258,
+      "sos": null,
       "tvk": 234
     },
     "Tulane": {
       "bpi": 215,
       "kp": 199,
       "net": 214,
-      "sos": 294,
+      "sos": null,
       "tvk": 193
     },
     "Tulsa": {
       "bpi": 86,
       "kp": 92,
       "net": 88,
-      "sos": 237,
+      "sos": null,
       "tvk": 91
     },
     "UAB": {
       "bpi": 199,
       "kp": 209,
       "net": 227,
-      "sos": 230,
+      "sos": null,
       "tvk": 168
     },
     "UAlbany": {
       "bpi": 351,
       "kp": 354,
       "net": 346,
-      "sos": 320,
+      "sos": null,
       "tvk": 341
     },
     "UC Davis": {
       "bpi": 227,
       "kp": 206,
       "net": 218,
-      "sos": 345,
+      "sos": null,
       "tvk": 198
     },
     "UC Irvine": {
       "bpi": 111,
       "kp": 101,
       "net": 118,
-      "sos": 166,
+      "sos": null,
       "tvk": 95
     },
     "UC Riverside": {
       "bpi": 233,
       "kp": 246,
       "net": 255,
-      "sos": 142,
+      "sos": null,
       "tvk": 258
     },
     "UC San Diego": {
       "bpi": 216,
       "kp": 219,
       "net": 277,
-      "sos": 174,
+      "sos": null,
       "tvk": 237
     },
     "UC Santa Barbara": {
       "bpi": 101,
       "kp": 88,
       "net": 84,
-      "sos": 339,
+      "sos": null,
       "tvk": 86
     },
     "UCF": {
       "bpi": 79,
       "kp": 72,
       "net": 87,
-      "sos": 69,
+      "sos": null,
       "tvk": 74
     },
     "UCLA": {
       "bpi": 10,
       "kp": 19,
       "net": 8,
-      "sos": 93,
+      "sos": null,
       "tvk": 14
     },
     "UConn": {
       "bpi": 11,
       "kp": 17,
       "net": 22,
-      "sos": 25,
+      "sos": null,
       "tvk": 11
     },
     "UIC": {
       "bpi": 113,
       "kp": 127,
       "net": 152,
-      "sos": 331,
+      "sos": null,
       "tvk": 126
     },
     "UL Monroe": {
       "bpi": 341,
       "kp": 322,
       "net": 328,
-      "sos": 57,
+      "sos": null,
       "tvk": 321
     },
     "UMBC": {
       "bpi": 329,
       "kp": 327,
       "net": 333,
-      "sos": 201,
+      "sos": null,
       "tvk": 332
     },
     "UMass": {
       "bpi": 173,
       "kp": 185,
       "net": 183,
-      "sos": 249,
+      "sos": null,
       "tvk": 183
     },
     "UMass-Lowell": {
       "bpi": 203,
       "kp": 258,
       "net": 224,
-      "sos": 291,
+      "sos": null,
       "tvk": 260
     },
     "UNC Asheville": {
       "bpi": 289,
       "kp": 318,
       "net": 309,
-      "sos": 227,
+      "sos": null,
       "tvk": 303
     },
     "UNC Greensboro": {
       "bpi": 263,
       "kp": 272,
       "net": 279,
-      "sos": 200,
+      "sos": null,
       "tvk": 294
     },
     "UNC Wilmington": {
       "bpi": 110,
       "kp": 104,
       "net": 102,
-      "sos": 334,
+      "sos": null,
       "tvk": 105
     },
     "UNLV": {
       "bpi": 106,
       "kp": 110,
       "net": 120,
-      "sos": 33,
+      "sos": null,
       "tvk": 117
     },
     "USC": {
       "bpi": 26,
       "kp": 24,
       "net": 18,
-      "sos": 44,
+      "sos": null,
       "tvk": 26
     },
     "USC Upstate": {
       "bpi": 338,
       "kp": 345,
       "net": 342,
-      "sos": 309,
+      "sos": null,
       "tvk": 353
     },
     "UT Arlington": {
       "bpi": 267,
       "kp": 243,
       "net": 238,
-      "sos": 308,
+      "sos": null,
       "tvk": 245
     },
     "UT Martin": {
       "bpi": 163,
       "kp": 193,
       "net": 161,
-      "sos": 263,
+      "sos": null,
       "tvk": 205
     },
     "UT Rio Grande Valley": {
       "bpi": 218,
       "kp": 226,
       "net": 209,
-      "sos": 231,
+      "sos": null,
       "tvk": 224
     },
     "UTEP": {
       "bpi": 177,
       "kp": 147,
       "net": 178,
-      "sos": 321,
+      "sos": null,
       "tvk": 144
     },
     "UTSA": {
       "bpi": 294,
       "kp": 285,
       "net": 301,
-      "sos": 310,
+      "sos": null,
       "tvk": 282
     },
     "Utah": {
       "bpi": 149,
       "kp": 183,
       "net": 229,
-      "sos": 241,
+      "sos": null,
       "tvk": 157
     },
     "Utah State": {
       "bpi": 25,
       "kp": 21,
       "net": 13,
-      "sos": 99,
+      "sos": null,
       "tvk": 23
     },
     "Utah Tech": {
       "bpi": 232,
       "kp": 233,
       "net": 222,
-      "sos": 185,
+      "sos": null,
       "tvk": 259
     },
     "Utah Valley": {
       "bpi": 172,
       "kp": 176,
       "net": 205,
-      "sos": 209,
+      "sos": null,
       "tvk": 166
     },
     "VCU": {
       "bpi": 47,
       "kp": 59,
       "net": 74,
-      "sos": 164,
+      "sos": null,
       "tvk": 66
     },
     "VMI": {
       "bpi": 296,
       "kp": 283,
       "net": 261,
-      "sos": 355,
+      "sos": null,
       "tvk": 285
     },
     "Valparaiso": {
       "bpi": 142,
       "kp": 152,
       "net": 167,
-      "sos": 305,
+      "sos": null,
       "tvk": 155
     },
     "Vanderbilt": {
       "bpi": 7,
       "kp": 3,
       "net": 3,
-      "sos": 133,
+      "sos": null,
       "tvk": 7
     },
     "Vermont": {
       "bpi": 209,
       "kp": 228,
       "net": 240,
-      "sos": 251,
+      "sos": null,
       "tvk": 217
     },
     "Villanova": {
       "bpi": 57,
       "kp": 55,
       "net": 78,
-      "sos": 27,
+      "sos": null,
       "tvk": 50
     },
     "Virginia": {
       "bpi": 16,
       "kp": 7,
       "net": 12,
-      "sos": 48,
+      "sos": null,
       "tvk": 6
     },
     "Virginia Tech": {
       "bpi": 54,
       "kp": 49,
       "net": 47,
-      "sos": 98,
+      "sos": null,
       "tvk": 40
     },
     "Wagner": {
       "bpi": 317,
       "kp": 332,
       "net": 307,
-      "sos": 39,
+      "sos": null,
       "tvk": 347
     },
     "Wake Forest": {
       "bpi": 67,
       "kp": 69,
       "net": 68,
-      "sos": 160,
+      "sos": null,
       "tvk": 69
     },
     "Washington": {
       "bpi": 90,
       "kp": 96,
       "net": 127,
-      "sos": 89,
+      "sos": null,
       "tvk": 98
     },
     "Washington State": {
       "bpi": 168,
       "kp": 139,
       "net": 182,
-      "sos": 65,
+      "sos": null,
       "tvk": 154
     },
     "Weber State": {
       "bpi": 324,
       "kp": 312,
       "net": 310,
-      "sos": 84,
+      "sos": null,
       "tvk": 304
     },
     "West Florida": {
       "bpi": 321,
       "kp": 346,
       "net": 347,
-      "sos": 352,
+      "sos": null,
       "tvk": 350
     },
     "West Georgia": {
       "bpi": 322,
       "kp": 325,
       "net": 306,
-      "sos": 272,
+      "sos": null,
       "tvk": 312
     },
     "West Virginia": {
       "bpi": 22,
       "kp": 13,
       "net": 11,
-      "sos": 78,
+      "sos": null,
       "tvk": 21
     },
     "Western Carolina": {
       "bpi": 167,
       "kp": 214,
       "net": 215,
-      "sos": 207,
+      "sos": null,
       "tvk": 207
     },
     "Western Illinois": {
       "bpi": 349,
       "kp": 347,
       "net": 332,
-      "sos": 255,
+      "sos": null,
       "tvk": 343
     },
     "Western Kentucky": {
       "bpi": 119,
       "kp": 100,
       "net": 96,
-      "sos": 126,
+      "sos": null,
       "tvk": 99
     },
     "Western Michigan": {
       "bpi": 136,
       "kp": 145,
       "net": 132,
-      "sos": 324,
+      "sos": null,
       "tvk": 141
     },
     "Wichita State": {
       "bpi": 78,
       "kp": 66,
       "net": 55,
-      "sos": 157,
+      "sos": null,
       "tvk": 63
     },
     "William & Mary": {
       "bpi": 210,
       "kp": 157,
       "net": 141,
-      "sos": 205,
+      "sos": null,
       "tvk": 159
     },
     "Winthrop": {
       "bpi": 269,
       "kp": 277,
       "net": 311,
-      "sos": 245,
+      "sos": null,
       "tvk": 279
     },
     "Wisconsin": {
       "bpi": 50,
       "kp": 63,
       "net": 80,
-      "sos": 32,
+      "sos": null,
       "tvk": 61
     },
     "Wofford": {
       "bpi": 228,
       "kp": 276,
       "net": 262,
-      "sos": 307,
+      "sos": null,
       "tvk": 268
     },
     "Wright State": {
       "bpi": 109,
       "kp": 113,
       "net": 109,
-      "sos": 228,
+      "sos": null,
       "tvk": 114
     },
     "Wyoming": {
       "bpi": 95,
       "kp": 94,
       "net": 94,
-      "sos": 187,
+      "sos": null,
       "tvk": 97
     },
     "Xavier": {
       "bpi": 51,
       "kp": 60,
       "net": 56,
-      "sos": 64,
+      "sos": null,
       "tvk": 52
     },
     "Yale": {
       "bpi": 152,
       "kp": 194,
       "net": 196,
-      "sos": 180,
+      "sos": null,
       "tvk": 204
     },
     "Youngstown State": {
       "bpi": 236,
       "kp": 235,
       "net": 220,
-      "sos": 190,
+      "sos": null,
       "tvk": 251
     }
   },
-  "updated_at": "2026-12-24T17:07:16.881684+00:00"
+  "updated_at": "2026-12-25T17:08:56.400094+00:00"
 }
