@@ -14,7 +14,7 @@
       --paper-hover: #EDE9E0;
       --ink: #141413;
       --ink-secondary: #4A4945;
-      --ink-muted: #78756E;
+      --ink-muted: #5E5B55;
       --rule: #DEDAD0;
       --rule-strong: #C4BFB3;
       --rule-heavy: #141413;
@@ -117,7 +117,7 @@
       background: #16A34A;
       display: inline-block;
     }
-    .sync-dot.syncing { background: #D97706; animation: pulse 1s infinite; }
+    .sync-dot.syncing { background: #B45309; animation: pulse 1s infinite; }
     .sync-dot.error { background: #DC2626; }
 
     @keyframes pulse {
@@ -431,7 +431,7 @@
     .quad-item.q1-bar { border-top-color: #991B1B; }
     .quad-item.q2-bar { border-top-color: #B45309; }
     .quad-item.q3-bar { border-top-color: #0369A1; }
-    .quad-item.q4-bar { border-top-color: #78756E; }
+    .quad-item.q4-bar { border-top-color: #5E5B55; }
     .quad-head {
       display: flex;
       justify-content: space-between;
@@ -942,7 +942,7 @@
     .q1 { color: #991B1B; background: rgba(153, 27, 27, 0.05); }
     .q2 { color: #B45309; background: rgba(180, 83, 9, 0.05); }
     .q3 { color: #0369A1; background: rgba(3, 105, 161, 0.05); }
-    .q4 { color: #78756E; background: transparent; }
+    .q4 { color: #5E5B55; background: transparent; }
     .q-unknown { color: #A8A29E; border-style: dashed; }
 
     .boundary-dot {
@@ -995,9 +995,9 @@
     }
     .care-team.care-win { border-bottom-color: #15803D; }
     .care-team.care-loss { border-bottom-color: #B91C1C; }
-    .care-team.care-future { border-bottom-color: #78756E; }
+    .care-team.care-future { border-bottom-color: #5E5B55; }
     .care-team.care-rival { border-bottom-color: #6D28D9; }
-    .care-team.care-upset { border-bottom-color: #D97706; }
+    .care-team.care-upset { border-bottom-color: #B45309; }
     .non-care-team { color: var(--ink-secondary); }
 
     .filter-sep {
@@ -1338,9 +1338,85 @@
       .list-row { grid-template-columns: 85px 1fr 95px; }
       .list-row .hide-sm { display: none; }
     }
+
+    /* === WCAG 2.2 LEVEL AA ACCESSIBILITY === */
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 8px;
+      z-index: 9999;
+      background: var(--ink);
+      color: var(--paper);
+      padding: 8px 14px;
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 700;
+      text-decoration: underline;
+      border-radius: 3px;
+    }
+    .skip-link:focus {
+      left: 12px;
+    }
+    a:focus-visible,
+    button:focus-visible,
+    select:focus-visible,
+    input:focus-visible,
+    [tabindex="0"]:focus-visible,
+    #mainContent:focus {
+      outline: 2px solid var(--ink);
+      outline-offset: 2px;
+      border-radius: 2px;
+    }
+    .modal-close:focus-visible {
+      outline: 2px solid #FFFFFF;
+      outline-offset: 2px;
+    }
+    .filter-btn,
+    .quad-chip-btn,
+    .view-btn,
+    .clear-btn,
+    .key-toggle-btn,
+    .quad-expand-btn,
+    .f-chip,
+    .cal-link,
+    .espn-link,
+    .nav-tab,
+    .prog-btn,
+    .sync-btn,
+    .ics-btn,
+    .quad-game-row,
+    .modal-close,
+    .box-tab,
+    .switch-link {
+      min-height: 24px;
+      min-width: 24px;
+    }
+    .f-chip {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .rel-clickable {
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+    .cal-link:hover, .cal-link:focus-visible,
+    .espn-link:hover, .espn-link:focus-visible,
+    .switch-link:hover, .switch-link:focus-visible {
+      text-decoration: underline;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
   </style>
 </head>
 <body>
+  <a href="#mainContent" class="skip-link">Skip to main content</a>
 
   <!-- MASTHEAD -->
   <div class="wrap" style="padding-bottom:0;">
@@ -1360,19 +1436,19 @@
   <!-- STICKY EDITION SUB-BAR -->
   <div class="subbar-sticky">
     <div class="subbar">
-      <nav class="sub-nav" id="navTabs">
-        <button class="nav-tab active" data-tab="feed">Feed</button>
+      <nav class="sub-nav" id="navTabs" aria-label="Dashboard sections">
+        <button class="nav-tab active" data-tab="feed" aria-current="page">Feed</button>
         <button class="nav-tab" data-tab="schedule">Schedule</button>
         <!-- Temporarily disabled: <button class="nav-tab" data-tab="shared">Shared Opponents</button> -->
         <button class="nav-tab" data-tab="standings" id="navStandingsTab">ACC Standings</button>
         <button class="nav-tab" data-tab="top25">Top 25</button>
       </nav>
       <div class="program-strip" role="group" aria-label="Tracked Program Switcher">
-        <button class="prog-btn active-ncsu" id="btnNcsu" data-team="NCSU">
+        <button class="prog-btn active-ncsu" id="btnNcsu" data-team="NCSU" aria-pressed="true">
           <span class="dot" style="background:var(--ncsu)"></span>
           <span id="pillNcsuText">NCSU · —</span>
         </button>
-        <button class="prog-btn" id="btnClt" data-team="CLT">
+        <button class="prog-btn" id="btnClt" data-team="CLT" aria-pressed="false">
           <span class="dot" style="background:var(--clt)"></span>
           <span id="pillCltText">CLT · —</span>
         </button>
@@ -1389,7 +1465,7 @@
   </section>
 
   <!-- MAIN CONTENT -->
-  <main class="wrap" style="padding-top:0;">
+  <main class="wrap" id="mainContent" tabindex="-1" style="padding-top:0;">
     <div id="heroContainer"></div>
     <div id="tabViewport">
       <div class="panel"><div class="loading-state">Loading ./ratings.json, ./schedules.json, and live ESPN feeds...</div></div>
@@ -1406,7 +1482,7 @@
     <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
       <div class="modal-header">
         <div class="modal-title" id="modalTitle">Game Summary</div>
-        <button class="modal-close" id="modalCloseBtn" aria-label="Close">&times;</button>
+        <button class="modal-close" id="modalCloseBtn" aria-label="Close game summary">&times;</button>
       </div>
       <div class="modal-body" id="modalBody"></div>
     </div>
@@ -1770,7 +1846,7 @@ function getRelationBadge(g, teamCode) {
     const label = rel === 'Past Victory' ? `Beat · ${focalShort}` : `Lost · ${focalShort}`;
     if (ourMatch) {
       const clickTip = `Click to view our game vs ${m.focalName}`;
-      return `<span class="rel-tag ${cls} rel-clickable" title="${clickTip}" onclick="event.stopPropagation(); openModal('${ourMatch.id}')">${label}</span>`;
+      return `<span class="rel-tag ${cls} rel-clickable" role="button" tabindex="0" title="${clickTip}" onclick="event.stopPropagation(); openModal('${ourMatch.id}')">${label}</span>`;
     }
     return `<span class="rel-tag ${cls}" title="${tip}">${label}</span>`;
   }
@@ -2543,14 +2619,21 @@ function renderTopChrome() {
   document.getElementById('pillNcsuText').innerHTML = `NCSU <strong>${ncsuP.overallRec}</strong>${ncsuP.net ? ` · NET #${ncsuP.net}` : ''}`;
   document.getElementById('pillCltText').innerHTML = `CLT <strong>${cltP.overallRec}</strong>${cltP.net ? ` · NET #${cltP.net}` : ''}`;
 
-  document.getElementById('btnNcsu').className = 'prog-btn' + (state.activeTeam === 'NCSU' ? ' active-ncsu' : '');
-  document.getElementById('btnClt').className = 'prog-btn' + (state.activeTeam === 'CLT' ? ' active-clt' : '');
+  const btnNcsu = document.getElementById('btnNcsu');
+  const btnClt = document.getElementById('btnClt');
+  btnNcsu.className = 'prog-btn' + (state.activeTeam === 'NCSU' ? ' active-ncsu' : '');
+  btnNcsu.setAttribute('aria-pressed', state.activeTeam === 'NCSU' ? 'true' : 'false');
+  btnClt.className = 'prog-btn' + (state.activeTeam === 'CLT' ? ' active-clt' : '');
+  btnClt.setAttribute('aria-pressed', state.activeTeam === 'CLT' ? 'true' : 'false');
 
   const stTab = document.getElementById('navStandingsTab');
   if (stTab) stTab.textContent = `${cfg.conf} Standings`;
 
   document.querySelectorAll('.nav-tab').forEach(btn => {
-    btn.classList.toggle('active', btn.dataset.tab === state.activeTab);
+    const isActive = btn.dataset.tab === state.activeTab;
+    btn.classList.toggle('active', isActive);
+    if (isActive) btn.setAttribute('aria-current', 'page');
+    else btn.removeAttribute('aria-current');
   });
 }
 
@@ -2592,7 +2675,7 @@ function renderTicker() {
     };
 
     html += `
-      <div class="ticker-card" style="${edgeStyle}" onclick="openModal('${g.id}')">
+      <div class="ticker-card" role="button" tabindex="0" style="${edgeStyle}" onclick="openModal('${g.id}')">
         <div class="ticker-meta ${isLive ? 'live' : ''}">
           <span>${isLive ? '● ' + g.timeOrStatus : (isFinal ? 'FINAL · ' + g.dateLabel : g.dateLabel + ' · ' + g.timeOrStatus)}</span>
           <span>${g.tv || ''}</span>
@@ -2658,7 +2741,7 @@ function renderHeroSection() {
 
   const formChipsHtml = prof.last6.length > 0
     ? prof.last6.map(item => `
-        <span class="f-chip ${item.won ? 'w' : 'l'}" title="${item.dateLabel}: ${item.won ? 'W' : 'L'} vs ${item.oppName} (${item.score})" onclick="openModal('${item.id}')">${item.won ? 'W' : 'L'}</span>
+        <span class="f-chip ${item.won ? 'w' : 'l'}" role="button" tabindex="0" aria-label="${item.dateLabel}: ${item.won ? 'Win' : 'Loss'} vs ${item.oppName} (${item.score})" title="${item.dateLabel}: ${item.won ? 'W' : 'L'} vs ${item.oppName} (${item.score})" onclick="openModal('${item.id}')">${item.won ? 'W' : 'L'}</span>
       `).join('')
     : `<span class="mono" style="font-size:11px; color:var(--ink-muted)">No completed games</span>`;
 
@@ -2673,7 +2756,7 @@ function renderHeroSection() {
     const sep = ng.neutral ? 'vs.' : (isHome ? 'vs.' : 'at');
     const siteLabel = nm.site === 'H' ? 'Home' : (nm.site === 'N' ? 'Neutral' : 'Away');
     nextCardHtml = `
-      <div class="next-card" onclick="openModal('${ng.id}')">
+      <div class="next-card" role="button" tabindex="0" onclick="openModal('${ng.id}')">
         <div class="mono" style="font-size:10.5px; color:${ng.state === 'live' ? 'var(--loss)' : 'var(--ink-muted)'}; text-transform:uppercase; letter-spacing:0.06em;">
           ${ng.state === 'live' ? '● LIVE · ' + ng.timeOrStatus : `${ng.dateLabel} · ${ng.timeOrStatus}`}${ng.tv ? ' · ' + ng.tv : ''}
         </div>
@@ -2809,7 +2892,7 @@ function renderTableRowsWithDividers(games) {
     const hl = getRowHighlightAttrs(g);
 
     html += `
-      <tr class="${hl.className}" style="${hl.style}" onclick="openModal('${g.id}')">
+      <tr class="${hl.className}" style="${hl.style}" tabindex="0" role="button" onclick="openModal('${g.id}')">
         <td class="mono" style="font-size:11.5px; color:var(--ink-secondary);">${g.dateLabel}</td>
         <td>${formatInlineScore(g, state.activeTeam)}</td>
         <td>${renderMatchupCell(g, state.activeTeam)}</td>
@@ -2845,7 +2928,7 @@ function renderQuadProfileHtml(prof, teamCode) {
       : `
         <div class="quad-games-list">
           ${visibleGames.map(item => `
-            <div class="quad-game-row" onclick="openModal('${item.id}')" title="${item.dateLabel} (${item.site}): ${item.won ? 'W' : 'L'} vs ${item.oppName} ${item.score}">
+            <div class="quad-game-row" role="button" tabindex="0" onclick="openModal('${item.id}')" title="${item.dateLabel} (${item.site}): ${item.won ? 'W' : 'L'} vs ${item.oppName} ${item.score}">
               <div class="quad-game-left">
                 <span class="quad-wl ${item.won ? 'w' : 'l'}">${item.won ? 'W' : 'L'}</span>
                 <span class="quad-opp-name">${item.oppName}${item.oppNet ? `<span class="quad-opp-net">#${item.oppNet}</span>` : ''}</span>
@@ -2854,7 +2937,7 @@ function renderQuadProfileHtml(prof, teamCode) {
             </div>
           `).join('')}
           ${allGames.length > 2 ? `
-            <button class="quad-expand-btn" onclick="toggleQuadExpand()">
+            <button class="quad-expand-btn" aria-expanded="${state.expandAllQuads ? 'true' : 'false'}" onclick="toggleQuadExpand()">
               ${isExpanded ? 'Show less' : `+ ${remaining} more`}
             </button>
           ` : ''}
@@ -2893,19 +2976,19 @@ function renderFeedTab() {
           ['rivals', 'Rivals'],
           ['upsets', 'Top 25 / Upsets']
         ].map(([k, lbl]) => `
-          <button class="filter-btn ${state.filter === k ? 'active' : ''}" onclick="setFilter('${k}')">${lbl}</button>
+          <button class="filter-btn ${state.filter === k ? 'active' : ''}" aria-pressed="${state.filter === k ? 'true' : 'false'}" onclick="setFilter('${k}')">${lbl}</button>
         `).join('')}
         <span class="filter-sep" aria-hidden="true"></span>
         ${[1, 2, 3, 4].map(q => `
-          <button class="filter-btn quad-chip-btn ${state.quadFilter.includes(q) ? 'active' : ''}" onclick="toggleQuadFilter(${q})" title="Toggle Quad ${q} games">Q${q}</button>
+          <button class="filter-btn quad-chip-btn ${state.quadFilter.includes(q) ? 'active' : ''}" aria-pressed="${state.quadFilter.includes(q) ? 'true' : 'false'}" onclick="toggleQuadFilter(${q})" title="Toggle Quad ${q} games">Q${q}</button>
         `).join('')}
         ${hasActiveFilter ? `<button class="clear-btn" onclick="resetFilters()">Clear</button>` : ''}
       </div>
 
       <div class="toolbar-right">
         <div class="view-toggle" title="Switch between ±7 Days window and Full Season">
-          <button class="view-btn ${state.windowMode === '14d' ? 'active' : ''}" onclick="setWindowMode('14d')">±7 Days</button>
-          <button class="view-btn ${state.windowMode === 'season' ? 'active' : ''}" onclick="setWindowMode('season')">Season</button>
+          <button class="view-btn ${state.windowMode === '14d' ? 'active' : ''}" aria-pressed="${state.windowMode === '14d' ? 'true' : 'false'}" onclick="setWindowMode('14d')">±7 Days</button>
+          <button class="view-btn ${state.windowMode === 'season' ? 'active' : ''}" aria-pressed="${state.windowMode === 'season' ? 'true' : 'false'}" onclick="setWindowMode('season')">Season</button>
         </div>
 
         <label class="threshold-control">
@@ -2925,7 +3008,7 @@ function renderFeedTab() {
       if (state.showKey) {
         return `
           <div class="underline-legend" aria-label="Team key">
-            <button class="key-toggle-btn" onclick="toggleKey()" title="Hide key">Key ▾</button>
+            <button class="key-toggle-btn" aria-expanded="true" onclick="toggleKey()" title="Hide key">Key ▾</button>
             <span class="legend-item"><span class="care-team">${cfg.name}</span></span>
             <span class="legend-item"><span class="care-team care-win">Team We Beat</span></span>
             <span class="legend-item"><span class="care-team care-loss">Lost To</span></span>
@@ -2937,7 +3020,7 @@ function renderFeedTab() {
       }
       return `
         <div class="key-bar-collapsed">
-          <button class="key-toggle-btn" onclick="toggleKey()" title="Show key">Key ▸</button>
+          <button class="key-toggle-btn" aria-expanded="false" onclick="toggleKey()" title="Show key">Key ▸</button>
           ${showRivals ? `<span class="mono" style="font-size:10.5px; color:var(--ink-muted); margin-left:10px;">Rivals: ${rivalNames}</span>` : ''}
         </div>
       `;
@@ -2947,16 +3030,16 @@ function renderFeedTab() {
       <table class="data-table">
         <thead>
           <tr>
-            <th class="sortable ${state.sortBy === 'date' ? 'sorted' : ''}" onclick="toggleSort('date')">Date ${sortArrow('date')}</th>
+            <th class="sortable ${state.sortBy === 'date' ? 'sorted' : ''}" tabindex="0" aria-sort="${state.sortBy === 'date' ? (state.sortDir === 'asc' ? 'ascending' : 'descending') : 'none'}" onclick="toggleSort('date')">Date ${sortArrow('date')}</th>
             <th>Score / Tip</th>
             <th>Matchup</th>
             <th class="col-center">Site</th>
             <th>TV</th>
-            <th class="sortable col-center ${state.sortBy === 'quad' ? 'sorted' : ''}" onclick="toggleSort('quad')">Quad ${sortArrow('quad')}</th>
-            <th class="sortable col-num ${state.sortBy === 'net' ? 'sorted' : ''}" onclick="toggleSort('net')">NET ${sortArrow('net')}</th>
-            <th class="sortable col-num ${state.sortBy === 'kp' ? 'sorted' : ''}" onclick="toggleSort('kp')">KP ${sortArrow('kp')}</th>
-            <th class="sortable col-num ${state.sortBy === 'tvk' ? 'sorted' : ''}" onclick="toggleSort('tvk')">TVK ${sortArrow('tvk')}</th>
-            <th class="sortable ${state.sortBy === 'context' ? 'sorted' : ''}" onclick="toggleSort('context')">Context ${sortArrow('context')}</th>
+            <th class="sortable col-center ${state.sortBy === 'quad' ? 'sorted' : ''}" tabindex="0" aria-sort="${state.sortBy === 'quad' ? (state.sortDir === 'asc' ? 'ascending' : 'descending') : 'none'}" onclick="toggleSort('quad')">Quad ${sortArrow('quad')}</th>
+            <th class="sortable col-num ${state.sortBy === 'net' ? 'sorted' : ''}" tabindex="0" aria-sort="${state.sortBy === 'net' ? (state.sortDir === 'asc' ? 'ascending' : 'descending') : 'none'}" onclick="toggleSort('net')">NET ${sortArrow('net')}</th>
+            <th class="sortable col-num ${state.sortBy === 'kp' ? 'sorted' : ''}" tabindex="0" aria-sort="${state.sortBy === 'kp' ? (state.sortDir === 'asc' ? 'ascending' : 'descending') : 'none'}" onclick="toggleSort('kp')">KP ${sortArrow('kp')}</th>
+            <th class="sortable col-num ${state.sortBy === 'tvk' ? 'sorted' : ''}" tabindex="0" aria-sort="${state.sortBy === 'tvk' ? (state.sortDir === 'asc' ? 'ascending' : 'descending') : 'none'}" onclick="toggleSort('tvk')">TVK ${sortArrow('tvk')}</th>
+            <th class="sortable ${state.sortBy === 'context' ? 'sorted' : ''}" tabindex="0" aria-sort="${state.sortBy === 'context' ? (state.sortDir === 'asc' ? 'ascending' : 'descending') : 'none'}" onclick="toggleSort('context')">Context ${sortArrow('context')}</th>
             <th class="col-center">Cal</th>
           </tr>
         </thead>
@@ -3015,7 +3098,7 @@ function renderScheduleTab() {
       const oppRank = isHome ? g.awayRank : g.homeRank;
       const prefix = m.site === 'N' ? 'vs.' : (isHome ? 'vs.' : '@');
       rowsHtml += `
-        <tr onclick="openModal('${g.id}')">
+        <tr tabindex="0" role="button" onclick="openModal('${g.id}')">
           <td class="mono" style="font-size:11.5px; color:var(--ink-secondary);">${g.dateLabel}</td>
           <td>
             <div class="matchup-cell">
@@ -3049,7 +3132,7 @@ function renderScheduleTab() {
     <div class="toolbar">
       <div class="filter-group">
         ${[1, 2, 3, 4].map(q => `
-          <button class="filter-btn quad-chip-btn ${state.schedQuadFilter.includes(q) ? 'active' : ''}" onclick="toggleSchedQuadFilter(${q})" title="Toggle Quad ${q} games">Q${q}</button>
+          <button class="filter-btn quad-chip-btn ${state.schedQuadFilter.includes(q) ? 'active' : ''}" aria-pressed="${state.schedQuadFilter.includes(q) ? 'true' : 'false'}" onclick="toggleSchedQuadFilter(${q})" title="Toggle Quad ${q} games">Q${q}</button>
         `).join('')}
         ${state.schedQuadFilter.length > 0 ? `<button class="clear-btn" onclick="clearSchedQuadFilter()">Clear</button>` : ''}
       </div>
@@ -3226,7 +3309,7 @@ function renderStandingsTab() {
     <div class="toolbar">
       <div class="filter-group">
         ${quickConfs.map(c => `
-          <button class="filter-btn ${activeConf === c ? 'active' : ''}" onclick="setStandingsConf('${c}')">${c}</button>
+          <button class="filter-btn ${activeConf === c ? 'active' : ''}" aria-pressed="${activeConf === c ? 'true' : 'false'}" onclick="setStandingsConf('${c}')">${c}</button>
         `).join('')}
       </div>
       ${otherConfs.length > 0 ? `
@@ -3258,7 +3341,7 @@ function renderStandingsTab() {
               : '';
             const match = findOurGameVsOpponent(state.activeTeam, r.espnId);
             const rowClass = match ? 'row-clickable' : '';
-            const rowClick = match ? `onclick="openModal('${match.id}')"` : '';
+            const rowClick = match ? `tabindex="0" role="button" onclick="openModal('${match.id}')"` : '';
             const rowTitle = match ? `title="Click to view ${cfg.name} vs ${r.team}"` : '';
             const stStr = String(r.streak || '—');
             return `
@@ -3311,7 +3394,7 @@ function renderTop25Tab() {
             const selfStyle = isSelf
               ? `box-shadow: inset 3px 0 0 0 ${cfg.border}; background-color: ${cfg.tint}; cursor:default;`
               : (match ? '' : 'cursor:default;');
-            const rowClick = match ? `onclick="openModal('${match.id}')"` : '';
+            const rowClick = match ? `tabindex="0" role="button" onclick="openModal('${match.id}')"` : '';
             const rowTitle = match ? `title="Click to view ${cfg.name} vs ${t.team}"` : '';
             return `
               <tr class="${classes}" style="${selfStyle}" ${rowClick} ${rowTitle}>
@@ -3351,13 +3434,20 @@ function renderAll() {
 /* ============================================================================
    9. LIVE BOX SCORE & GAME STATS MODAL
    ============================================================================ */
+let lastFocusedEl = null;
+
 async function openModal(gameId) {
   const g = state.games.find(x => x.id === gameId);
   if (!g) return;
   state.modalBoxTeamIdx = 0;
 
+  const modalEl = document.getElementById('gameModal');
+  if (!modalEl.classList.contains('open')) {
+    lastFocusedEl = document.activeElement;
+  }
   document.getElementById('modalTitle').textContent = `${g.away} ${g.neutral ? 'vs.' : '@'} ${g.home}`;
-  document.getElementById('gameModal').classList.add('open');
+  modalEl.classList.add('open');
+  document.getElementById('modalCloseBtn').focus();
 
   renderModalShell(g, state.summaryCache[g.espnEventId] || null, !state.summaryCache[g.espnEventId]);
 
@@ -3463,8 +3553,8 @@ function renderModalShell(g, summary, isLoading) {
           <div class="modal-sub-heading">
             <span>Player Box Score</span>
             <div class="box-tabs">
-              <button class="box-tab ${state.modalBoxTeamIdx === 0 ? 'active' : ''}" onclick="setModalBoxTeam('${g.id}', 0)">${g.awayCode}</button>
-              <button class="box-tab ${state.modalBoxTeamIdx === 1 ? 'active' : ''}" onclick="setModalBoxTeam('${g.id}', 1)">${g.homeCode}</button>
+              <button class="box-tab ${state.modalBoxTeamIdx === 0 ? 'active' : ''}" aria-pressed="${state.modalBoxTeamIdx === 0 ? 'true' : 'false'}" onclick="setModalBoxTeam('${g.id}', 0)">${g.awayCode}</button>
+              <button class="box-tab ${state.modalBoxTeamIdx === 1 ? 'active' : ''}" aria-pressed="${state.modalBoxTeamIdx === 1 ? 'true' : 'false'}" onclick="setModalBoxTeam('${g.id}', 1)">${g.homeCode}</button>
             </div>
           </div>
           <table class="mini-table">
@@ -3537,7 +3627,15 @@ function renderModalShell(g, summary, isLoading) {
   `;
 }
 
-function closeModal() { document.getElementById('gameModal').classList.remove('open'); }
+function closeModal() {
+  const modalEl = document.getElementById('gameModal');
+  if (!modalEl.classList.contains('open')) return;
+  modalEl.classList.remove('open');
+  if (lastFocusedEl && typeof lastFocusedEl.focus === 'function' && document.contains(lastFocusedEl)) {
+    lastFocusedEl.focus();
+  }
+  lastFocusedEl = null;
+}
 function setFilter(f) { state.filter = f; renderViewport(); }
 function toggleQuadFilter(q) {
   const idx = state.quadFilter.indexOf(q);
@@ -3655,7 +3753,37 @@ document.getElementById('gameModal').addEventListener('click', (e) => {
   if (e.target.id === 'gameModal') closeModal();
 });
 document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape') closeModal();
+  const modalEl = document.getElementById('gameModal');
+  const modalOpen = modalEl && modalEl.classList.contains('open');
+
+  if (e.key === 'Escape' && modalOpen) {
+    closeModal();
+    return;
+  }
+
+  if (e.key === 'Tab' && modalOpen) {
+    const focusables = modalEl.querySelectorAll('a[href], button:not([disabled]), select:not([disabled]), input:not([disabled]), [tabindex="0"]');
+    if (focusables.length > 0) {
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    }
+    return;
+  }
+
+  if ((e.key === 'Enter' || e.key === ' ') && document.activeElement) {
+    const el = document.activeElement;
+    if (el.getAttribute('tabindex') === '0' && el.hasAttribute('onclick')) {
+      e.preventDefault();
+      el.click();
+    }
+  }
 });
 
 readUrlState();
