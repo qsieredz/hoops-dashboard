@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-26T16:06:53.738795+00:00",
+  "checked_at": "2026-12-27T16:51:29.667002+00:00",
   "normalized_index": {
     "abilene christian": "Abilene Christian",
     "air force": "Air Force",
@@ -36,7 +36,6 @@
     "buffalo": "Buffalo",
     "butler": "Butler",
     "byu": "BYU",
-    "cal baptist": "California Baptist",
     "cal poly": "Cal Poly",
     "cal state bakersfield": "Cal State Bakersfield",
     "cal state fullerton": "Cal State Fullerton",
@@ -96,7 +95,6 @@
     "florida": "Florida",
     "florida a m": "Florida A&M",
     "florida atlantic": "Florida Atlantic",
-    "florida gulf coast": "FGCU",
     "florida state": "Florida State",
     "fordham": "Fordham",
     "fresno state": "Fresno State",
@@ -126,7 +124,6 @@
     "idaho": "Idaho",
     "idaho state": "Idaho State",
     "illinois": "Illinois",
-    "illinois chicago": "UIC",
     "illinois state": "Illinois State",
     "incarnate word": "Incarnate Word",
     "indiana": "Indiana",
@@ -135,7 +132,6 @@
     "iowa": "Iowa",
     "iowa state": "Iowa State",
     "iu indianapolis": "IU Indianapolis",
-    "iu indy": "IU Indianapolis",
     "jackson state": "Jackson State",
     "jacksonville": "Jacksonville",
     "jacksonville state": "Jacksonville State",
@@ -160,13 +156,11 @@
     "long island": "LIU",
     "longwood": "Longwood",
     "louisiana": "Louisiana",
-    "louisiana monroe": "UL Monroe",
     "louisiana tech": "Louisiana Tech",
     "louisville": "Louisville",
     "loyola chicago": "Loyola Chicago",
     "loyola maryland": "Loyola Maryland",
     "loyola marymount": "Loyola-Marymount",
-    "loyola md": "Loyola Maryland",
     "lsu": "LSU",
     "lsu new orleans": "New Orleans",
     "maine": "Maine",
@@ -176,9 +170,7 @@
     "marshall": "Marshall",
     "maryland": "Maryland",
     "maryland eastern shore": "Maryland Eastern Shore",
-    "massachusetts": "UMass",
     "mcneese": "McNeese",
-    "mcneese state": "McNeese",
     "memphis": "Memphis",
     "mercer": "Mercer",
     "mercyhurst": "Mercyhurst",
@@ -191,7 +183,6 @@
     "middle tennessee": "Middle Tennessee",
     "milwaukee": "Milwaukee",
     "minnesota": "Minnesota",
-    "mississippi": "Ole Miss",
     "mississippi state": "Mississippi State",
     "mississippi valley state": "Mississippi Valley State",
     "missouri": "Missouri",
@@ -208,7 +199,6 @@
     "nc central": "NC Central",
     "nc state": "NC State",
     "nebraska": "Nebraska",
-    "nebraska omaha": "Omaha",
     "nevada": "Nevada",
     "new hampshire": "New Hampshire",
     "new haven": "New Haven",
@@ -217,7 +207,6 @@
     "new orleans": "New Orleans",
     "niagara": "Niagara",
     "nicholls": "Nicholls",
-    "nicholls state": "Nicholls",
     "njit": "NJIT",
     "norfolk state": "Norfolk State",
     "north alabama": "North Alabama",
@@ -291,7 +280,6 @@
     "san jose state": "San Jose State",
     "santa clara": "Santa Clara",
     "se louisiana": "SE Louisiana",
-    "seattle": "Seattle U",
     "seattle u": "Seattle U",
     "seattle university": "Seattle U",
     "seton hall": "Seton Hall",
@@ -330,7 +318,6 @@
     "texas": "Texas",
     "texas a m": "Texas A&M",
     "texas a m cc": "Texas A&M-CC",
-    "texas a m corpus chris": "Texas A&M-CC",
     "texas a m corpus christi": "Texas A&M-CC",
     "texas southern": "Texas Southern",
     "texas state": "Texas State",
@@ -409,9 +396,9 @@
     "youngstown state": "Youngstown State"
   },
   "season": 2027,
+  "sos_updated_at": "2026-12-26T16:06:53.738795+00:00",
   "sources": [
-    "https://www.warrennolan.com/basketball/2027/compare-rankings",
-    "https://barttorvik.com/2027_team_results.json"
+    "https://www.warrennolan.com/basketball/2027/compare-rankings"
   ],
   "team_count": 365,
   "teams": {
@@ -2971,5 +2958,5 @@
       "tvk": 251
     }
   },
-  "updated_at": "2026-12-26T16:06:53.738795+00:00"
+  "updated_at": "2026-12-27T16:51:29.667002+00:00"
 }

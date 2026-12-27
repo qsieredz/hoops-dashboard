@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-27T00:50:32.793506+00:00",
+  "updated_at": "2026-12-27T16:51:34.062788+00:00",
   "season": 2027,
   "season_label": "2026-27",
   "player": {
@@ -7,6 +7,7 @@
     "team": "NC State",
     "team_id": "152",
     "athlete_id": "4873151",
+    "headshot_url": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/4873151.png",
     "class": "Jr."
   },
   "season_stats": {

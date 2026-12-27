@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-27T00:50:52.629855+00:00",
+  "updated_at": "2026-12-27T16:51:45.758467+00:00",
   "season": 2027,
   "season_label": "2026-27",
   "teams": {
@@ -11,7 +11,7 @@
         "title": "Paul McNeil Jr. \u2014 National 3-Point Tracker",
         "short_title": "NCAA D1 Total 3PM Leaderboard",
         "data": {
-          "updated_at": "2026-12-27T00:50:32.793506+00:00",
+          "updated_at": "2026-12-27T16:51:34.062788+00:00",
           "season": 2027,
           "season_label": "2026-27",
           "player": {
@@ -19,8 +19,8 @@
             "team": "NC State",
             "team_id": "152",
             "athlete_id": "4873151",
-            "class": "Jr.",
-            "headshot_url": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/4873151.png"
+            "headshot_url": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/4873151.png",
+            "class": "Jr."
           },
           "season_stats": {
             "gp": 14,
