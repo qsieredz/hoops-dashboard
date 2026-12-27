@@ -6,6 +6,11 @@
   <title>The Tobacco Road Ledger — NC State &amp; Charlotte Hoops</title>
   <link id="dynamicFavicon" rel="icon" type="image/png" href="https://a.espncdn.com/i/teamlogos/ncaa/500/152.png" />
   <link id="dynamicAppleIcon" rel="apple-touch-icon" href="https://a.espncdn.com/i/teamlogos/ncaa/500/152.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ewert&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@100..900&display=swap" />
   <style>
     :root {
       --paper: #FAF8F4;
@@ -14,7 +19,7 @@
       --paper-hover: #EDE9E0;
       --ink: #141413;
       --ink-secondary: #4A4945;
-      --ink-muted: #78756E;
+      --ink-muted: #5E5B55;
       --rule: #DEDAD0;
       --rule-strong: #C4BFB3;
       --rule-heavy: #141413;
@@ -25,9 +30,9 @@
       --accent: #B91C1C;
       --win: #15803D;
       --loss: #B91C1C;
-      --serif: 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Georgia, serif;
-      --sans: -apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', sans-serif;
-      --mono: ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, monospace;
+      --serif: 'Libre Baskerville', Georgia, serif;
+      --sans: 'Libre Franklin', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
+      --mono: 'Libre Franklin', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -73,10 +78,10 @@
     }
 
     .mast-title {
-      font-family: var(--serif);
-      font-size: 38px;
-      line-height: 0.98;
-      letter-spacing: -0.02em;
+      font-family: 'Ewert', var(--serif);
+      font-size: 34px;
+      line-height: 1.04;
+      letter-spacing: 0.02em;
       text-align: center;
       font-weight: 400;
       color: var(--ink);
@@ -117,7 +122,7 @@
       background: #16A34A;
       display: inline-block;
     }
-    .sync-dot.syncing { background: #D97706; animation: pulse 1s infinite; }
+    .sync-dot.syncing { background: #B45309; animation: pulse 1s infinite; }
     .sync-dot.error { background: #DC2626; }
 
     @keyframes pulse {
@@ -431,7 +436,7 @@
     .quad-item.q1-bar { border-top-color: #991B1B; }
     .quad-item.q2-bar { border-top-color: #B45309; }
     .quad-item.q3-bar { border-top-color: #0369A1; }
-    .quad-item.q4-bar { border-top-color: #78756E; }
+    .quad-item.q4-bar { border-top-color: #5E5B55; }
     .quad-head {
       display: flex;
       justify-content: space-between;
@@ -942,7 +947,7 @@
     .q1 { color: #991B1B; background: rgba(153, 27, 27, 0.05); }
     .q2 { color: #B45309; background: rgba(180, 83, 9, 0.05); }
     .q3 { color: #0369A1; background: rgba(3, 105, 161, 0.05); }
-    .q4 { color: #78756E; background: transparent; }
+    .q4 { color: #5E5B55; background: transparent; }
     .q-unknown { color: #A8A29E; border-style: dashed; }
 
     .boundary-dot {
@@ -995,9 +1000,9 @@
     }
     .care-team.care-win { border-bottom-color: #15803D; }
     .care-team.care-loss { border-bottom-color: #B91C1C; }
-    .care-team.care-future { border-bottom-color: #78756E; }
+    .care-team.care-future { border-bottom-color: #5E5B55; }
     .care-team.care-rival { border-bottom-color: #6D28D9; }
-    .care-team.care-upset { border-bottom-color: #D97706; }
+    .care-team.care-upset { border-bottom-color: #B45309; }
     .non-care-team { color: var(--ink-secondary); }
 
     .filter-sep {
@@ -1329,7 +1334,8 @@
     }
 
     @media (max-width: 920px) {
-      .masthead { grid-template-columns: 1fr; text-align: center; }
+      .masthead { grid-template-columns: 1fr; text-align: center; padding: 8px 0; gap: 6px; }
+      .mast-title { font-size: 22px; }
       .mast-right { align-items: center; }
       .lead-grid { grid-template-columns: 1fr; }
       .briefing-col { border-left: none; padding-left: 0; border-top: 1px solid var(--rule); padding-top: 20px; }
@@ -1338,41 +1344,751 @@
       .list-row { grid-template-columns: 85px 1fr 95px; }
       .list-row .hide-sm { display: none; }
     }
+
+    /* === WCAG 2.2 LEVEL AA ACCESSIBILITY === */
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 8px;
+      z-index: 9999;
+      background: var(--ink);
+      color: var(--paper);
+      padding: 8px 14px;
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 700;
+      text-decoration: underline;
+      border-radius: 3px;
+    }
+    .skip-link:focus {
+      left: 12px;
+    }
+    a:focus-visible,
+    button:focus-visible,
+    select:focus-visible,
+    input:focus-visible,
+    [tabindex="0"]:focus-visible,
+    #mainContent:focus {
+      outline: 2px solid var(--ink);
+      outline-offset: 2px;
+      border-radius: 2px;
+    }
+    .modal-close:focus-visible {
+      outline: 2px solid #FFFFFF;
+      outline-offset: 2px;
+    }
+    .filter-btn,
+    .quad-chip-btn,
+    .view-btn,
+    .clear-btn,
+    .key-toggle-btn,
+    .quad-expand-btn,
+    .f-chip,
+    .cal-link,
+    .espn-link,
+    .nav-tab,
+    .prog-btn,
+    .sync-btn,
+    .ics-btn,
+    .quad-game-row,
+    .modal-close,
+    .box-tab,
+    .switch-link {
+      min-height: 24px;
+      min-width: 24px;
+    }
+    .f-chip {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .rel-clickable {
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+    .cal-link:hover, .cal-link:focus-visible,
+    .espn-link:hover, .espn-link:focus-visible,
+    .switch-link:hover, .switch-link:focus-visible {
+      text-decoration: underline;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  
+    /* ================= STORYLINE WATCH (FEED TOGGLE BEHIND NEXT FIXTURE) ================= */
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .marquee-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+    .marquee-header-row .kicker {
+      margin-bottom: 0;
+    }
+    .marquee-toggle {
+      display: inline-flex;
+      border: 1px solid var(--rule-strong);
+      background: var(--paper-card);
+    }
+    .marquee-toggle-btn {
+      border: none;
+      background: transparent;
+      color: var(--ink-secondary);
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 5px 9px;
+      cursor: pointer;
+      min-height: 28px;
+      min-width: 28px;
+      transition: background 0.12s, color 0.12s;
+    }
+    .marquee-toggle-btn:hover {
+      background: var(--paper-tint);
+      color: var(--ink);
+    }
+    .marquee-toggle-btn.active {
+      background: var(--ink);
+      color: var(--paper);
+    }
+
+    .story-feed-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .story-feed-card {
+      background: var(--paper-card);
+      border: 1px solid var(--rule);
+      border-left: 3px solid var(--accent);
+      padding: 10px 12px;
+      cursor: pointer;
+      transition: border-color 0.14s, background 0.14s;
+      text-align: left;
+      width: 100%;
+      font-family: inherit;
+      color: inherit;
+      min-height: 44px;
+    }
+    .story-feed-card:hover {
+      border-color: var(--ink);
+      border-left-color: var(--accent);
+      background: var(--paper-tint);
+    }
+    .story-feed-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+    .story-feed-kicker {
+      font-family: var(--mono);
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    .story-feed-cta {
+      font-family: var(--mono);
+      font-size: 9.5px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .story-feed-headline {
+      font-family: var(--serif);
+      font-size: 16px;
+      line-height: 1.15;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+    .story-feed-mini {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      border-top: 1px solid var(--rule);
+      padding-top: 6px;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      color: var(--ink-secondary);
+    }
+    .story-feed-mini-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .story-feed-mini-row.hl {
+      color: var(--ink);
+      font-weight: 700;
+    }
+    .story-feed-bar-track {
+      height: 5px;
+      background: var(--rule);
+      width: 100%;
+      margin-top: 4px;
+    }
+    .story-feed-bar-fill {
+      height: 100%;
+      background: var(--accent);
+    }
+
+    /* ================= WSJ ALMANAC STORYLINES TAB ================= */
+    .wsj-switcher {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--rule);
+      align-items: center;
+      justify-content: space-between;
+    }
+    .wsj-switcher-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .wsj-story-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: transparent;
+      border: 1px solid var(--rule);
+      color: var(--ink-secondary);
+      padding: 5px 11px;
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 500;
+      cursor: pointer;
+      min-height: 32px;
+      transition: all 0.15s;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+    .wsj-story-pill:hover {
+      background: var(--paper-tint);
+      color: var(--ink);
+    }
+    .wsj-story-pill.active {
+      background: var(--paper-card);
+      border-color: var(--accent);
+      box-shadow: inset 3px 0 0 0 var(--accent);
+      color: var(--ink);
+      font-weight: 600;
+    }
+    .wsj-pill-sep {
+      color: var(--ink-muted);
+      font-weight: 400;
+    }
+    .wsj-pill-badge {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink-secondary);
+    }
+    .wsj-story-pill.active .wsj-pill-badge {
+      color: var(--accent);
+    }
+    .wsj-updated-note {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .wsj-almanac {
+      background: var(--paper-card);
+      border: 1px solid var(--rule);
+      border-top: 3px solid var(--ink);
+      padding: 22px 24px 26px;
+    }
+    .wsj-mast {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      border-bottom: 1px solid var(--ink);
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+    }
+    .wsj-kicker {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 5px;
+    }
+    .wsj-headline {
+      font-family: var(--serif);
+      font-size: 32px;
+      font-weight: 400;
+      line-height: 1.06;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+    .wsj-deck {
+      font-size: 13.5px;
+      color: var(--ink-secondary);
+      max-width: 760px;
+      line-height: 1.45;
+    }
+    .wsj-portrait {
+      flex-shrink: 0;
+      width: 68px;
+      height: 68px;
+      border: 2px solid var(--accent);
+      background: var(--paper-tint);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+    .wsj-portrait img.wsj-headshot {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+    }
+    .wsj-portrait img.wsj-team-emblem {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      padding: 7px;
+      display: block;
+      background: var(--paper);
+    }
+    .wsj-monogram-fallback {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 100%;
+      background: var(--paper);
+      font-family: var(--mono);
+      font-weight: 700;
+      color: var(--accent);
+      line-height: 1.1;
+    }
+    .wsj-monogram-fallback.show {
+      display: flex;
+    }
+    .wsj-monogram-top { font-size: 12px; letter-spacing: 0.06em; }
+    .wsj-monogram-sub { font-size: 9px; color: var(--ink-muted); margin-top: 2px; }
+
+    .wsj-kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      border-top: 1px solid var(--rule);
+      border-bottom: 2px solid var(--ink);
+      margin-bottom: 20px;
+    }
+    .wsj-kpi {
+      padding: 12px 14px;
+      border-right: 1px solid var(--rule);
+    }
+    .wsj-kpi:last-child { border-right: none; }
+    .wsj-kpi-label {
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-bottom: 4px;
+    }
+    .wsj-kpi-val {
+      font-family: var(--serif);
+      font-size: 30px;
+      line-height: 1.02;
+      color: var(--ink);
+    }
+    .wsj-kpi-val.accent { color: var(--accent); }
+    .wsj-kpi-sub {
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--ink-secondary);
+      margin-top: 4px;
+    }
+
+    .wsj-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+    }
+    .wsj-panel {
+      border-top: 2px solid var(--ink);
+      padding-top: 12px;
+      min-width: 0;
+    }
+    .wsj-panel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .wsj-panel-title {
+      font-family: var(--serif);
+      font-size: 18px;
+      font-weight: 400;
+      color: var(--ink);
+    }
+    .wsj-panel-sub {
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* WSJ Horizontal Bar Table */
+    .wsj-bar-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .wsj-bar-row {
+      display: grid;
+      grid-template-columns: 28px minmax(120px, 1.25fr) 1fr 68px;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 6px;
+      font-size: 12px;
+      border-bottom: 1px solid var(--rule);
+    }
+    .wsj-bar-row.hl {
+      background: var(--paper-tint);
+      border-left: 3px solid var(--accent);
+      padding-left: 6px;
+      font-weight: 700;
+    }
+    .wsj-bar-rk {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      color: var(--ink-muted);
+    }
+    .wsj-bar-row.hl .wsj-bar-rk { color: var(--accent); font-weight: 700; }
+    .wsj-bar-name {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      color: var(--ink);
+    }
+    .wsj-bar-team {
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--ink-muted);
+      margin-left: 4px;
+      font-weight: 400;
+    }
+    .wsj-bar-track {
+      height: 10px;
+      background: var(--paper-tint);
+      border: 1px solid var(--rule);
+      width: 100%;
+    }
+    .wsj-bar-fill {
+      height: 100%;
+      background: #6B6860;
+    }
+    .wsj-bar-row.hl .wsj-bar-fill {
+      background: var(--accent);
+    }
+    .wsj-bar-val {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      text-align: right;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* WSJ Compact Data Table */
+    .wsj-table-wrap {
+      overflow-x: auto;
+      max-height: 365px;
+      overflow-y: auto;
+      border: 1px solid var(--rule);
+    }
+    table.wsj-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11.5px;
+    }
+    table.wsj-table thead th {
+      position: sticky;
+      top: 0;
+      background: var(--paper-tint);
+      border-bottom: 1px solid var(--ink);
+      padding: 6px 8px;
+      text-align: left;
+      font-family: var(--mono);
+      font-size: 9.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-secondary);
+      white-space: nowrap;
+    }
+    table.wsj-table th.num, table.wsj-table td.num {
+      text-align: right;
+      font-family: var(--mono);
+      font-variant-numeric: tabular-nums;
+    }
+    table.wsj-table tbody td {
+      padding: 5px 8px;
+      border-bottom: 1px solid var(--rule);
+      white-space: nowrap;
+    }
+    table.wsj-table tbody tr.hl {
+      background: var(--paper-tint);
+      font-weight: 700;
+    }
+    table.wsj-table tbody tr.hl td:first-child {
+      box-shadow: inset 3px 0 0 0 var(--accent);
+    }
+
+    .wsj-svg-wrap {
+      width: 100%;
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      padding: 10px 8px 6px;
+    }
+    .wsj-svg-wrap svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .wsj-legend-row {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--ink-secondary);
+      margin-top: 6px;
+    }
+    .wsj-legend-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      margin-right: 4px;
+      vertical-align: middle;
+    }
+
+    .wsj-milestone-box {
+      display: block;
+      width: 100%;
+      text-align: left;
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      font-family: inherit;
+      color: inherit;
+    }
+    .wsj-milestone-clickable {
+      cursor: pointer;
+      border-left: 3px solid var(--accent);
+      min-height: 44px;
+      transition: background 0.14s, border-color 0.14s;
+    }
+    .wsj-milestone-clickable:hover {
+      background: var(--paper-tint);
+      border-color: var(--ink);
+      border-left-color: var(--accent);
+    }
+    .wsj-milestone-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 6px;
+      gap: 8px;
+    }
+    .wsj-milestone-title {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink);
+    }
+    .wsj-milestone-stat {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--accent);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .wsj-milestone-track {
+      height: 8px;
+      background: var(--rule);
+      width: 100%;
+      margin-bottom: 6px;
+    }
+    .wsj-milestone-fill {
+      height: 100%;
+      background: var(--accent);
+    }
+    .wsj-milestone-note {
+      font-size: 11.5px;
+      color: var(--ink-secondary);
+      line-height: 1.4;
+    }
+    .wsj-milestone-cta {
+      display: inline-block;
+      margin-top: 6px;
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+    .wsj-expand-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      margin-top: 8px;
+      padding: 6px 10px;
+      min-height: 34px;
+      background: var(--paper);
+      border: 1px solid var(--rule-strong);
+      color: var(--ink);
+      font-family: var(--mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.14s, border-color 0.14s, color 0.14s;
+    }
+    .wsj-expand-btn:hover {
+      background: var(--paper-tint);
+      border-color: var(--ink);
+      color: var(--accent);
+    }
+
+    @media (max-width: 920px) {
+      .wsj-kpi-strip { grid-template-columns: repeat(2, 1fr); }
+      .wsj-grid { grid-template-columns: 1fr; }
+      .wsj-almanac { padding: 16px; }
+      .wsj-headline { font-size: 21px; }
+      .wsj-portrait { width: 58px; height: 58px; }
+    }
+
+    /* ================= VINTAGE SPORTS ALMANAC TYPOGRAPHY CALIBRATION ================= */
+    .team-hero-head h1,
+    .rank-val,
+    .next-matchup,
+    .secondary-digest h3,
+    .compact-banner h1,
+    .section-head h2,
+    .modal-title,
+    .modal-team-name,
+    .modal-score-big,
+    .story-feed-headline,
+    .wsj-headline,
+    .wsj-kpi-val,
+    .wsj-panel-title {
+      font-weight: 700;
+      letter-spacing: -0.015em;
+    }
+    .team-hero-head h1 { font-size: 30px; }
+    .rank-val { font-size: 27px; font-variant-numeric: tabular-nums; }
+    .next-matchup { font-size: 21px; }
+    .secondary-digest h3 { font-size: 18px; }
+    .compact-banner h1 { font-size: 24px; }
+    .section-head h2 { font-size: 21px; }
+    .modal-title { font-size: 18px; }
+    .modal-score-big { font-size: 28px; font-variant-numeric: tabular-nums; }
+    .story-feed-headline { font-size: 14.5px; }
+    .wsj-headline { font-size: 26px; }
+    .wsj-kpi-val { font-size: 25px; font-variant-numeric: tabular-nums; }
+    .wsj-panel-title { font-size: 16px; }
+    .mono, .tabular, .ticker-score, .hero-rec, .quad-score, .quad-game-score, .compact-metrics, .prog-btn,
+    table.data-table, table.wsj-table, table.mini-table {
+      font-variant-numeric: tabular-nums;
+    }
+    .wsj-svg-wrap svg text {
+      font-family: var(--sans);
+      font-variant-numeric: tabular-nums;
+    }
+    @media (max-width: 920px) {
+      .wsj-headline { font-size: 21px; }
+      .team-hero-head h1 { font-size: 24px; }
+      .rank-val { font-size: 22px; }
+    }
+
   </style>
 </head>
 <body>
+  <a href="#mainContent" class="skip-link">Skip to main content</a>
 
-  <!-- MASTHEAD -->
-  <div class="wrap" style="padding-bottom:0;">
-    <header class="masthead">
-      <div class="mast-meta" id="mastLeft">NC State Edition<br/>Vol. 2026–27</div>
-      <div class="mast-title">The Tobacco Road Ledger</div>
-      <div class="mast-right">
-        <button class="sync-btn" id="syncEspnBtn" title="Refresh live ESPN scores, standings, Top 25, ratings.json &amp; schedules.json">
-          <span class="sync-dot syncing" id="syncDot"></span>
-          <span id="syncText">Loading...</span>
-        </button>
-        <span id="mastRatingsMeta">D1 Ratings</span>
-      </div>
-    </header>
-  </div>
-
-  <!-- STICKY EDITION SUB-BAR -->
+  <!-- STICKY MASTHEAD & EDITION SUB-BAR -->
   <div class="subbar-sticky">
+    <div class="wrap" style="padding-top:12px;padding-bottom:0;">
+      <header class="masthead">
+        <div class="mast-meta" id="mastLeft">NC State Edition<br/>Vol. 2026–27</div>
+        <div class="mast-title">The Tobacco Road Ledger</div>
+        <div class="mast-right">
+          <button class="sync-btn" id="syncEspnBtn" title="Refresh live ESPN scores, standings, Top 25, ratings.json &amp; schedules.json">
+            <span class="sync-dot syncing" id="syncDot"></span>
+            <span id="syncText">Loading...</span>
+          </button>
+          <span id="mastRatingsMeta">D1 Ratings</span>
+        </div>
+      </header>
+    </div>
     <div class="subbar">
-      <nav class="sub-nav" id="navTabs">
-        <button class="nav-tab active" data-tab="feed">Feed</button>
+      <nav class="sub-nav" id="navTabs" aria-label="Dashboard sections">
+        <button class="nav-tab active" data-tab="feed" aria-current="page">Feed</button>
         <button class="nav-tab" data-tab="schedule">Schedule</button>
         <!-- Temporarily disabled: <button class="nav-tab" data-tab="shared">Shared Opponents</button> -->
         <button class="nav-tab" data-tab="standings" id="navStandingsTab">ACC Standings</button>
         <button class="nav-tab" data-tab="top25">Top 25</button>
+        <button class="nav-tab" data-tab="storylines" id="navStorylinesTab">Storylines (2)</button>
       </nav>
       <div class="program-strip" role="group" aria-label="Tracked Program Switcher">
-        <button class="prog-btn active-ncsu" id="btnNcsu" data-team="NCSU">
+        <button class="prog-btn active-ncsu" id="btnNcsu" data-team="NCSU" aria-pressed="true">
           <span class="dot" style="background:var(--ncsu)"></span>
           <span id="pillNcsuText">NCSU · —</span>
         </button>
-        <button class="prog-btn" id="btnClt" data-team="CLT">
+        <button class="prog-btn" id="btnClt" data-team="CLT" aria-pressed="false">
           <span class="dot" style="background:var(--clt)"></span>
           <span id="pillCltText">CLT · —</span>
         </button>
@@ -1389,7 +2105,7 @@
   </section>
 
   <!-- MAIN CONTENT -->
-  <main class="wrap" style="padding-top:0;">
+  <main class="wrap" id="mainContent" tabindex="-1" style="padding-top:0;">
     <div id="heroContainer"></div>
     <div id="tabViewport">
       <div class="panel"><div class="loading-state">Loading ./ratings.json, ./schedules.json, and live ESPN feeds...</div></div>
@@ -1406,13 +2122,766 @@
     <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
       <div class="modal-header">
         <div class="modal-title" id="modalTitle">Game Summary</div>
-        <button class="modal-close" id="modalCloseBtn" aria-label="Close">&times;</button>
+        <button class="modal-close" id="modalCloseBtn" aria-label="Close game summary">&times;</button>
       </div>
       <div class="modal-body" id="modalBody"></div>
     </div>
   </div>
 
 <script>
+
+/* ============================================================================
+   0. STORYLINE TRACKERS STATE & WSJ ALMANAC ENGINE (LIVE trackers.json)
+   ============================================================================ */
+var TRACKERS_DATA = null;
+var STORYLINE_STATE = {
+  feedSlotMode: 'fixture', // 'fixture' | 'storylines' (default: Next Marquee Fixture)
+  activeIdByTeam: {
+    NCSU: 'mcneil_3pt',
+    CLT: 'tillery_ppg'
+  },
+  expandedBoards: {}
+};
+
+function toggleBoardExpand(boardKey) {
+  STORYLINE_STATE.expandedBoards[boardKey] = !STORYLINE_STATE.expandedBoards[boardKey];
+  renderViewport();
+}
+
+function renderExpandToggleBtn(boardKey, totalCount) {
+  if (!totalCount || totalCount <= 5) return '';
+  var isOpen = !!STORYLINE_STATE.expandedBoards[boardKey];
+  var labelText = isOpen ? 'Show top 5' : ('See more (Top ' + Math.min(10, totalCount) + ')');
+  var caret = isOpen ? '&#9652;' : '&#9662;';
+  return '<button type="button" class="wsj-expand-btn" aria-expanded="' + (isOpen ? 'true' : 'false') + '" aria-controls="board-' + escHtml(boardKey) + '" onclick="toggleBoardExpand(\'' + escHtml(boardKey) + '\')">' + labelText + ' <span aria-hidden="true">' + caret + '</span></button>';
+}
+
+function escHtml(s) {
+  return String(s == null ? '' : s)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function shortOppLabel(opp) {
+  var s = String(opp || '').replace(/^(vs\.?|@)\s*/i, '');
+  var parts = s.split(' ');
+  if (parts.length > 2) return parts.slice(0, 2).join(' ');
+  return s.length > 14 ? s.slice(0, 13) + '…' : s;
+}
+
+function getTeamStorylines(teamCode) {
+  if (!TRACKERS_DATA || !TRACKERS_DATA.teams) return [];
+  var key = String(teamCode || 'NCSU').toLowerCase();
+  return TRACKERS_DATA.teams[key] || [];
+}
+
+function findStorylineById(storyId) {
+  if (!TRACKERS_DATA || !TRACKERS_DATA.teams) return null;
+  var teams = Object.keys(TRACKERS_DATA.teams);
+  for (var i = 0; i < teams.length; i++) {
+    var arr = TRACKERS_DATA.teams[teams[i]] || [];
+    for (var j = 0; j < arr.length; j++) {
+      if (arr[j].id === storyId) return arr[j];
+    }
+  }
+  return null;
+}
+
+function setFeedSlotMode(mode) {
+  STORYLINE_STATE.feedSlotMode = mode === 'storylines' ? 'storylines' : 'fixture';
+  renderHeroSection();
+}
+
+function openStoryline(storyId) {
+  var team = state.activeTeam || 'NCSU';
+  if (storyId) STORYLINE_STATE.activeIdByTeam[team] = storyId;
+  state.activeTab = 'storylines';
+  writeUrlState();
+  renderTopChrome();
+  renderViewport();
+  var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  window.scrollTo({ top: 0, behavior: prefersReduced ? 'auto' : 'smooth' });
+}
+
+function selectStorylineInTab(storyId) {
+  var team = state.activeTeam || 'NCSU';
+  STORYLINE_STATE.activeIdByTeam[team] = storyId;
+  renderViewport();
+}
+
+function handleStoryTabKeydown(ev, currentIndex) {
+  var team = state.activeTeam || 'NCSU';
+  var list = getTeamStorylines(team);
+  if (!list.length) return;
+  var nextIndex = null;
+  if (ev.key === 'ArrowRight') nextIndex = (currentIndex + 1) % list.length;
+  else if (ev.key === 'ArrowLeft') nextIndex = (currentIndex - 1 + list.length) % list.length;
+  else if (ev.key === 'Home') nextIndex = 0;
+  else if (ev.key === 'End') nextIndex = list.length - 1;
+  if (nextIndex === null) return;
+  ev.preventDefault();
+  var nextId = list[nextIndex].id;
+  selectStorylineInTab(nextId);
+  var nextBtn = document.getElementById('wsj-tab-' + nextId);
+  if (nextBtn) nextBtn.focus();
+}
+
+function getEspnHeadshotUrl(playerObj, fallbackAthleteId) {
+  if (playerObj && playerObj.headshot_url) return playerObj.headshot_url;
+  var aid = (playerObj && playerObj.athlete_id) || fallbackAthleteId;
+  if (!aid) return '';
+  return 'https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/' + encodeURIComponent(String(aid)) + '.png';
+}
+
+function openStorylineModal(title, bodyHtml) {
+  var modalEl = document.getElementById('gameModal');
+  if (!modalEl) return;
+  if (!modalEl.classList.contains('open')) {
+    lastFocusedEl = document.activeElement;
+  }
+  document.getElementById('modalTitle').textContent = title;
+  document.getElementById('modalBody').innerHTML = bodyHtml;
+  modalEl.classList.add('open');
+  document.getElementById('modalCloseBtn').focus();
+}
+
+function openMcneilRecordModal(recordKey) {
+  var s = findStorylineById('mcneil_3pt');
+  if (!s || !s.data || !s.data.ncsu_records) return;
+  var rec = s.data.ncsu_records[recordKey];
+  if (!rec) return;
+  var isSeason = recordKey === 'ncsu_season_3pm';
+  var title = isSeason ? 'NC State Single-Season 3PM — All-Time Top 10' : 'NC State Career 3PM — All-Time Top 10';
+  var seasonCol = isSeason ? 'Season' : 'Seasons';
+  var rows = (rec.top || []).slice(0, 10);
+
+  var summaryHtml = isSeason
+    ? '<div class="modal-meta-bar"><span>2026–27 Live Total: <strong>' + (rec.live_val ?? '—') + ' 3PM</strong> (#' + (rec.live_rank || '—') + ')</span><span>Record: <strong>' + (rec.record_val ?? 105) + '</strong></span><span>Needs to Break: <strong>' + (rec.needed_to_break_record ?? '—') + '</strong></span><span>32G Pace: <strong>' + (rec.pace_32g ?? '—') + '</strong></span></div>'
+    : '<div class="modal-meta-bar"><span>Career Live Total: <strong>' + (rec.live_val ?? '—') + ' 3PM</strong> (#' + (rec.live_rank || '—') + ')</span><span>Record: <strong>' + (rec.record_val ?? 334) + '</strong></span>' + (rec.next_target ? '<span>Next Target: <strong>' + escHtml(rec.next_target.player) + ' (#' + rec.next_target.rank + ', ' + rec.next_target.val + ')</strong></span>' : '') + '</div>';
+
+  var tableHtml = '<table class="mini-table"><caption class="sr-only">' + escHtml(title) + '</caption><thead><tr><th scope="col">RK</th><th scope="col">Player</th><th scope="col">' + seasonCol + '</th><th scope="col" class="num">3PM</th><th scope="col" class="num">Status</th></tr></thead><tbody>' +
+    rows.map(function(r) {
+      var isLive = !!r.is_live;
+      var yr = isSeason ? (r.season || '—') : (r.seasons || '—');
+      return '<tr style="' + (isLive ? 'background:var(--ncsu-tint);font-weight:700;box-shadow:inset 3px 0 0 0 var(--ncsu);' : '') + '">' +
+        '<td class="mono">#' + r.rank + '</td>' +
+        '<td>' + escHtml(r.player) + '</td>' +
+        '<td class="mono">' + escHtml(yr) + '</td>' +
+        '<td class="num"><strong>' + r.val + '</strong></td>' +
+        '<td class="num mono" style="font-size:10px;color:' + (isLive ? 'var(--ncsu)' : 'var(--ink-muted)') + ';">' + (isLive ? 'LIVE 2026–27' : 'Historical') + '</td>' +
+      '</tr>';
+    }).join('') +
+    (isSeason && rec.live_rank > 10
+      ? '<tr style="background:var(--ncsu-tint);font-weight:700;box-shadow:inset 3px 0 0 0 var(--ncsu);"><td class="mono">#' + rec.live_rank + '</td><td>Paul McNeil Jr.</td><td class="mono">2026-27</td><td class="num"><strong>' + rec.live_val + '</strong></td><td class="num mono" style="font-size:10px;color:var(--ncsu);">LIVE 2026–27</td></tr>'
+      : '') +
+    '</tbody></table>';
+
+  openStorylineModal(title, summaryHtml + tableHtml);
+}
+
+function openCltStreakModal(mode) {
+  var s = findStorylineById('clt_win_streak');
+  if (!s) return;
+  var st = s.season_stats || {};
+  if (mode === 'd1_record') {
+    var recs = (s.program_records || []).slice(0, 5);
+    var games = (s.streak_games || []).slice().reverse();
+    var metaHtml = '<div class="modal-meta-bar"><span>Active Streak: <strong>W' + (st.active_streak || 0) + '</strong></span><span>All-Time D1 Record: <strong>16 (1974–75)</strong></span><span>To Tie: <strong>' + (st.to_tie_d1 ?? '—') + ' wins</strong></span><span>Avg Margin: <strong>+' + (st.avg_margin ?? 0) + '</strong></span></div>';
+    var recTable = '<div class="modal-sub-heading"><span>Charlotte Top 5 D1 Win-Streak Benchmarks</span></div>' +
+      '<table class="mini-table"><caption class="sr-only">Charlotte Top 5 D1 Win-Streak Benchmarks</caption><thead><tr><th scope="col">RK</th><th scope="col">Season / Streak</th><th scope="col" class="num">Wins</th><th scope="col">Context</th></tr></thead><tbody>' +
+      recs.map(function(r, idx) {
+        return '<tr style="' + (r.is_live ? 'background:var(--clt-tint);font-weight:700;box-shadow:inset 3px 0 0 0 var(--clt);' : '') + '">' +
+          '<td class="mono">#' + (idx + 1) + '</td>' +
+          '<td>' + escHtml(r.label) + '</td>' +
+          '<td class="num"><strong>' + r.val + '</strong></td>' +
+          '<td style="color:var(--ink-secondary);white-space:normal;">' + escHtml(r.note || '') + '</td>' +
+        '</tr>';
+      }).join('') + '</tbody></table>';
+    var gameTable = '<div class="modal-sub-heading"><span>2026–27 Active ' + games.length + '-Game Winning Streak</span></div>' +
+      '<table class="mini-table"><caption class="sr-only">2026-27 Active Charlotte Winning Streak Games</caption><thead><tr><th scope="col">Date</th><th scope="col">Opponent</th><th scope="col">Loc</th><th scope="col">Score</th><th scope="col" class="num">Margin</th></tr></thead><tbody>' +
+      games.map(function(g) {
+        return '<tr><td class="mono">' + escHtml(g.date) + '</td><td><strong>' + escHtml(g.opponent) + '</strong></td><td class="mono">' + escHtml(g.loc) + '</td><td class="mono">' + escHtml(g.result) + '</td><td class="num" style="color:var(--win);font-weight:700;">+' + g.margin + '</td></tr>';
+      }).join('') + '</tbody></table>';
+    openStorylineModal('Charlotte 49ers — All-Time D1 Win Streak Chase', metaHtml + recTable + gameTable);
+  } else {
+    var hGames = (s.home_streak_games && s.home_streak_games.length)
+      ? s.home_streak_games.slice().reverse()
+      : (s.streak_games || []).filter(function(g) { return g.loc === 'H'; }).reverse();
+    var hAvg = st.home_avg_margin != null ? st.home_avg_margin : (hGames.length ? (hGames.reduce(function(a, g) { return a + (g.margin || 0); }, 0) / hGames.length).toFixed(1) : '0.0');
+    var hMeta = '<div class="modal-meta-bar"><span>Active Halton Streak: <strong>W' + (st.home_streak || hGames.length) + '</strong></span><span>Halton Record: <strong>11 (2012–13)</strong></span><span>To Tie: <strong>' + (st.to_tie_halton ?? '—') + ' home wins</strong></span><span>Avg Home Margin: <strong>+' + hAvg + '</strong></span></div>';
+    var hNote = '<p style="font-size:12px;color:var(--ink-secondary);margin-bottom:12px;line-height:1.45;">Charlotte has won <strong>' + (st.home_streak || hGames.length) + ' consecutive home games</strong> at Dale F. Halton Arena, chasing the 2012–13 building record of 11 straight home victories.</p>';
+    var hTable = '<div class="modal-sub-heading"><span>2026–27 Active Halton Arena Home Wins</span></div>' +
+      '<table class="mini-table"><caption class="sr-only">2026-27 Active Halton Arena Home Wins</caption><thead><tr><th scope="col">Date</th><th scope="col">Opponent</th><th scope="col">Score</th><th scope="col" class="num">Margin</th></tr></thead><tbody>' +
+      hGames.map(function(g) {
+        return '<tr><td class="mono">' + escHtml(g.date) + '</td><td><strong>' + escHtml(g.opponent) + '</strong></td><td class="mono">' + escHtml(g.result) + '</td><td class="num" style="color:var(--win);font-weight:700;">+' + g.margin + '</td></tr>';
+      }).join('') + '</tbody></table>';
+    openStorylineModal('Halton Arena Home Win Streak — Record Chase', hMeta + hNote + hTable);
+  }
+}
+
+async function loadLocalTrackers() {
+  try {
+    var res = await fetch('./trackers.json', { cache: 'no-store' });
+    if (!res.ok) return false;
+    TRACKERS_DATA = await res.json();
+    return true;
+  } catch (_) {
+    return false;
+  }
+}
+
+/* --- Feed Slot: Storyline Watch tucked behind Next Marquee Fixture --- */
+function renderFeedStorylinesPreview(teamCode) {
+  var list = getTeamStorylines(teamCode);
+  if (!list.length) {
+    return '<div class="next-card"><div class="mono" style="color:var(--ink-muted);font-size:11px;">Loading ./trackers.json... (run python3 update_data.py --trackers)</div></div>';
+  }
+
+  return '<div class="story-feed-stack">' + list.map(function(s) {
+    var headline = '';
+    var miniHtml = '';
+
+    if (s.id === 'mcneil_3pt' && s.data) {
+      var st = s.data.season_stats || {};
+      var lb = (s.data.ncaa_leaderboards && s.data.ncaa_leaderboards.three_pm_total) || {};
+      var top3 = (lb.leaders || []).slice(0, 3);
+      headline = 'Paul McNeil Jr. · #' + (lb.mcneil_rank || '—') + ' NCAA D1 (' + (st.fg3m ?? '—') + ' 3PM)';
+      miniHtml = top3.map(function(r) {
+        var isMc = String(r.athlete_id) === String(s.data.player && s.data.player.athlete_id) || (r.name || '').indexOf('McNeil') >= 0;
+        return '<div class="story-feed-mini-row ' + (isMc ? 'hl' : '') + '"><span>#' + r.rank + ' ' + escHtml(r.name) + ' (' + escHtml(r.team) + ')</span><span>' + r.val + ' 3PM · ' + (r.fg3_pct != null ? r.fg3_pct + '%' : '—') + '</span></div>';
+      }).join('');
+    } else if (s.id === 'edmead_ato') {
+      var est = s.season_stats || {};
+      var atop3 = (s.acc_leaderboard || []).slice(0, 3);
+      headline = 'Preston Edmead · #' + (est.acc_rank || '—') + ' ACC (' + (est.ato != null ? est.ato.toFixed(2) : '—') + ' A/TO)';
+      miniHtml = atop3.map(function(r) {
+        var isEd = (r.name || '').toLowerCase().indexOf('edmead') >= 0;
+        return '<div class="story-feed-mini-row ' + (isEd ? 'hl' : '') + '"><span>#' + r.rank + ' ' + escHtml(r.name) + ' (' + escHtml(r.team) + ')</span><span>' + (r.val != null ? Number(r.val).toFixed(2) : '—') + ' (' + r.ast + '/' + r.to + ')</span></div>';
+      }).join('');
+    } else if (s.id === 'tillery_ppg') {
+      var tst = s.season_stats || {};
+      var ttop3 = (s.aac_leaderboard || []).slice(0, 3);
+      headline = 'Keyshuan Tillery · #' + (tst.aac_rank || '—') + ' AAC (' + (tst.ppg != null ? tst.ppg.toFixed(1) : '—') + ' PPG)';
+      miniHtml = ttop3.map(function(r) {
+        var isTi = (r.name || '').toLowerCase().indexOf('tillery') >= 0;
+        return '<div class="story-feed-mini-row ' + (isTi ? 'hl' : '') + '"><span>#' + r.rank + ' ' + escHtml(r.name) + ' (' + escHtml(r.team) + ')</span><span>' + (r.val != null ? Number(r.val).toFixed(1) : '—') + ' PPG</span></div>';
+      }).join('');
+    } else if (s.id === 'clt_team_3pt') {
+      var cst = s.season_stats || {};
+      var ctop3 = (s.aac_leaderboard || []).slice(0, 3);
+      headline = 'Charlotte 49ers · ' + (cst.fg3_pct != null ? cst.fg3_pct.toFixed(1) + '%' : '—') + ' 3P% (#' + (cst.aac_rank || '—') + ' AAC)';
+      miniHtml = ctop3.map(function(r) {
+        var isClt = String(r.team_id) === '2429';
+        return '<div class="story-feed-mini-row ' + (isClt ? 'hl' : '') + '"><span>#' + r.rank + ' ' + escHtml(r.name) + '</span><span>' + (r.val != null ? Number(r.val).toFixed(1) + '%' : '—') + '</span></div>';
+      }).join('');
+    } else if (s.id === 'clt_win_streak') {
+      var wst = s.season_stats || {};
+      var pct = Math.min(100, Math.round(((wst.active_streak || 0) / (wst.d1_record || 16)) * 100));
+      headline = 'Active Win Streak · W' + (wst.active_streak || 0) + ' (' + (wst.record || '—') + ')';
+      miniHtml = '<div class="story-feed-mini-row hl"><span>Chase: 16G All-Time D1 Record</span><span>' + (wst.to_tie_d1 ?? '—') + ' to tie</span></div>' +
+                 '<div class="story-feed-bar-track" aria-hidden="true"><div class="story-feed-bar-fill" style="width:' + pct + '%"></div></div>';
+    }
+
+    return '' +
+      '<button type="button" class="story-feed-card" onclick="openStoryline(\'' + escHtml(s.id) + '\')">' +
+        '<div class="story-feed-top">' +
+          '<span class="story-feed-kicker">' + escHtml(s.short_title || s.kicker) + '</span>' +
+          '<span class="story-feed-cta">Almanac <span aria-hidden="true">→</span></span>' +
+        '</div>' +
+        '<div class="story-feed-headline">' + headline + '</div>' +
+        '<div class="story-feed-mini">' + miniHtml + '</div>' +
+      '</button>';
+  }).join('') + '</div>';
+}
+
+/* --- SVG Chart Helpers (100% programmatic from trackers.json, WCAG 2.2 AA) --- */
+function buildSingleBarSvg(items, avgVal, unitLabel, accentHex, chartTitle) {
+  if (!items || !items.length) return '<div class="mono" style="font-size:11px;color:var(--ink-muted);padding:16px;">No game data available.</div>';
+  var W = 500, H = 195, padL = 32, padR = 14, padT = 22, padB = 42;
+  var plotW = W - padL - padR;
+  var plotH = H - padT - padB;
+  var maxV = Math.max.apply(null, items.map(function(d) { return Math.max(0, Number(d.val) || 0); }).concat([Number(avgVal) || 1, 1]));
+  var yMax = Math.ceil(maxV * 1.15);
+  var step = plotW / items.length;
+  var barW = Math.max(10, Math.min(24, step * 0.62));
+
+  var gridHtml = '';
+  for (var g = 0; g <= 3; g++) {
+    var gv = Math.round((yMax / 3) * g);
+    var gy = padT + plotH - (gv / yMax) * plotH;
+    gridHtml += '<line x1="' + padL + '" y1="' + gy.toFixed(1) + '" x2="' + (W - padR) + '" y2="' + gy.toFixed(1) + '" stroke="#DEDAD0" stroke-width="1"/>';
+    gridHtml += '<text x="' + (padL - 5) + '" y="' + (gy + 3).toFixed(1) + '" text-anchor="end" font-family="Libre Franklin, -apple-system, sans-serif" font-size="9" fill="#5E5B55">' + gv + '</text>';
+  }
+
+  var barsHtml = items.map(function(d, i) {
+    var v = Math.max(0, Number(d.val) || 0);
+    var bh = (v / yMax) * plotH;
+    var bx = padL + i * step + (step - barW) / 2;
+    var by = padT + plotH - bh;
+    var fill = d.highlight ? accentHex : '#4A4945';
+    var lbl = escHtml(d.label || '');
+    return '' +
+      '<rect x="' + bx.toFixed(1) + '" y="' + by.toFixed(1) + '" width="' + barW.toFixed(1) + '" height="' + Math.max(1, bh).toFixed(1) + '" fill="' + fill + '">' +
+        '<title>' + escHtml(d.tooltip || (lbl + ': ' + v)) + '</title>' +
+      '</rect>' +
+      '<text x="' + (bx + barW / 2).toFixed(1) + '" y="' + (by - 4).toFixed(1) + '" text-anchor="middle" font-family="Libre Franklin, -apple-system, sans-serif" font-size="9" font-weight="700" fill="#141413">' + v + '</text>' +
+      '<text x="' + (bx + barW / 2).toFixed(1) + '" y="' + (H - padB + 12).toFixed(1) + '" text-anchor="middle" font-family="Libre Franklin, -apple-system, sans-serif" font-size="8.5" fill="#5E5B55">' + lbl + '</text>';
+  }).join('');
+
+  var avgHtml = '';
+  if (avgVal != null && !isNaN(Number(avgVal))) {
+    var ay = padT + plotH - (Number(avgVal) / yMax) * plotH;
+    avgHtml = '<line x1="' + padL + '" y1="' + ay.toFixed(1) + '" x2="' + (W - padR) + '" y2="' + ay.toFixed(1) + '" stroke="' + accentHex + '" stroke-width="1.3" stroke-dasharray="4,3"/>' +
+              '<text x="' + (W - padR) + '" y="' + (ay - 4).toFixed(1) + '" text-anchor="end" font-family="Libre Franklin, -apple-system, sans-serif" font-size="9" font-weight="700" fill="' + accentHex + '">AVG ' + Number(avgVal).toFixed(1) + ' ' + escHtml(unitLabel || '') + '</text>';
+  }
+
+  var ariaTitle = chartTitle || ('Game-by-game ' + (unitLabel || 'stat') + ' chart across ' + items.length + ' games');
+  return '<div class="wsj-svg-wrap"><svg viewBox="0 0 ' + W + ' ' + H + '" role="img" focusable="false" aria-label="' + escHtml(ariaTitle) + '"><title>' + escHtml(ariaTitle) + '</title>' + gridHtml + barsHtml + avgHtml + '</svg></div>';
+}
+
+function buildPairedAstToSvg(games, accentHex, chartTitle) {
+  if (!games || !games.length) return '<div class="mono" style="font-size:11px;color:var(--ink-muted);padding:16px;">No game log available.</div>';
+  var W = 500, H = 195, padL = 28, padR = 12, padT = 20, padB = 40;
+  var plotW = W - padL - padR;
+  var plotH = H - padT - padB;
+  var maxV = 1;
+  games.forEach(function(g) {
+    maxV = Math.max(maxV, g.ast || 0, g.to || 0);
+  });
+  var yMax = Math.ceil(maxV * 1.15);
+  var step = plotW / games.length;
+  var bw = Math.max(5, Math.min(11, step * 0.34));
+
+  var gridHtml = '';
+  for (var k = 0; k <= 3; k++) {
+    var gv = Math.round((yMax / 3) * k);
+    var gy = padT + plotH - (gv / yMax) * plotH;
+    gridHtml += '<line x1="' + padL + '" y1="' + gy.toFixed(1) + '" x2="' + (W - padR) + '" y2="' + gy.toFixed(1) + '" stroke="#DEDAD0" stroke-width="1"/>';
+    gridHtml += '<text x="' + (padL - 5) + '" y="' + (gy + 3).toFixed(1) + '" text-anchor="end" font-family="Libre Franklin, -apple-system, sans-serif" font-size="9" fill="#5E5B55">' + gv + '</text>';
+  }
+
+  var barsHtml = games.map(function(g, i) {
+    var cx = padL + i * step + step / 2;
+    var ast = g.ast || 0;
+    var to = g.to || 0;
+    var ah = (ast / yMax) * plotH;
+    var th = (to / yMax) * plotH;
+    var lbl = (g.date || '').slice(5);
+    return '' +
+      '<rect x="' + (cx - bw - 1).toFixed(1) + '" y="' + (padT + plotH - ah).toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + Math.max(1, ah).toFixed(1) + '" fill="' + accentHex + '"><title>' + escHtml(g.opponent) + ': ' + ast + ' AST</title></rect>' +
+      '<rect x="' + (cx + 1).toFixed(1) + '" y="' + (padT + plotH - th).toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + Math.max(1, th).toFixed(1) + '" fill="#6B6860"><title>' + escHtml(g.opponent) + ': ' + to + ' TO</title></rect>' +
+      '<text x="' + (cx - bw / 2 - 1).toFixed(1) + '" y="' + (padT + plotH - ah - 3).toFixed(1) + '" text-anchor="middle" font-family="Libre Franklin, -apple-system, sans-serif" font-size="8.5" font-weight="700" fill="' + accentHex + '">' + ast + '</text>' +
+      '<text x="' + cx.toFixed(1) + '" y="' + (H - padB + 12).toFixed(1) + '" text-anchor="middle" font-family="Libre Franklin, -apple-system, sans-serif" font-size="8" fill="#5E5B55">' + escHtml(lbl) + '</text>';
+  }).join('');
+
+  var ariaTitle = chartTitle || ('Game-by-game assists versus turnovers across ' + games.length + ' games');
+  return '<div class="wsj-svg-wrap"><svg viewBox="0 0 ' + W + ' ' + H + '" role="img" focusable="false" aria-label="' + escHtml(ariaTitle) + '"><title>' + escHtml(ariaTitle) + '</title>' + gridHtml + barsHtml + '</svg>' +
+         '<div class="wsj-legend-row"><span><span class="wsj-legend-dot" style="background:' + accentHex + '" aria-hidden="true"></span>Assists (AST)</span><span><span class="wsj-legend-dot" style="background:#6B6860" aria-hidden="true"></span>Turnovers (TO)</span></div></div>';
+}
+
+function renderBarLeaderboard(rows, maxVal, fmtFn, isHighlightFn, boardId) {
+  if (!rows || !rows.length) return '<div class="mono" style="font-size:11px;color:var(--ink-muted);">No leaderboard rows.</div>';
+  var mv = maxVal || Math.max.apply(null, rows.map(function(r) { return Number(r.val) || 0; }).concat([1]));
+  var idAttr = boardId ? ' id="board-' + escHtml(boardId) + '"' : '';
+  return '<div class="wsj-bar-list"' + idAttr + '>' + rows.map(function(r) {
+    var hl = isHighlightFn(r);
+    var pct = Math.min(100, Math.max(4, Math.round(((Number(r.val) || 0) / mv) * 100)));
+    var teamTag = r.team ? '<span class="wsj-bar-team">' + escHtml(r.team) + '</span>' : '';
+    return '' +
+      '<div class="wsj-bar-row ' + (hl ? 'hl' : '') + '">' +
+        '<span class="wsj-bar-rk">#' + (r.rank != null ? r.rank : '—') + '</span>' +
+        '<span class="wsj-bar-name">' + escHtml(r.name || r.label || '') + teamTag + '</span>' +
+        '<div class="wsj-bar-track" aria-hidden="true"><div class="wsj-bar-fill" style="width:' + pct + '%"></div></div>' +
+        '<span class="wsj-bar-val">' + fmtFn(r) + '</span>' +
+      '</div>';
+  }).join('') + '</div>';
+}
+
+/* --- Individual WSJ Almanac Storyline Renderers --- */
+function renderWsjMcneil(s, accentHex) {
+  var d = s.data || {};
+  var st = d.season_stats || {};
+  var car = d.career_stats || {};
+  var ncaa3m = (d.ncaa_leaderboards && d.ncaa_leaderboards.three_pm_total) || {};
+  var ncaa3pg = (d.ncaa_leaderboards && d.ncaa_leaderboards.three_pm_pg) || {};
+  var recs = d.ncsu_records || {};
+  var sRec = recs.ncsu_season_3pm || {};
+  var cRec = recs.ncsu_career_3pm || {};
+  var glChron = (d.game_log || []).slice().reverse();
+
+  var kpis = [
+    { lbl: 'NCAA D1 3PM', val: '#' + (ncaa3m.mcneil_rank || '—'), sub: (st.fg3m ?? '—') + ' made in ' + (st.gp ?? '—') + ' GP', accent: true },
+    { lbl: '3PM / Game', val: st.fg3_pg != null ? Number(st.fg3_pg).toFixed(1) : '—', sub: '#' + (ncaa3pg.mcneil_rank || '—') + ' in NCAA D1' },
+    { lbl: '3-Point %', val: st.fg3_pct != null ? Number(st.fg3_pct).toFixed(1) + '%' : '—', sub: (st.fg3m ?? '—') + '–' + (st.fg3a ?? '—') + ' · #' + ((recs.ncsu_season_3pct && recs.ncsu_season_3pct.live_rank) || '—') + ' NCSU Hist' },
+    { lbl: '32-Game Pace', val: st.pace_32g_3pm != null ? String(st.pace_32g_3pm) : '—', sub: 'School record: ' + (sRec.record_val || 105) },
+    { lbl: 'Career 3PM', val: car.fg3m != null ? String(car.fg3m) : '—', sub: '#' + (cRec.live_rank || '—') + ' NCSU All-Time' }
+  ];
+
+  var chartItems = glChron.map(function(g) {
+    return {
+      label: (g.date || '').slice(5),
+      val: g.fg3m || 0,
+      highlight: (g.fg3m || 0) >= 5,
+      tooltip: g.date + ' ' + g.opponent + ': ' + g.fg3m + '-' + g.fg3a + ' 3PT (' + g.pts + ' pts)'
+    };
+  });
+
+  var seasonPct = Math.min(100, Math.round(((st.fg3m || 0) / (sRec.record_val || 105)) * 100));
+  var careerPct = Math.min(100, Math.round(((car.fg3m || 0) / (cRec.record_val || 334)) * 100));
+
+  var recordsHtml = '' +
+    '<button type="button" class="wsj-milestone-box wsj-milestone-clickable" onclick="openMcneilRecordModal(\'ncsu_season_3pm\')">' +
+      '<div class="wsj-milestone-head"><span class="wsj-milestone-title">NC State Single-Season 3PM Record</span><span class="wsj-milestone-stat">' + (st.fg3m || 0) + ' / ' + (sRec.record_val || 105) + '</span></div>' +
+      '<div class="wsj-milestone-track" aria-hidden="true"><div class="wsj-milestone-fill" style="width:' + seasonPct + '%"></div></div>' +
+      '<div class="wsj-milestone-note">Needs <strong>' + (sRec.needed_to_break_record ?? '—') + '</strong> more 3PM to break his own &amp; DJ Horne\'s school mark (105). On pace for <strong>' + (st.pace_32g_3pm ?? '—') + '</strong> in 32 games.</div>' +
+      '<span class="wsj-milestone-cta">View All-Time Top 10 Leaders <span aria-hidden="true">→</span></span>' +
+    '</button>' +
+    '<button type="button" class="wsj-milestone-box wsj-milestone-clickable" onclick="openMcneilRecordModal(\'ncsu_career_3pm\')">' +
+      '<div class="wsj-milestone-head"><span class="wsj-milestone-title">NC State All-Time Career 3PM</span><span class="wsj-milestone-stat">#' + (cRec.live_rank || '—') + ' (' + (car.fg3m || 0) + ' / ' + (cRec.record_val || 334) + ')</span></div>' +
+      '<div class="wsj-milestone-track" aria-hidden="true"><div class="wsj-milestone-fill" style="width:' + careerPct + '%"></div></div>' +
+      '<div class="wsj-milestone-note">' + (cRec.next_target ? ('Next to pass: <strong>' + escHtml(cRec.next_target.player) + '</strong> (#' + cRec.next_target.rank + ', ' + cRec.next_target.val + ' — needs ' + cRec.next_target.needed + ').') : 'All-time NC State leader.') + '</div>' +
+      '<span class="wsj-milestone-cta">View Career Top 10 Leaders <span aria-hidden="true">→</span></span>' +
+    '</button>' +
+    '<div class="wsj-milestone-box" style="margin-bottom:0;">' +
+      '<div class="wsj-milestone-head"><span class="wsj-milestone-title">Last 5 Games Split</span><span class="wsj-milestone-stat">' + ((st.last5 && st.last5.fg3_pct != null) ? st.last5.fg3_pct + '% 3P' : '—') + '</span></div>' +
+      '<div class="wsj-milestone-note">' + ((st.last5 && st.last5.fg3m != null) ? (st.last5.fg3m + '–' + st.last5.fg3a + ' (' + st.last5.fg3_pg + ' 3PM/G) · ' + (st.games_5plus_3pm || 0) + ' games with 5+ threes this season.') : '—') + '</div>' +
+    '</div>';
+
+  var logHtml = '<div class="wsj-table-wrap"><table class="wsj-table"><caption class="sr-only">Paul McNeil Jr. 2026-27 Game Log</caption><thead><tr><th scope="col">Date</th><th scope="col">Opponent</th><th scope="col">Res</th><th scope="col" class="num">3PT</th><th scope="col" class="num">3P%</th><th scope="col" class="num">PTS</th></tr></thead><tbody>' +
+    (d.game_log || []).map(function(g) {
+      var isBig = (g.fg3m || 0) >= 5;
+      return '<tr class="' + (isBig ? 'hl' : '') + '"><td class="mono">' + escHtml((g.date || '').slice(5)) + '</td><td>' + escHtml(shortOppLabel(g.opponent)) + '</td><td class="mono">' + escHtml(g.result || '') + '</td><td class="num">' + (g.fg3m ?? '—') + '–' + (g.fg3a ?? '—') + '</td><td class="num">' + (g.fg3_pct != null ? g.fg3_pct + '%' : '—') + '</td><td class="num">' + (g.pts ?? '—') + '</td></tr>';
+    }).join('') + '</tbody></table></div>';
+
+  var mcAll10 = (ncaa3m.leaders || []).slice(0, 10);
+  var mcExpanded = !!STORYLINE_STATE.expandedBoards.mcneil_d1_3pm;
+  var mcShown = mcExpanded ? mcAll10 : mcAll10.slice(0, 5);
+  var mcBoardBody = renderBarLeaderboard(mcShown, mcAll10.length ? mcAll10[0].val : null, function(r) { return r.val + ' · ' + (r.fg3_pct != null ? r.fg3_pct + '%' : ''); }, function(r) { return (r.name || '').indexOf('McNeil') >= 0; }, 'mcneil_d1_3pm') + renderExpandToggleBtn('mcneil_d1_3pm', mcAll10.length);
+
+  return buildWsjShell({
+    storyId: s.id,
+    kicker: 'ALMANAC · NC STATE EDITION · NATIONAL 3-POINT CHASE',
+    headline: 'Paul McNeil Jr. — NCAA D1 3-Point Tracker',
+    deck: 'Junior guard Paul McNeil Jr. leads Division I with ' + (st.fg3m ?? '—') + ' made threes at ' + (st.fg3_pct ?? '—') + '%, pacing well ahead of the NC State single-season record of 105.',
+    imgUrl: getEspnHeadshotUrl(d.player, '4873151'),
+    imgAlt: 'Paul McNeil Jr., NC State Wolfpack guard',
+    imgKind: 'headshot',
+    monogramTop: 'NCSU',
+    monogramSub: '#1 3PM',
+    kpis: kpis,
+    panels: [
+      { title: 'NCAA D1 Total 3PM Leaderboard', sub: mcExpanded ? 'Top 10 Qualified' : 'Top 5 Qualified', body: mcBoardBody },
+      { title: 'Game-by-Game 3-Pointers Made', sub: 'Crimson = 5+ 3PM', body: buildSingleBarSvg(chartItems, st.fg3_pg, '3PM', accentHex, 'Paul McNeil Jr. game-by-game three-pointers made across ' + chartItems.length + ' games') },
+      { title: 'NC State Record Book & Pace', sub: 'Click Milestones for Top 10', body: recordsHtml },
+      { title: '2026–27 Game Log', sub: (d.game_log || []).length + ' Games', body: logHtml }
+    ]
+  });
+}
+
+function renderWsjEdmead(s, accentHex) {
+  var st = s.season_stats || {};
+  var glChron = (s.game_log || []).slice().reverse();
+  var kpis = [
+    { lbl: 'A/TO Ratio', val: st.ato != null ? Number(st.ato).toFixed(2) : '—', sub: 'Min 3.0 APG Qualified', accent: true },
+    { lbl: 'ACC Rank', val: '#' + (st.acc_rank || '—'), sub: 'Leads ACC Point Guards' },
+    { lbl: 'NCAA D1 Rank', val: '#' + (st.d1_rank || '—'), sub: 'National Ball Security' },
+    { lbl: 'Assists / TO', val: (st.ast ?? '—') + ' / ' + (st.to ?? '—'), sub: (st.apg != null ? st.apg.toFixed(1) : '—') + ' APG in ' + (st.gp ?? '—') + ' GP' },
+    { lbl: 'Scoring Avg', val: st.ppg != null ? Number(st.ppg).toFixed(1) : '—', sub: 'PPG · Guard' }
+  ];
+
+  var edD1All10 = (s.d1_leaderboard || []).slice(0, 10);
+  var edD1Exp = !!STORYLINE_STATE.expandedBoards.edmead_d1_ato;
+  var edD1Shown = edD1Exp ? edD1All10 : edD1All10.slice(0, 5);
+  var d1Table = '<div class="wsj-table-wrap" id="board-edmead_d1_ato"><table class="wsj-table"><caption class="sr-only">NCAA D1 Assist-to-Turnover Leaders</caption><thead><tr><th scope="col">RK</th><th scope="col">Player</th><th scope="col">Team</th><th scope="col" class="num">AST</th><th scope="col" class="num">TO</th><th scope="col" class="num">A/TO</th></tr></thead><tbody>' +
+    edD1Shown.map(function(r) {
+      var hl = (r.name || '').toLowerCase().indexOf('edmead') >= 0;
+      return '<tr class="' + (hl ? 'hl' : '') + '"><td class="mono">#' + r.rank + '</td><td>' + escHtml(r.name) + '</td><td class="mono">' + escHtml(r.team) + '</td><td class="num">' + (r.ast ?? '—') + '</td><td class="num">' + (r.to ?? '—') + '</td><td class="num">' + (r.val != null ? Number(r.val).toFixed(2) : '—') + '</td></tr>';
+    }).join('') + '</tbody></table></div>' + renderExpandToggleBtn('edmead_d1_ato', edD1All10.length);
+
+  var logHtml = '<div class="wsj-table-wrap"><table class="wsj-table"><caption class="sr-only">Preston Edmead 2026-27 Game Log</caption><thead><tr><th scope="col">Date</th><th scope="col">Opponent</th><th scope="col">Res</th><th scope="col" class="num">AST</th><th scope="col" class="num">TO</th><th scope="col" class="num">PTS</th></tr></thead><tbody>' +
+    (s.game_log || []).map(function(g) {
+      var clean = (g.ast || 0) >= 6 && (g.to || 0) <= 1;
+      return '<tr class="' + (clean ? 'hl' : '') + '"><td class="mono">' + escHtml((g.date || '').slice(5)) + '</td><td>' + escHtml(shortOppLabel(g.opponent)) + '</td><td class="mono">' + escHtml(g.result || '') + '</td><td class="num">' + (g.ast ?? '—') + '</td><td class="num">' + (g.to ?? '—') + '</td><td class="num">' + (g.pts ?? '—') + '</td></tr>';
+    }).join('') + '</tbody></table></div>';
+
+  return buildWsjShell({
+    storyId: s.id,
+    kicker: 'ALMANAC · NC STATE EDITION · ACC BALL-SECURITY WATCH',
+    headline: 'Preston Edmead — Assist-to-Turnover Ratio',
+    deck: 'Sophomore floor general Preston Edmead ranks #' + (st.acc_rank || '—') + ' in the ACC and #' + (st.d1_rank || '—') + ' nationally with ' + (st.ast ?? '—') + ' assists against just ' + (st.to ?? '—') + ' turnovers.',
+    imgUrl: getEspnHeadshotUrl(s.player, '5236222'),
+    imgAlt: 'Preston Edmead, NC State Wolfpack guard',
+    imgKind: 'headshot',
+    monogramTop: 'NCSU',
+    monogramSub: 'A/TO',
+    kpis: kpis,
+    panels: [
+      { title: 'ACC Qualified A/TO Leaderboard', sub: 'Top 10 · Min 3.0 APG', body: renderBarLeaderboard((s.acc_leaderboard || []).slice(0, 10), null, function(r) { return Number(r.val).toFixed(2); }, function(r) { return (r.name || '').toLowerCase().indexOf('edmead') >= 0; }) },
+      { title: 'Game-by-Game Assists vs. Turnovers', sub: glChron.length + ' Games', body: buildPairedAstToSvg(glChron, accentHex, 'Preston Edmead game-by-game assists versus turnovers across ' + glChron.length + ' games') },
+      { title: 'NCAA D1 A/TO Leaders', sub: (edD1Exp ? 'Top 10' : 'Top 5') + ' · Edmead #' + (st.d1_rank || '—') + ' D1', body: d1Table },
+      { title: '2026–27 Game Log', sub: 'Highlight = 6+ AST, ≤1 TO', body: logHtml }
+    ]
+  });
+}
+
+function renderWsjTillery(s, accentHex) {
+  var st = s.season_stats || {};
+  var glChron = (s.game_log || []).slice().reverse();
+  var kpis = [
+    { lbl: 'Points / Game', val: st.ppg != null ? Number(st.ppg).toFixed(1) : '—', sub: '#' + (st.aac_rank || '—') + ' AAC · #' + (st.d1_rank || '—') + ' D1', accent: true },
+    { lbl: 'Total Points', val: st.pts != null ? String(st.pts) : '—', sub: 'Across ' + (st.gp ?? '—') + ' games' },
+    { lbl: '32-Game Pace', val: st.pace_32g_pts != null ? String(st.pace_32g_pts) : '—', sub: 'Projected season pts' },
+    { lbl: 'FG% / 3P%', val: (st.fg_pct != null ? st.fg_pct.toFixed(1) : '—') + '%', sub: (st.fg3_pct != null ? st.fg3_pct.toFixed(1) + '% 3PT' : '—') + ' · ' + (st.ft_pct != null ? st.ft_pct.toFixed(1) + '% FT' : '—') },
+    { lbl: 'Assists / Game', val: st.apg != null ? Number(st.apg).toFixed(1) : '—', sub: 'Primary playmaker' }
+  ];
+
+  var chartItems = glChron.map(function(g) {
+    return {
+      label: (g.date || '').slice(5),
+      val: g.pts || 0,
+      highlight: (g.pts || 0) >= 20,
+      tooltip: g.date + ' ' + g.opponent + ': ' + g.pts + ' PTS (' + g.fgm + '-' + g.fga + ' FG)'
+    };
+  });
+
+  var tilAacAll10 = (s.aac_leaderboard || []).slice(0, 10);
+  var tilAacExp = !!STORYLINE_STATE.expandedBoards.tillery_aac_ppg;
+  var tilAacShown = tilAacExp ? tilAacAll10 : tilAacAll10.slice(0, 5);
+  var tilAacBody = renderBarLeaderboard(tilAacShown, tilAacAll10.length ? tilAacAll10[0].val : null, function(r) { return Number(r.val).toFixed(1); }, function(r) { return (r.name || '').toLowerCase().indexOf('tillery') >= 0; }, 'tillery_aac_ppg') + renderExpandToggleBtn('tillery_aac_ppg', tilAacAll10.length);
+
+  var tilD1All10 = (s.d1_leaderboard || []).slice(0, 10);
+  var tilD1Exp = !!STORYLINE_STATE.expandedBoards.tillery_d1_ppg;
+  var tilD1Shown = tilD1Exp ? tilD1All10 : tilD1All10.slice(0, 5);
+  var d1Table = '<div class="wsj-table-wrap" id="board-tillery_d1_ppg"><table class="wsj-table"><caption class="sr-only">NCAA D1 Scoring Leaders</caption><thead><tr><th scope="col">RK</th><th scope="col">Player</th><th scope="col">Team</th><th scope="col" class="num">GP</th><th scope="col" class="num">PTS</th><th scope="col" class="num">PPG</th></tr></thead><tbody>' +
+    tilD1Shown.map(function(r) {
+      var hl = (r.name || '').toLowerCase().indexOf('tillery') >= 0;
+      return '<tr class="' + (hl ? 'hl' : '') + '"><td class="mono">#' + r.rank + '</td><td>' + escHtml(r.name) + '</td><td class="mono">' + escHtml(r.team) + '</td><td class="num">' + (r.gp ?? '—') + '</td><td class="num">' + (r.pts ?? '—') + '</td><td class="num">' + (r.val != null ? Number(r.val).toFixed(1) : '—') + '</td></tr>';
+    }).join('') + '</tbody></table></div>' + renderExpandToggleBtn('tillery_d1_ppg', tilD1All10.length);
+
+  var logHtml = '<div class="wsj-table-wrap"><table class="wsj-table"><caption class="sr-only">Keyshuan Tillery 2026-27 Game Log</caption><thead><tr><th scope="col">Date</th><th scope="col">Opponent</th><th scope="col">Res</th><th scope="col" class="num">PTS</th><th scope="col" class="num">FG</th><th scope="col" class="num">3PT</th></tr></thead><tbody>' +
+    (s.game_log || []).map(function(g) {
+      var big = (g.pts || 0) >= 20;
+      return '<tr class="' + (big ? 'hl' : '') + '"><td class="mono">' + escHtml((g.date || '').slice(5)) + '</td><td>' + escHtml(shortOppLabel(g.opponent)) + '</td><td class="mono">' + escHtml(g.result || '') + '</td><td class="num">' + (g.pts ?? '—') + '</td><td class="num">' + (g.fgm ?? '—') + '–' + (g.fga ?? '—') + '</td><td class="num">' + (g.fg3m ?? '—') + '–' + (g.fg3a ?? '—') + '</td></tr>';
+    }).join('') + '</tbody></table></div>';
+
+  return buildWsjShell({
+    storyId: s.id,
+    kicker: 'ALMANAC · CHARLOTTE EDITION · AAC SCORING TITLE CHASE',
+    headline: 'Keyshuan Tillery — AAC Scoring Race',
+    deck: 'Sophomore guard Keyshuan Tillery tops the American Athletic Conference at ' + (st.ppg != null ? st.ppg.toFixed(1) : '—') + ' PPG (#' + (st.d1_rank || '—') + ' nationally) on efficient ' + (st.fg_pct ?? '—') + '% / ' + (st.fg3_pct ?? '—') + '% / ' + (st.ft_pct ?? '—') + '% shooting splits.',
+    imgUrl: getEspnHeadshotUrl(s.player, '5196876'),
+    imgAlt: 'Keyshuan Tillery, Charlotte 49ers guard',
+    imgKind: 'headshot',
+    monogramTop: 'CLT',
+    monogramSub: 'PPG',
+    kpis: kpis,
+    panels: [
+      { title: 'AAC Scoring Leaderboard (PPG)', sub: tilAacExp ? 'Top 10 Conference' : 'Top 5 Conference', body: tilAacBody },
+      { title: 'Game-by-Game Scoring Output', sub: 'Green = 20+ PTS', body: buildSingleBarSvg(chartItems, st.ppg, 'PPG', accentHex, 'Keyshuan Tillery game-by-game scoring output across ' + chartItems.length + ' games') },
+      { title: 'NCAA D1 Scoring Leaders', sub: (tilD1Exp ? 'Top 10' : 'Top 5') + ' · Tillery #' + (st.d1_rank || '—') + ' D1', body: d1Table },
+      { title: '2026–27 Game Log', sub: (s.game_log || []).length + ' Games', body: logHtml }
+    ]
+  });
+}
+
+function renderWsjClt3pt(s, accentHex) {
+  var st = s.season_stats || {};
+  var kpis = [
+    { lbl: 'Team 3P%', val: st.fg3_pct != null ? st.fg3_pct.toFixed(1) + '%' : '—', sub: 'Across ' + (st.gp ?? '—') + ' games', accent: true },
+    { lbl: 'AAC Rank', val: '#' + (st.aac_rank || '—'), sub: 'American Athletic' },
+    { lbl: 'NCAA D1 Rank', val: '#' + (st.d1_rank || '—'), sub: 'National Perimeter Rank' },
+    { lbl: '3PM / Game', val: st.fg3_pg != null ? st.fg3_pg.toFixed(1) : '—', sub: 'Team Volume' },
+    { lbl: 'Team FG% / FT%', val: (st.fg_pct != null ? st.fg_pct.toFixed(1) : '—') + '%', sub: (st.ft_pct != null ? st.ft_pct.toFixed(1) + '% FT' : '—') + ' · ' + (st.ppg != null ? st.ppg.toFixed(1) + ' PPG' : '') }
+  ];
+
+  var shootersRows = (s.team_shooters || []).map(function(sh, idx) {
+    return { rank: idx + 1, name: sh.name, team: sh.fg3m + '-' + sh.fg3a, val: sh.fg3_pct };
+  });
+
+  var d1Table = '<div class="wsj-table-wrap"><table class="wsj-table"><caption class="sr-only">NCAA D1 Team 3-Point Percentage Leaders</caption><thead><tr><th scope="col">RK</th><th scope="col">Team</th><th scope="col" class="num">GP</th><th scope="col" class="num">3PM/G</th><th scope="col" class="num">3P%</th></tr></thead><tbody>' +
+    (s.d1_leaderboard || []).slice(0, 10).map(function(r) {
+      var hl = String(r.team_id) === '2429';
+      return '<tr class="' + (hl ? 'hl' : '') + '"><td class="mono">#' + r.rank + '</td><td>' + escHtml(r.name) + '</td><td class="num">' + (r.gp ?? '—') + '</td><td class="num">' + (r.fg3_pg != null ? r.fg3_pg.toFixed(1) : '—') + '</td><td class="num">' + (r.val != null ? r.val.toFixed(1) + '%' : '—') + '</td></tr>';
+    }).join('') + '</tbody></table></div>';
+
+  var aacLeader = (s.aac_leaderboard && s.aac_leaderboard[0]) || {};
+  var d1Leader = (s.d1_leaderboard && s.d1_leaderboard[0]) || {};
+  var compTable = '<div class="wsj-table-wrap"><table class="wsj-table"><caption class="sr-only">Charlotte 3-Point Efficiency Benchmark Comparison</caption><thead><tr><th scope="col">Benchmark</th><th scope="col" class="num">3P%</th><th scope="col" class="num">3PM/G</th><th scope="col" class="num">FG%</th><th scope="col" class="num">PPG</th></tr></thead><tbody>' +
+    '<tr class="hl"><td>Charlotte 49ers</td><td class="num">' + (st.fg3_pct != null ? st.fg3_pct.toFixed(1) + '%' : '—') + '</td><td class="num">' + (st.fg3_pg != null ? st.fg3_pg.toFixed(1) : '—') + '</td><td class="num">' + (st.fg_pct != null ? st.fg_pct.toFixed(1) + '%' : '—') + '</td><td class="num">' + (st.ppg != null ? st.ppg.toFixed(1) : '—') + '</td></tr>' +
+    '<tr><td>AAC #1 (' + escHtml(aacLeader.name || '—') + ')</td><td class="num">' + (aacLeader.fg3_pct != null ? aacLeader.fg3_pct.toFixed(1) + '%' : '—') + '</td><td class="num">' + (aacLeader.fg3_pg != null ? aacLeader.fg3_pg.toFixed(1) : '—') + '</td><td class="num">' + (aacLeader.fg_pct != null ? aacLeader.fg_pct.toFixed(1) + '%' : '—') + '</td><td class="num">' + (aacLeader.ppg != null ? aacLeader.ppg.toFixed(1) : '—') + '</td></tr>' +
+    '<tr><td>D1 #1 (' + escHtml(d1Leader.name || '—') + ')</td><td class="num">' + (d1Leader.fg3_pct != null ? d1Leader.fg3_pct.toFixed(1) + '%' : '—') + '</td><td class="num">' + (d1Leader.fg3_pg != null ? d1Leader.fg3_pg.toFixed(1) : '—') + '</td><td class="num">' + (d1Leader.fg_pct != null ? d1Leader.fg_pct.toFixed(1) + '%' : '—') + '</td><td class="num">' + (d1Leader.ppg != null ? d1Leader.ppg.toFixed(1) : '—') + '</td></tr>' +
+    '</tbody></table></div>';
+
+  return buildWsjShell({
+    storyId: s.id,
+    kicker: 'ALMANAC · CHARLOTTE EDITION · PERIMETER EFFICIENCY',
+    headline: 'Charlotte 49ers — Team 3-Point Efficiency',
+    deck: 'Tracking Charlotte\'s perimeter shooting across the AAC and NCAA Division I, anchored by top individual marksmen Frank Oguche, Arden Conyers, and Keyshuan Tillery.',
+    imgUrl: 'https://a.espncdn.com/i/teamlogos/ncaa/500/2429.png',
+    imgAlt: 'Charlotte 49ers team logo',
+    imgKind: 'team',
+    monogramTop: 'CLT',
+    monogramSub: '3P%',
+    kpis: kpis,
+    panels: [
+      { title: 'AAC Team 3P% Standings', sub: 'Top 10 Conference', body: renderBarLeaderboard((s.aac_leaderboard || []).slice(0, 10), 45, function(r) { return Number(r.val).toFixed(1) + '%'; }, function(r) { return String(r.team_id) === '2429'; }) },
+      { title: 'Charlotte Top 3PT Contributors', sub: 'Min 15 3PA', body: renderBarLeaderboard(shootersRows, 55, function(r) { return Number(r.val).toFixed(1) + '%'; }, function(r) { return r.val >= 40; }) },
+      { title: 'NCAA D1 Team 3P% Leaders', sub: 'National Top 10', body: d1Table },
+      { title: 'Efficiency Benchmark Comparison', sub: 'CLT vs. AAC & D1 #1', body: compTable }
+    ]
+  });
+}
+
+function renderWsjCltStreak(s, accentHex) {
+  var st = s.season_stats || {};
+  var streakGames = s.streak_games || [];
+  var kpis = [
+    { lbl: 'Active Streak', val: 'W' + (st.active_streak || 0), sub: 'Overall Record ' + (st.record || '—'), accent: true },
+    { lbl: 'Avg Margin', val: '+' + (st.avg_margin != null ? Number(st.avg_margin).toFixed(1) : '0.0'), sub: 'Pts per game during streak' },
+    { lbl: 'To Tie D1 Record', val: String(st.to_tie_d1 ?? '—'), sub: '1974–75 Record: 16G' },
+    { lbl: 'Home Win Streak', val: 'W' + (st.home_streak || 0), sub: 'Halton Arena Streak' },
+    { lbl: 'To Tie Halton Mark', val: String(st.to_tie_halton ?? '—'), sub: '2012–13 Record: 11G' }
+  ];
+
+  var recRows = (s.program_records || []).slice(0, 5).map(function(r, idx) {
+    return { rank: idx + 1, name: r.label, val: r.val, is_live: r.is_live };
+  });
+
+  var chartItems = streakGames.map(function(g) {
+    return {
+      label: (g.date || '').slice(5),
+      val: g.margin || 0,
+      highlight: (g.margin || 0) >= 15,
+      tooltip: g.date + ' ' + g.opponent + ' (' + g.loc + '): ' + g.result + ' (+' + g.margin + ')'
+    };
+  });
+
+  var d1Pct = Math.min(100, Math.round(((st.active_streak || 0) / (st.d1_record || 16)) * 100));
+  var haltonPct = Math.min(100, Math.round(((st.home_streak || 0) / (st.halton_record || 11)) * 100));
+  var chaseHtml = '' +
+    '<button type="button" class="wsj-milestone-box wsj-milestone-clickable" onclick="openCltStreakModal(\'d1_record\')">' +
+      '<div class="wsj-milestone-head"><span class="wsj-milestone-title">All-Time D1 Program Record (1974–75)</span><span class="wsj-milestone-stat">' + (st.active_streak || 0) + ' / 16</span></div>' +
+      '<div class="wsj-milestone-track" aria-hidden="true"><div class="wsj-milestone-fill" style="width:' + d1Pct + '%"></div></div>' +
+      '<div class="wsj-milestone-note">Needs <strong>' + (st.to_tie_d1 ?? '—') + '</strong> consecutive wins to tie Charlotte\'s all-time D1 streak of 16 set in 1974–75.</div>' +
+      '<span class="wsj-milestone-cta">View Historical Benchmarks &amp; Streak Details <span aria-hidden="true">→</span></span>' +
+    '</button>' +
+    '<button type="button" class="wsj-milestone-box wsj-milestone-clickable" style="margin-bottom:0;" onclick="openCltStreakModal(\'halton_record\')">' +
+      '<div class="wsj-milestone-head"><span class="wsj-milestone-title">Halton Arena Home Streak Record (2012–13)</span><span class="wsj-milestone-stat">' + (st.home_streak || 0) + ' / 11</span></div>' +
+      '<div class="wsj-milestone-track" aria-hidden="true"><div class="wsj-milestone-fill" style="width:' + haltonPct + '%"></div></div>' +
+      '<div class="wsj-milestone-note">Needs <strong>' + (st.to_tie_halton ?? '—') + '</strong> more home wins to match the 11-game Halton Arena record.</div>' +
+      '<span class="wsj-milestone-cta">View Halton Arena Home Wins <span aria-hidden="true">→</span></span>' +
+    '</button>';
+
+  var logHtml = '<div class="wsj-table-wrap"><table class="wsj-table"><caption class="sr-only">Charlotte Active Win Streak Game-by-Game Ledger</caption><thead><tr><th scope="col">Date</th><th scope="col">Opponent</th><th scope="col" class="col-center">Loc</th><th scope="col">Result</th><th scope="col" class="num">Margin</th></tr></thead><tbody>' +
+    streakGames.slice().reverse().map(function(g) {
+      return '<tr class="' + ((g.margin || 0) >= 15 ? 'hl' : '') + '"><td class="mono">' + escHtml((g.date || '').slice(5)) + '</td><td>' + escHtml(g.opponent) + '</td><td class="col-center mono">' + escHtml(g.loc) + '</td><td class="mono">' + escHtml(g.result) + '</td><td class="num">+' + (g.margin ?? 0) + '</td></tr>';
+    }).join('') + '</tbody></table></div>';
+
+  return buildWsjShell({
+    storyId: s.id,
+    kicker: 'ALMANAC · CHARLOTTE EDITION · PROGRAM RECORD CHASE',
+    headline: 'Charlotte 49ers — Active Win Streak',
+    deck: 'Charlotte has won ' + (st.active_streak || 0) + ' straight by an average margin of +' + (st.avg_margin ?? 0) + ' points, climbing into rare territory in 49ers Division I history.',
+    imgUrl: 'https://a.espncdn.com/i/teamlogos/ncaa/500/2429.png',
+    imgAlt: 'Charlotte 49ers team logo',
+    imgKind: 'team',
+    monogramTop: 'CLT',
+    monogramSub: 'W' + (st.active_streak || 0),
+    kpis: kpis,
+    panels: [
+      { title: 'Charlotte D1 Win-Streak Record Book', sub: 'Top 5 Benchmarks', body: renderBarLeaderboard(recRows, 16, function(r) { return r.val + ' W'; }, function(r) { return !!r.is_live; }) },
+      { title: 'Winning Margin Across Active Streak', sub: 'Green = 15+ Pt Margin', body: buildSingleBarSvg(chartItems, st.avg_margin, 'PTS', accentHex, 'Charlotte 49ers winning margin across ' + chartItems.length + ' consecutive wins') },
+      { title: 'Milestone Progress Trackers', sub: 'Click for Full Details', body: chaseHtml },
+      { title: 'Active Streak Game-by-Game Ledger', sub: streakGames.length + ' Consecutive Wins', body: logHtml }
+    ]
+  });
+}
+
+function buildWsjShell(cfg) {
+  var imgCls = cfg.imgKind === 'team' ? 'wsj-team-emblem' : 'wsj-headshot';
+  var portraitHtml = cfg.imgUrl
+    ? '<div class="wsj-portrait">' +
+        '<img class="' + imgCls + '" src="' + escHtml(cfg.imgUrl) + '" alt="' + escHtml(cfg.imgAlt || '') + '" loading="lazy" onerror="this.style.display=\'none\';if(this.nextElementSibling)this.nextElementSibling.classList.add(\'show\');" />' +
+        '<div class="wsj-monogram-fallback" aria-hidden="true">' +
+          '<span class="wsj-monogram-top">' + escHtml(cfg.monogramTop) + '</span>' +
+          '<span class="wsj-monogram-sub">' + escHtml(cfg.monogramSub) + '</span>' +
+        '</div>' +
+      '</div>'
+    : '<div class="wsj-portrait" aria-hidden="true">' +
+        '<div class="wsj-monogram-fallback show">' +
+          '<span class="wsj-monogram-top">' + escHtml(cfg.monogramTop) + '</span>' +
+          '<span class="wsj-monogram-sub">' + escHtml(cfg.monogramSub) + '</span>' +
+        '</div>' +
+      '</div>';
+
+  return '' +
+    '<article class="wsj-almanac" role="tabpanel" id="wsj-tabpanel-' + escHtml(cfg.storyId) + '" aria-labelledby="wsj-tab-' + escHtml(cfg.storyId) + '">' +
+      '<header class="wsj-mast">' +
+        '<div>' +
+          '<div class="wsj-kicker">' + escHtml(cfg.kicker) + '</div>' +
+          '<h2 class="wsj-headline">' + escHtml(cfg.headline) + '</h2>' +
+          '<p class="wsj-deck">' + escHtml(cfg.deck) + '</p>' +
+        '</div>' +
+        portraitHtml +
+      '</header>' +
+      '<div class="wsj-kpi-strip">' +
+        cfg.kpis.map(function(k) {
+          return '<div class="wsj-kpi"><div class="wsj-kpi-label">' + escHtml(k.lbl) + '</div><div class="wsj-kpi-val ' + (k.accent ? 'accent' : '') + '">' + escHtml(k.val) + '</div><div class="wsj-kpi-sub">' + escHtml(k.sub) + '</div></div>';
+        }).join('') +
+      '</div>' +
+      '<div class="wsj-grid">' +
+        cfg.panels.map(function(p) {
+          return '<section class="wsj-panel"><div class="wsj-panel-head"><h3 class="wsj-panel-title">' + escHtml(p.title) + '</h3><span class="wsj-panel-sub">' + escHtml(p.sub) + '</span></div>' + p.body + '</section>';
+        }).join('') +
+      '</div>' +
+    '</article>';
+}
+
+function renderStorylinesTab() {
+  var team = state.activeTeam || 'NCSU';
+  var cfg = PRIMARY_COLORS[team];
+  var list = getTeamStorylines(team);
+  if (!list.length) {
+    return '<div class="panel"><div class="loading-state">Loading ./trackers.json... (Make sure to serve via python3 -m http.server 8000)</div></div>';
+  }
+
+  var activeId = STORYLINE_STATE.activeIdByTeam[team];
+  var active = list.find(function(x) { return x.id === activeId; }) || list[0];
+  STORYLINE_STATE.activeIdByTeam[team] = active.id;
+
+  var updatedStr = TRACKERS_DATA && TRACKERS_DATA.updated_at
+    ? 'Updated ' + new Date(TRACKERS_DATA.updated_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
+    : 'Live JSON';
+
+  var switcherHtml = '' +
+    '<div class="wsj-switcher">' +
+      '<div class="wsj-switcher-tabs" role="tablist" aria-label="' + escHtml(cfg.name) + ' storylines">' +
+        list.map(function(item, idx) {
+          var isAct = item.id === active.id;
+          var badge = '';
+          if (item.id === 'mcneil_3pt' && item.data) badge = '#' + ((item.data.ncaa_leaderboards && item.data.ncaa_leaderboards.three_pm_total && item.data.ncaa_leaderboards.three_pm_total.mcneil_rank) || '—') + ' D1';
+          else if (item.id === 'edmead_ato') badge = '#' + ((item.season_stats && item.season_stats.acc_rank) || '—') + ' ACC';
+          else if (item.id === 'tillery_ppg') badge = '#' + ((item.season_stats && item.season_stats.aac_rank) || '—') + ' AAC';
+          else if (item.id === 'clt_team_3pt') badge = (item.season_stats && item.season_stats.fg3_pct != null) ? item.season_stats.fg3_pct.toFixed(1) + '%' : '—';
+          else if (item.id === 'clt_win_streak') badge = 'W' + ((item.season_stats && item.season_stats.active_streak) || 0);
+          return '<button type="button" role="tab" id="wsj-tab-' + escHtml(item.id) + '" aria-controls="wsj-tabpanel-' + escHtml(item.id) + '" aria-selected="' + (isAct ? 'true' : 'false') + '" tabindex="' + (isAct ? '0' : '-1') + '" class="wsj-story-pill ' + (isAct ? 'active' : '') + '" onclick="selectStorylineInTab(\'' + escHtml(item.id) + '\')" onkeydown="handleStoryTabKeydown(event, ' + idx + ')"><span class="dot" style="background:var(--accent)" aria-hidden="true"></span><span>' + escHtml(item.title) + '</span><span class="wsj-pill-sep" aria-hidden="true">·</span><span class="wsj-pill-badge">' + escHtml(badge) + '</span></button>';
+        }).join('') +
+      '</div>' +
+      '<span class="wsj-updated-note">' + escHtml(updatedStr) + ' · Auto-updates per game</span>' +
+    '</div>';
+
+  var bodyHtml = '';
+  if (active.id === 'mcneil_3pt') bodyHtml = renderWsjMcneil(active, cfg.hex);
+  else if (active.id === 'edmead_ato') bodyHtml = renderWsjEdmead(active, cfg.hex);
+  else if (active.id === 'tillery_ppg') bodyHtml = renderWsjTillery(active, cfg.hex);
+  else if (active.id === 'clt_team_3pt') bodyHtml = renderWsjClt3pt(active, cfg.hex);
+  else if (active.id === 'clt_win_streak') bodyHtml = renderWsjCltStreak(active, cfg.hex);
+
+  return switcherHtml + bodyHtml;
+}
+
 /* ============================================================================
    1. CONFIGURATION (ONLY STATIC CONFIG — ALL DATA IS LIVE)
    ============================================================================ */
@@ -1568,7 +3037,7 @@ function readUrlState() {
     state.standingsConf = PRIMARY_COLORS[t].conf;
   }
   const tab = (params.get('tab') || '').toLowerCase();
-  if (['feed', 'schedule', 'standings', 'top25'].includes(tab)) {
+  if (['feed', 'schedule', 'standings', 'top25', 'storylines'].includes(tab)) {
     state.activeTab = tab;
   }
 }
@@ -1770,7 +3239,7 @@ function getRelationBadge(g, teamCode) {
     const label = rel === 'Past Victory' ? `Beat · ${focalShort}` : `Lost · ${focalShort}`;
     if (ourMatch) {
       const clickTip = `Click to view our game vs ${m.focalName}`;
-      return `<span class="rel-tag ${cls} rel-clickable" title="${clickTip}" onclick="event.stopPropagation(); openModal('${ourMatch.id}')">${label}</span>`;
+      return `<span class="rel-tag ${cls} rel-clickable" role="button" tabindex="0" title="${clickTip}" onclick="event.stopPropagation(); openModal('${ourMatch.id}')">${label}</span>`;
     }
     return `<span class="rel-tag ${cls}" title="${tip}">${label}</span>`;
   }
@@ -2333,7 +3802,7 @@ async function fetchAllLiveData() {
   dot.className = 'sync-dot syncing';
   text.textContent = 'Syncing...';
 
-  await Promise.all([loadLocalRatings(), loadLocalSchedules()]);
+  await Promise.all([loadLocalRatings(), loadLocalSchedules(), loadLocalTrackers()]);
 
   try {
     const sbOffsets = state.schedulesLoaded ? [-1, 0, 1] : [-3, -2, -1, 0, 1, 2, 3];
@@ -2543,14 +4012,27 @@ function renderTopChrome() {
   document.getElementById('pillNcsuText').innerHTML = `NCSU <strong>${ncsuP.overallRec}</strong>${ncsuP.net ? ` · NET #${ncsuP.net}` : ''}`;
   document.getElementById('pillCltText').innerHTML = `CLT <strong>${cltP.overallRec}</strong>${cltP.net ? ` · NET #${cltP.net}` : ''}`;
 
-  document.getElementById('btnNcsu').className = 'prog-btn' + (state.activeTeam === 'NCSU' ? ' active-ncsu' : '');
-  document.getElementById('btnClt').className = 'prog-btn' + (state.activeTeam === 'CLT' ? ' active-clt' : '');
+  const btnNcsu = document.getElementById('btnNcsu');
+  const btnClt = document.getElementById('btnClt');
+  btnNcsu.className = 'prog-btn' + (state.activeTeam === 'NCSU' ? ' active-ncsu' : '');
+  btnNcsu.setAttribute('aria-pressed', state.activeTeam === 'NCSU' ? 'true' : 'false');
+  btnClt.className = 'prog-btn' + (state.activeTeam === 'CLT' ? ' active-clt' : '');
+  btnClt.setAttribute('aria-pressed', state.activeTeam === 'CLT' ? 'true' : 'false');
 
   const stTab = document.getElementById('navStandingsTab');
   if (stTab) stTab.textContent = `${cfg.conf} Standings`;
 
+  const storyTab = document.getElementById('navStorylinesTab');
+  if (storyTab) {
+    const storyCount = getTeamStorylines(state.activeTeam).length || (state.activeTeam === 'NCSU' ? 2 : 3);
+    storyTab.textContent = `Storylines (${storyCount})`;
+  }
+
   document.querySelectorAll('.nav-tab').forEach(btn => {
-    btn.classList.toggle('active', btn.dataset.tab === state.activeTab);
+    const isActive = btn.dataset.tab === state.activeTab;
+    btn.classList.toggle('active', isActive);
+    if (isActive) btn.setAttribute('aria-current', 'page');
+    else btn.removeAttribute('aria-current');
   });
 }
 
@@ -2592,7 +4074,7 @@ function renderTicker() {
     };
 
     html += `
-      <div class="ticker-card" style="${edgeStyle}" onclick="openModal('${g.id}')">
+      <div class="ticker-card" role="button" tabindex="0" style="${edgeStyle}" onclick="openModal('${g.id}')">
         <div class="ticker-meta ${isLive ? 'live' : ''}">
           <span>${isLive ? '● ' + g.timeOrStatus : (isFinal ? 'FINAL · ' + g.dateLabel : g.dateLabel + ' · ' + g.timeOrStatus)}</span>
           <span>${g.tv || ''}</span>
@@ -2658,7 +4140,7 @@ function renderHeroSection() {
 
   const formChipsHtml = prof.last6.length > 0
     ? prof.last6.map(item => `
-        <span class="f-chip ${item.won ? 'w' : 'l'}" title="${item.dateLabel}: ${item.won ? 'W' : 'L'} vs ${item.oppName} (${item.score})" onclick="openModal('${item.id}')">${item.won ? 'W' : 'L'}</span>
+        <span class="f-chip ${item.won ? 'w' : 'l'}" role="button" tabindex="0" aria-label="${item.dateLabel}: ${item.won ? 'Win' : 'Loss'} vs ${item.oppName} (${item.score})" title="${item.dateLabel}: ${item.won ? 'W' : 'L'} vs ${item.oppName} (${item.score})" onclick="openModal('${item.id}')">${item.won ? 'W' : 'L'}</span>
       `).join('')
     : `<span class="mono" style="font-size:11px; color:var(--ink-muted)">No completed games</span>`;
 
@@ -2673,7 +4155,7 @@ function renderHeroSection() {
     const sep = ng.neutral ? 'vs.' : (isHome ? 'vs.' : 'at');
     const siteLabel = nm.site === 'H' ? 'Home' : (nm.site === 'N' ? 'Neutral' : 'Away');
     nextCardHtml = `
-      <div class="next-card" onclick="openModal('${ng.id}')">
+      <div class="next-card" role="button" tabindex="0" onclick="openModal('${ng.id}')">
         <div class="mono" style="font-size:10.5px; color:${ng.state === 'live' ? 'var(--loss)' : 'var(--ink-muted)'}; text-transform:uppercase; letter-spacing:0.06em;">
           ${ng.state === 'live' ? '● LIVE · ' + ng.timeOrStatus : `${ng.dateLabel} · ${ng.timeOrStatus}`}${ng.tv ? ' · ' + ng.tv : ''}
         </div>
@@ -2751,8 +4233,14 @@ function renderHeroSection() {
 
       <aside class="briefing-col">
         <div>
-          <div class="kicker">Next Marquee Fixture</div>
-          ${nextCardHtml}
+          <div class="marquee-header-row">
+            <div class="kicker">${STORYLINE_STATE.feedSlotMode === 'storylines' ? 'Storyline Watch' : 'Next Marquee Fixture'}</div>
+            <div class="marquee-toggle" role="group" aria-label="Toggle between Next Marquee Fixture and Storyline Watch">
+              <button type="button" class="marquee-toggle-btn ${STORYLINE_STATE.feedSlotMode === 'fixture' ? 'active' : ''}" aria-pressed="${STORYLINE_STATE.feedSlotMode === 'fixture' ? 'true' : 'false'}" onclick="setFeedSlotMode('fixture')">Next Fixture</button>
+              <button type="button" class="marquee-toggle-btn ${STORYLINE_STATE.feedSlotMode === 'storylines' ? 'active' : ''}" aria-pressed="${STORYLINE_STATE.feedSlotMode === 'storylines' ? 'true' : 'false'}" onclick="setFeedSlotMode('storylines')">Storylines (${getTeamStorylines(state.activeTeam).length || (state.activeTeam === 'NCSU' ? 2 : 3)})</button>
+            </div>
+          </div>
+          ${STORYLINE_STATE.feedSlotMode === 'storylines' ? renderFeedStorylinesPreview(state.activeTeam) : nextCardHtml}
         </div>
 
         <div class="secondary-digest" style="border-top-color:${otherCfg.hex};">
@@ -2809,7 +4297,7 @@ function renderTableRowsWithDividers(games) {
     const hl = getRowHighlightAttrs(g);
 
     html += `
-      <tr class="${hl.className}" style="${hl.style}" onclick="openModal('${g.id}')">
+      <tr class="${hl.className}" style="${hl.style}" tabindex="0" role="button" onclick="openModal('${g.id}')">
         <td class="mono" style="font-size:11.5px; color:var(--ink-secondary);">${g.dateLabel}</td>
         <td>${formatInlineScore(g, state.activeTeam)}</td>
         <td>${renderMatchupCell(g, state.activeTeam)}</td>
@@ -2845,7 +4333,7 @@ function renderQuadProfileHtml(prof, teamCode) {
       : `
         <div class="quad-games-list">
           ${visibleGames.map(item => `
-            <div class="quad-game-row" onclick="openModal('${item.id}')" title="${item.dateLabel} (${item.site}): ${item.won ? 'W' : 'L'} vs ${item.oppName} ${item.score}">
+            <div class="quad-game-row" role="button" tabindex="0" onclick="openModal('${item.id}')" title="${item.dateLabel} (${item.site}): ${item.won ? 'W' : 'L'} vs ${item.oppName} ${item.score}">
               <div class="quad-game-left">
                 <span class="quad-wl ${item.won ? 'w' : 'l'}">${item.won ? 'W' : 'L'}</span>
                 <span class="quad-opp-name">${item.oppName}${item.oppNet ? `<span class="quad-opp-net">#${item.oppNet}</span>` : ''}</span>
@@ -2854,7 +4342,7 @@ function renderQuadProfileHtml(prof, teamCode) {
             </div>
           `).join('')}
           ${allGames.length > 2 ? `
-            <button class="quad-expand-btn" onclick="toggleQuadExpand()">
+            <button class="quad-expand-btn" aria-expanded="${state.expandAllQuads ? 'true' : 'false'}" onclick="toggleQuadExpand()">
               ${isExpanded ? 'Show less' : `+ ${remaining} more`}
             </button>
           ` : ''}
@@ -2893,19 +4381,19 @@ function renderFeedTab() {
           ['rivals', 'Rivals'],
           ['upsets', 'Top 25 / Upsets']
         ].map(([k, lbl]) => `
-          <button class="filter-btn ${state.filter === k ? 'active' : ''}" onclick="setFilter('${k}')">${lbl}</button>
+          <button class="filter-btn ${state.filter === k ? 'active' : ''}" aria-pressed="${state.filter === k ? 'true' : 'false'}" onclick="setFilter('${k}')">${lbl}</button>
         `).join('')}
         <span class="filter-sep" aria-hidden="true"></span>
         ${[1, 2, 3, 4].map(q => `
-          <button class="filter-btn quad-chip-btn ${state.quadFilter.includes(q) ? 'active' : ''}" onclick="toggleQuadFilter(${q})" title="Toggle Quad ${q} games">Q${q}</button>
+          <button class="filter-btn quad-chip-btn ${state.quadFilter.includes(q) ? 'active' : ''}" aria-pressed="${state.quadFilter.includes(q) ? 'true' : 'false'}" onclick="toggleQuadFilter(${q})" title="Toggle Quad ${q} games">Q${q}</button>
         `).join('')}
         ${hasActiveFilter ? `<button class="clear-btn" onclick="resetFilters()">Clear</button>` : ''}
       </div>
 
       <div class="toolbar-right">
         <div class="view-toggle" title="Switch between ±7 Days window and Full Season">
-          <button class="view-btn ${state.windowMode === '14d' ? 'active' : ''}" onclick="setWindowMode('14d')">±7 Days</button>
-          <button class="view-btn ${state.windowMode === 'season' ? 'active' : ''}" onclick="setWindowMode('season')">Season</button>
+          <button class="view-btn ${state.windowMode === '14d' ? 'active' : ''}" aria-pressed="${state.windowMode === '14d' ? 'true' : 'false'}" onclick="setWindowMode('14d')">±7 Days</button>
+          <button class="view-btn ${state.windowMode === 'season' ? 'active' : ''}" aria-pressed="${state.windowMode === 'season' ? 'true' : 'false'}" onclick="setWindowMode('season')">Season</button>
         </div>
 
         <label class="threshold-control">
@@ -2925,7 +4413,7 @@ function renderFeedTab() {
       if (state.showKey) {
         return `
           <div class="underline-legend" aria-label="Team key">
-            <button class="key-toggle-btn" onclick="toggleKey()" title="Hide key">Key ▾</button>
+            <button class="key-toggle-btn" aria-expanded="true" onclick="toggleKey()" title="Hide key">Key ▾</button>
             <span class="legend-item"><span class="care-team">${cfg.name}</span></span>
             <span class="legend-item"><span class="care-team care-win">Team We Beat</span></span>
             <span class="legend-item"><span class="care-team care-loss">Lost To</span></span>
@@ -2937,7 +4425,7 @@ function renderFeedTab() {
       }
       return `
         <div class="key-bar-collapsed">
-          <button class="key-toggle-btn" onclick="toggleKey()" title="Show key">Key ▸</button>
+          <button class="key-toggle-btn" aria-expanded="false" onclick="toggleKey()" title="Show key">Key ▸</button>
           ${showRivals ? `<span class="mono" style="font-size:10.5px; color:var(--ink-muted); margin-left:10px;">Rivals: ${rivalNames}</span>` : ''}
         </div>
       `;
@@ -2947,16 +4435,16 @@ function renderFeedTab() {
       <table class="data-table">
         <thead>
           <tr>
-            <th class="sortable ${state.sortBy === 'date' ? 'sorted' : ''}" onclick="toggleSort('date')">Date ${sortArrow('date')}</th>
+            <th class="sortable ${state.sortBy === 'date' ? 'sorted' : ''}" tabindex="0" aria-sort="${state.sortBy === 'date' ? (state.sortDir === 'asc' ? 'ascending' : 'descending') : 'none'}" onclick="toggleSort('date')">Date ${sortArrow('date')}</th>
             <th>Score / Tip</th>
             <th>Matchup</th>
             <th class="col-center">Site</th>
             <th>TV</th>
-            <th class="sortable col-center ${state.sortBy === 'quad' ? 'sorted' : ''}" onclick="toggleSort('quad')">Quad ${sortArrow('quad')}</th>
-            <th class="sortable col-num ${state.sortBy === 'net' ? 'sorted' : ''}" onclick="toggleSort('net')">NET ${sortArrow('net')}</th>
-            <th class="sortable col-num ${state.sortBy === 'kp' ? 'sorted' : ''}" onclick="toggleSort('kp')">KP ${sortArrow('kp')}</th>
-            <th class="sortable col-num ${state.sortBy === 'tvk' ? 'sorted' : ''}" onclick="toggleSort('tvk')">TVK ${sortArrow('tvk')}</th>
-            <th class="sortable ${state.sortBy === 'context' ? 'sorted' : ''}" onclick="toggleSort('context')">Context ${sortArrow('context')}</th>
+            <th class="sortable col-center ${state.sortBy === 'quad' ? 'sorted' : ''}" tabindex="0" aria-sort="${state.sortBy === 'quad' ? (state.sortDir === 'asc' ? 'ascending' : 'descending') : 'none'}" onclick="toggleSort('quad')">Quad ${sortArrow('quad')}</th>
+            <th class="sortable col-num ${state.sortBy === 'net' ? 'sorted' : ''}" tabindex="0" aria-sort="${state.sortBy === 'net' ? (state.sortDir === 'asc' ? 'ascending' : 'descending') : 'none'}" onclick="toggleSort('net')">NET ${sortArrow('net')}</th>
+            <th class="sortable col-num ${state.sortBy === 'kp' ? 'sorted' : ''}" tabindex="0" aria-sort="${state.sortBy === 'kp' ? (state.sortDir === 'asc' ? 'ascending' : 'descending') : 'none'}" onclick="toggleSort('kp')">KP ${sortArrow('kp')}</th>
+            <th class="sortable col-num ${state.sortBy === 'tvk' ? 'sorted' : ''}" tabindex="0" aria-sort="${state.sortBy === 'tvk' ? (state.sortDir === 'asc' ? 'ascending' : 'descending') : 'none'}" onclick="toggleSort('tvk')">TVK ${sortArrow('tvk')}</th>
+            <th class="sortable ${state.sortBy === 'context' ? 'sorted' : ''}" tabindex="0" aria-sort="${state.sortBy === 'context' ? (state.sortDir === 'asc' ? 'ascending' : 'descending') : 'none'}" onclick="toggleSort('context')">Context ${sortArrow('context')}</th>
             <th class="col-center">Cal</th>
           </tr>
         </thead>
@@ -3015,7 +4503,7 @@ function renderScheduleTab() {
       const oppRank = isHome ? g.awayRank : g.homeRank;
       const prefix = m.site === 'N' ? 'vs.' : (isHome ? 'vs.' : '@');
       rowsHtml += `
-        <tr onclick="openModal('${g.id}')">
+        <tr tabindex="0" role="button" onclick="openModal('${g.id}')">
           <td class="mono" style="font-size:11.5px; color:var(--ink-secondary);">${g.dateLabel}</td>
           <td>
             <div class="matchup-cell">
@@ -3049,7 +4537,7 @@ function renderScheduleTab() {
     <div class="toolbar">
       <div class="filter-group">
         ${[1, 2, 3, 4].map(q => `
-          <button class="filter-btn quad-chip-btn ${state.schedQuadFilter.includes(q) ? 'active' : ''}" onclick="toggleSchedQuadFilter(${q})" title="Toggle Quad ${q} games">Q${q}</button>
+          <button class="filter-btn quad-chip-btn ${state.schedQuadFilter.includes(q) ? 'active' : ''}" aria-pressed="${state.schedQuadFilter.includes(q) ? 'true' : 'false'}" onclick="toggleSchedQuadFilter(${q})" title="Toggle Quad ${q} games">Q${q}</button>
         `).join('')}
         ${state.schedQuadFilter.length > 0 ? `<button class="clear-btn" onclick="clearSchedQuadFilter()">Clear</button>` : ''}
       </div>
@@ -3226,7 +4714,7 @@ function renderStandingsTab() {
     <div class="toolbar">
       <div class="filter-group">
         ${quickConfs.map(c => `
-          <button class="filter-btn ${activeConf === c ? 'active' : ''}" onclick="setStandingsConf('${c}')">${c}</button>
+          <button class="filter-btn ${activeConf === c ? 'active' : ''}" aria-pressed="${activeConf === c ? 'true' : 'false'}" onclick="setStandingsConf('${c}')">${c}</button>
         `).join('')}
       </div>
       ${otherConfs.length > 0 ? `
@@ -3258,7 +4746,7 @@ function renderStandingsTab() {
               : '';
             const match = findOurGameVsOpponent(state.activeTeam, r.espnId);
             const rowClass = match ? 'row-clickable' : '';
-            const rowClick = match ? `onclick="openModal('${match.id}')"` : '';
+            const rowClick = match ? `tabindex="0" role="button" onclick="openModal('${match.id}')"` : '';
             const rowTitle = match ? `title="Click to view ${cfg.name} vs ${r.team}"` : '';
             const stStr = String(r.streak || '—');
             return `
@@ -3311,7 +4799,7 @@ function renderTop25Tab() {
             const selfStyle = isSelf
               ? `box-shadow: inset 3px 0 0 0 ${cfg.border}; background-color: ${cfg.tint}; cursor:default;`
               : (match ? '' : 'cursor:default;');
-            const rowClick = match ? `onclick="openModal('${match.id}')"` : '';
+            const rowClick = match ? `tabindex="0" role="button" onclick="openModal('${match.id}')"` : '';
             const rowTitle = match ? `title="Click to view ${cfg.name} vs ${t.team}"` : '';
             return `
               <tr class="${classes}" style="${selfStyle}" ${rowClick} ${rowTitle}>
@@ -3340,6 +4828,7 @@ function renderViewport() {
   else if (state.activeTab === 'shared') vp.innerHTML = renderSharedOpponentsTab();
   else if (state.activeTab === 'standings') vp.innerHTML = renderStandingsTab();
   else if (state.activeTab === 'top25') vp.innerHTML = renderTop25Tab();
+  else if (state.activeTab === 'storylines') vp.innerHTML = renderStorylinesTab();
 }
 
 function renderAll() {
@@ -3351,13 +4840,20 @@ function renderAll() {
 /* ============================================================================
    9. LIVE BOX SCORE & GAME STATS MODAL
    ============================================================================ */
+let lastFocusedEl = null;
+
 async function openModal(gameId) {
   const g = state.games.find(x => x.id === gameId);
   if (!g) return;
   state.modalBoxTeamIdx = 0;
 
+  const modalEl = document.getElementById('gameModal');
+  if (!modalEl.classList.contains('open')) {
+    lastFocusedEl = document.activeElement;
+  }
   document.getElementById('modalTitle').textContent = `${g.away} ${g.neutral ? 'vs.' : '@'} ${g.home}`;
-  document.getElementById('gameModal').classList.add('open');
+  modalEl.classList.add('open');
+  document.getElementById('modalCloseBtn').focus();
 
   renderModalShell(g, state.summaryCache[g.espnEventId] || null, !state.summaryCache[g.espnEventId]);
 
@@ -3463,8 +4959,8 @@ function renderModalShell(g, summary, isLoading) {
           <div class="modal-sub-heading">
             <span>Player Box Score</span>
             <div class="box-tabs">
-              <button class="box-tab ${state.modalBoxTeamIdx === 0 ? 'active' : ''}" onclick="setModalBoxTeam('${g.id}', 0)">${g.awayCode}</button>
-              <button class="box-tab ${state.modalBoxTeamIdx === 1 ? 'active' : ''}" onclick="setModalBoxTeam('${g.id}', 1)">${g.homeCode}</button>
+              <button class="box-tab ${state.modalBoxTeamIdx === 0 ? 'active' : ''}" aria-pressed="${state.modalBoxTeamIdx === 0 ? 'true' : 'false'}" onclick="setModalBoxTeam('${g.id}', 0)">${g.awayCode}</button>
+              <button class="box-tab ${state.modalBoxTeamIdx === 1 ? 'active' : ''}" aria-pressed="${state.modalBoxTeamIdx === 1 ? 'true' : 'false'}" onclick="setModalBoxTeam('${g.id}', 1)">${g.homeCode}</button>
             </div>
           </div>
           <table class="mini-table">
@@ -3537,7 +5033,15 @@ function renderModalShell(g, summary, isLoading) {
   `;
 }
 
-function closeModal() { document.getElementById('gameModal').classList.remove('open'); }
+function closeModal() {
+  const modalEl = document.getElementById('gameModal');
+  if (!modalEl.classList.contains('open')) return;
+  modalEl.classList.remove('open');
+  if (lastFocusedEl && typeof lastFocusedEl.focus === 'function' && document.contains(lastFocusedEl)) {
+    lastFocusedEl.focus();
+  }
+  lastFocusedEl = null;
+}
 function setFilter(f) { state.filter = f; renderViewport(); }
 function toggleQuadFilter(q) {
   const idx = state.quadFilter.indexOf(q);
@@ -3655,7 +5159,37 @@ document.getElementById('gameModal').addEventListener('click', (e) => {
   if (e.target.id === 'gameModal') closeModal();
 });
 document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape') closeModal();
+  const modalEl = document.getElementById('gameModal');
+  const modalOpen = modalEl && modalEl.classList.contains('open');
+
+  if (e.key === 'Escape' && modalOpen) {
+    closeModal();
+    return;
+  }
+
+  if (e.key === 'Tab' && modalOpen) {
+    const focusables = modalEl.querySelectorAll('a[href], button:not([disabled]), select:not([disabled]), input:not([disabled]), [tabindex="0"]');
+    if (focusables.length > 0) {
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    }
+    return;
+  }
+
+  if ((e.key === 'Enter' || e.key === ' ') && document.activeElement) {
+    const el = document.activeElement;
+    if (el.getAttribute('tabindex') === '0' && el.hasAttribute('onclick')) {
+      e.preventDefault();
+      el.click();
+    }
+  }
 });
 
 readUrlState();
