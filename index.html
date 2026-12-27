@@ -6,6 +6,11 @@
   <title>The Tobacco Road Ledger — NC State &amp; Charlotte Hoops</title>
   <link id="dynamicFavicon" rel="icon" type="image/png" href="https://a.espncdn.com/i/teamlogos/ncaa/500/152.png" />
   <link id="dynamicAppleIcon" rel="apple-touch-icon" href="https://a.espncdn.com/i/teamlogos/ncaa/500/152.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ewert&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@100..900&display=swap" />
   <style>
     :root {
       --paper: #FAF8F4;
@@ -25,9 +30,9 @@
       --accent: #B91C1C;
       --win: #15803D;
       --loss: #B91C1C;
-      --serif: 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Georgia, serif;
-      --sans: -apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', sans-serif;
-      --mono: ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, monospace;
+      --serif: 'Libre Baskerville', Georgia, serif;
+      --sans: 'Libre Franklin', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
+      --mono: 'Libre Franklin', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -73,10 +78,10 @@
     }
 
     .mast-title {
-      font-family: var(--serif);
-      font-size: 38px;
-      line-height: 0.98;
-      letter-spacing: -0.02em;
+      font-family: 'Ewert', var(--serif);
+      font-size: 34px;
+      line-height: 1.04;
+      letter-spacing: 0.02em;
       text-align: center;
       font-weight: 400;
       color: var(--ink);
@@ -1329,7 +1334,8 @@
     }
 
     @media (max-width: 920px) {
-      .masthead { grid-template-columns: 1fr; text-align: center; }
+      .masthead { grid-template-columns: 1fr; text-align: center; padding: 8px 0; gap: 6px; }
+      .mast-title { font-size: 22px; }
       .mast-right { align-items: center; }
       .lead-grid { grid-template-columns: 1fr; }
       .briefing-col { border-left: none; padding-left: 0; border-top: 1px solid var(--rule); padding-top: 20px; }
@@ -1570,41 +1576,42 @@
     .wsj-story-pill {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      background: var(--paper-card);
-      border: 1px solid var(--rule-strong);
+      gap: 7px;
+      background: transparent;
+      border: 1px solid var(--rule);
       color: var(--ink-secondary);
-      padding: 6px 12px;
+      padding: 5px 11px;
       font-family: var(--mono);
       font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.03em;
+      font-weight: 500;
       cursor: pointer;
-      min-height: 34px;
-      transition: all 0.14s;
+      min-height: 32px;
+      transition: all 0.15s;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
     }
     .wsj-story-pill:hover {
       background: var(--paper-tint);
       color: var(--ink);
-      border-color: var(--ink);
     }
     .wsj-story-pill.active {
-      background: var(--ink);
-      color: var(--paper);
-      border-color: var(--ink);
+      background: var(--paper-card);
+      border-color: var(--accent);
       box-shadow: inset 3px 0 0 0 var(--accent);
+      color: var(--ink);
+      font-weight: 600;
+    }
+    .wsj-pill-sep {
+      color: var(--ink-muted);
+      font-weight: 400;
     }
     .wsj-pill-badge {
-      font-size: 10px;
-      padding: 1px 5px;
-      background: var(--paper-tint);
-      color: var(--ink);
-      border: 1px solid var(--rule);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink-secondary);
     }
     .wsj-story-pill.active .wsj-pill-badge {
-      background: var(--accent);
-      color: #FFFFFF;
-      border-color: var(--accent);
+      color: var(--accent);
     }
     .wsj-updated-note {
       font-family: var(--mono);
@@ -2000,8 +2007,51 @@
       .wsj-kpi-strip { grid-template-columns: repeat(2, 1fr); }
       .wsj-grid { grid-template-columns: 1fr; }
       .wsj-almanac { padding: 16px; }
-      .wsj-headline { font-size: 25px; }
+      .wsj-headline { font-size: 21px; }
       .wsj-portrait { width: 58px; height: 58px; }
+    }
+
+    /* ================= VINTAGE SPORTS ALMANAC TYPOGRAPHY CALIBRATION ================= */
+    .team-hero-head h1,
+    .rank-val,
+    .next-matchup,
+    .secondary-digest h3,
+    .compact-banner h1,
+    .section-head h2,
+    .modal-title,
+    .modal-team-name,
+    .modal-score-big,
+    .story-feed-headline,
+    .wsj-headline,
+    .wsj-kpi-val,
+    .wsj-panel-title {
+      font-weight: 700;
+      letter-spacing: -0.015em;
+    }
+    .team-hero-head h1 { font-size: 30px; }
+    .rank-val { font-size: 27px; font-variant-numeric: tabular-nums; }
+    .next-matchup { font-size: 21px; }
+    .secondary-digest h3 { font-size: 18px; }
+    .compact-banner h1 { font-size: 24px; }
+    .section-head h2 { font-size: 21px; }
+    .modal-title { font-size: 18px; }
+    .modal-score-big { font-size: 28px; font-variant-numeric: tabular-nums; }
+    .story-feed-headline { font-size: 14.5px; }
+    .wsj-headline { font-size: 26px; }
+    .wsj-kpi-val { font-size: 25px; font-variant-numeric: tabular-nums; }
+    .wsj-panel-title { font-size: 16px; }
+    .mono, .tabular, .ticker-score, .hero-rec, .quad-score, .quad-game-score, .compact-metrics, .prog-btn,
+    table.data-table, table.wsj-table, table.mini-table {
+      font-variant-numeric: tabular-nums;
+    }
+    .wsj-svg-wrap svg text {
+      font-family: var(--sans);
+      font-variant-numeric: tabular-nums;
+    }
+    @media (max-width: 920px) {
+      .wsj-headline { font-size: 21px; }
+      .team-hero-head h1 { font-size: 24px; }
+      .rank-val { font-size: 22px; }
     }
 
   </style>
@@ -2009,23 +2059,21 @@
 <body>
   <a href="#mainContent" class="skip-link">Skip to main content</a>
 
-  <!-- MASTHEAD -->
-  <div class="wrap" style="padding-bottom:0;">
-    <header class="masthead">
-      <div class="mast-meta" id="mastLeft">NC State Edition<br/>Vol. 2026–27</div>
-      <div class="mast-title">The Tobacco Road Ledger</div>
-      <div class="mast-right">
-        <button class="sync-btn" id="syncEspnBtn" title="Refresh live ESPN scores, standings, Top 25, ratings.json &amp; schedules.json">
-          <span class="sync-dot syncing" id="syncDot"></span>
-          <span id="syncText">Loading...</span>
-        </button>
-        <span id="mastRatingsMeta">D1 Ratings</span>
-      </div>
-    </header>
-  </div>
-
-  <!-- STICKY EDITION SUB-BAR -->
+  <!-- STICKY MASTHEAD & EDITION SUB-BAR -->
   <div class="subbar-sticky">
+    <div class="wrap" style="padding-top:12px;padding-bottom:0;">
+      <header class="masthead">
+        <div class="mast-meta" id="mastLeft">NC State Edition<br/>Vol. 2026–27</div>
+        <div class="mast-title">The Tobacco Road Ledger</div>
+        <div class="mast-right">
+          <button class="sync-btn" id="syncEspnBtn" title="Refresh live ESPN scores, standings, Top 25, ratings.json &amp; schedules.json">
+            <span class="sync-dot syncing" id="syncDot"></span>
+            <span id="syncText">Loading...</span>
+          </button>
+          <span id="mastRatingsMeta">D1 Ratings</span>
+        </div>
+      </header>
+    </div>
     <div class="subbar">
       <nav class="sub-nav" id="navTabs" aria-label="Dashboard sections">
         <button class="nav-tab active" data-tab="feed" aria-current="page">Feed</button>
@@ -2364,7 +2412,7 @@ function buildSingleBarSvg(items, avgVal, unitLabel, accentHex, chartTitle) {
     var gv = Math.round((yMax / 3) * g);
     var gy = padT + plotH - (gv / yMax) * plotH;
     gridHtml += '<line x1="' + padL + '" y1="' + gy.toFixed(1) + '" x2="' + (W - padR) + '" y2="' + gy.toFixed(1) + '" stroke="#DEDAD0" stroke-width="1"/>';
-    gridHtml += '<text x="' + (padL - 5) + '" y="' + (gy + 3).toFixed(1) + '" text-anchor="end" font-family="ui-monospace,monospace" font-size="9" fill="#5E5B55">' + gv + '</text>';
+    gridHtml += '<text x="' + (padL - 5) + '" y="' + (gy + 3).toFixed(1) + '" text-anchor="end" font-family="Libre Franklin, -apple-system, sans-serif" font-size="9" fill="#5E5B55">' + gv + '</text>';
   }
 
   var barsHtml = items.map(function(d, i) {
@@ -2378,15 +2426,15 @@ function buildSingleBarSvg(items, avgVal, unitLabel, accentHex, chartTitle) {
       '<rect x="' + bx.toFixed(1) + '" y="' + by.toFixed(1) + '" width="' + barW.toFixed(1) + '" height="' + Math.max(1, bh).toFixed(1) + '" fill="' + fill + '">' +
         '<title>' + escHtml(d.tooltip || (lbl + ': ' + v)) + '</title>' +
       '</rect>' +
-      '<text x="' + (bx + barW / 2).toFixed(1) + '" y="' + (by - 4).toFixed(1) + '" text-anchor="middle" font-family="ui-monospace,monospace" font-size="9" font-weight="700" fill="#141413">' + v + '</text>' +
-      '<text x="' + (bx + barW / 2).toFixed(1) + '" y="' + (H - padB + 12).toFixed(1) + '" text-anchor="middle" font-family="ui-monospace,monospace" font-size="8.5" fill="#5E5B55">' + lbl + '</text>';
+      '<text x="' + (bx + barW / 2).toFixed(1) + '" y="' + (by - 4).toFixed(1) + '" text-anchor="middle" font-family="Libre Franklin, -apple-system, sans-serif" font-size="9" font-weight="700" fill="#141413">' + v + '</text>' +
+      '<text x="' + (bx + barW / 2).toFixed(1) + '" y="' + (H - padB + 12).toFixed(1) + '" text-anchor="middle" font-family="Libre Franklin, -apple-system, sans-serif" font-size="8.5" fill="#5E5B55">' + lbl + '</text>';
   }).join('');
 
   var avgHtml = '';
   if (avgVal != null && !isNaN(Number(avgVal))) {
     var ay = padT + plotH - (Number(avgVal) / yMax) * plotH;
     avgHtml = '<line x1="' + padL + '" y1="' + ay.toFixed(1) + '" x2="' + (W - padR) + '" y2="' + ay.toFixed(1) + '" stroke="' + accentHex + '" stroke-width="1.3" stroke-dasharray="4,3"/>' +
-              '<text x="' + (W - padR) + '" y="' + (ay - 4).toFixed(1) + '" text-anchor="end" font-family="ui-monospace,monospace" font-size="9" font-weight="700" fill="' + accentHex + '">AVG ' + Number(avgVal).toFixed(1) + ' ' + escHtml(unitLabel || '') + '</text>';
+              '<text x="' + (W - padR) + '" y="' + (ay - 4).toFixed(1) + '" text-anchor="end" font-family="Libre Franklin, -apple-system, sans-serif" font-size="9" font-weight="700" fill="' + accentHex + '">AVG ' + Number(avgVal).toFixed(1) + ' ' + escHtml(unitLabel || '') + '</text>';
   }
 
   var ariaTitle = chartTitle || ('Game-by-game ' + (unitLabel || 'stat') + ' chart across ' + items.length + ' games');
@@ -2411,7 +2459,7 @@ function buildPairedAstToSvg(games, accentHex, chartTitle) {
     var gv = Math.round((yMax / 3) * k);
     var gy = padT + plotH - (gv / yMax) * plotH;
     gridHtml += '<line x1="' + padL + '" y1="' + gy.toFixed(1) + '" x2="' + (W - padR) + '" y2="' + gy.toFixed(1) + '" stroke="#DEDAD0" stroke-width="1"/>';
-    gridHtml += '<text x="' + (padL - 5) + '" y="' + (gy + 3).toFixed(1) + '" text-anchor="end" font-family="ui-monospace,monospace" font-size="9" fill="#5E5B55">' + gv + '</text>';
+    gridHtml += '<text x="' + (padL - 5) + '" y="' + (gy + 3).toFixed(1) + '" text-anchor="end" font-family="Libre Franklin, -apple-system, sans-serif" font-size="9" fill="#5E5B55">' + gv + '</text>';
   }
 
   var barsHtml = games.map(function(g, i) {
@@ -2424,8 +2472,8 @@ function buildPairedAstToSvg(games, accentHex, chartTitle) {
     return '' +
       '<rect x="' + (cx - bw - 1).toFixed(1) + '" y="' + (padT + plotH - ah).toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + Math.max(1, ah).toFixed(1) + '" fill="' + accentHex + '"><title>' + escHtml(g.opponent) + ': ' + ast + ' AST</title></rect>' +
       '<rect x="' + (cx + 1).toFixed(1) + '" y="' + (padT + plotH - th).toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + Math.max(1, th).toFixed(1) + '" fill="#6B6860"><title>' + escHtml(g.opponent) + ': ' + to + ' TO</title></rect>' +
-      '<text x="' + (cx - bw / 2 - 1).toFixed(1) + '" y="' + (padT + plotH - ah - 3).toFixed(1) + '" text-anchor="middle" font-family="ui-monospace,monospace" font-size="8.5" font-weight="700" fill="' + accentHex + '">' + ast + '</text>' +
-      '<text x="' + cx.toFixed(1) + '" y="' + (H - padB + 12).toFixed(1) + '" text-anchor="middle" font-family="ui-monospace,monospace" font-size="8" fill="#5E5B55">' + escHtml(lbl) + '</text>';
+      '<text x="' + (cx - bw / 2 - 1).toFixed(1) + '" y="' + (padT + plotH - ah - 3).toFixed(1) + '" text-anchor="middle" font-family="Libre Franklin, -apple-system, sans-serif" font-size="8.5" font-weight="700" fill="' + accentHex + '">' + ast + '</text>' +
+      '<text x="' + cx.toFixed(1) + '" y="' + (H - padB + 12).toFixed(1) + '" text-anchor="middle" font-family="Libre Franklin, -apple-system, sans-serif" font-size="8" fill="#5E5B55">' + escHtml(lbl) + '</text>';
   }).join('');
 
   var ariaTitle = chartTitle || ('Game-by-game assists versus turnovers across ' + games.length + ' games');
@@ -2818,7 +2866,7 @@ function renderStorylinesTab() {
           else if (item.id === 'tillery_ppg') badge = '#' + ((item.season_stats && item.season_stats.aac_rank) || '—') + ' AAC';
           else if (item.id === 'clt_team_3pt') badge = (item.season_stats && item.season_stats.fg3_pct != null) ? item.season_stats.fg3_pct.toFixed(1) + '%' : '—';
           else if (item.id === 'clt_win_streak') badge = 'W' + ((item.season_stats && item.season_stats.active_streak) || 0);
-          return '<button type="button" role="tab" id="wsj-tab-' + escHtml(item.id) + '" aria-controls="wsj-tabpanel-' + escHtml(item.id) + '" aria-selected="' + (isAct ? 'true' : 'false') + '" tabindex="' + (isAct ? '0' : '-1') + '" class="wsj-story-pill ' + (isAct ? 'active' : '') + '" onclick="selectStorylineInTab(\'' + escHtml(item.id) + '\')" onkeydown="handleStoryTabKeydown(event, ' + idx + ')"><span>' + escHtml(item.title) + '</span><span class="wsj-pill-badge">' + escHtml(badge) + '</span></button>';
+          return '<button type="button" role="tab" id="wsj-tab-' + escHtml(item.id) + '" aria-controls="wsj-tabpanel-' + escHtml(item.id) + '" aria-selected="' + (isAct ? 'true' : 'false') + '" tabindex="' + (isAct ? '0' : '-1') + '" class="wsj-story-pill ' + (isAct ? 'active' : '') + '" onclick="selectStorylineInTab(\'' + escHtml(item.id) + '\')" onkeydown="handleStoryTabKeydown(event, ' + idx + ')"><span class="dot" style="background:var(--accent)" aria-hidden="true"></span><span>' + escHtml(item.title) + '</span><span class="wsj-pill-sep" aria-hidden="true">·</span><span class="wsj-pill-badge">' + escHtml(badge) + '</span></button>';
         }).join('') +
       '</div>' +
       '<span class="wsj-updated-note">' + escHtml(updatedStr) + ' · Auto-updates per game</span>' +
