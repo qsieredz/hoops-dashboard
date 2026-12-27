@@ -36,6 +36,7 @@ from html.parser import HTMLParser
 RATINGS_FILE = "ratings.json"
 SCHEDULES_FILE = "schedules.json"
 MCNEIL_FILE = "mcneil.json"
+TRACKERS_FILE = "trackers.json"
 ESPN_COMMON_V3 = "https://site.web.api.espn.com/apis/common/v3/sports/basketball/mens-college-basketball"
 
 CORE_TEAMS = {
@@ -926,6 +927,13 @@ def parse_espn_byathlete_response(data, stat_name: str, top_n: int = 15):
         ft_pct = parse_float(stats.get("freeThrowPct"))
         fga = parse_int(stats.get("fieldGoalsAttempted"))
         fgm = parse_int(stats.get("fieldGoalsMade"))
+        ast = parse_int(stats.get("assists"))
+        to = parse_int(stats.get("turnovers"))
+        apg = parse_float(stats.get("avgAssists"))
+        topg = parse_float(stats.get("avgTurnovers"))
+        ato = parse_float(stats.get("assistTurnoverRatio"))
+        if ato is None and ast is not None and to:
+            ato = round(ast / float(to), 2)
 
         entry = {
             "rank": pos,
@@ -947,6 +955,11 @@ def parse_espn_byathlete_response(data, stat_name: str, top_n: int = 15):
             "ft_pct": ft_pct,
             "fgm": fgm,
             "fga": fga,
+            "ast": ast,
+            "to": to,
+            "apg": apg,
+            "topg": topg,
+            "ato": ato,
         }
         if len(leaders) < top_n:
             leaders.append(entry)
@@ -1064,8 +1077,12 @@ def parse_espn_gamelog(data):
 
                 fg3m, fg3a = parse_made_att(get_s("threePointFieldGoalsMade-threePointFieldGoalsAttempted"))
                 fgm, fga = parse_made_att(get_s("fieldGoalsMade-fieldGoalsAttempted"))
+                ftm, fta = parse_made_att(get_s("freeThrowsMade-freeThrowsAttempted"))
                 pts = parse_int(get_s("points"))
                 mins = parse_int(get_s("minutes"))
+                ast = parse_int(get_s("assists"))
+                to = parse_int(get_s("turnovers"))
+                reb = parse_int(get_s("totalRebounds"))
                 fg3_pct = parse_float(get_s("threePointFieldGoalPct"))
                 if fg3_pct is None and fg3m is not None and fg3a:
                     fg3_pct = round(100.0 * fg3m / fg3a, 1)
@@ -1086,9 +1103,14 @@ def parse_espn_gamelog(data):
                     "pts": pts,
                     "fgm": fgm,
                     "fga": fga,
+                    "ftm": ftm,
+                    "fta": fta,
                     "fg3m": fg3m,
                     "fg3a": fg3a,
                     "fg3_pct": fg3_pct,
+                    "ast": ast,
+                    "to": to,
+                    "reb": reb,
                 })
 
     games.sort(key=lambda g: g.get("date") or "", reverse=True)
@@ -1342,6 +1364,7 @@ def build_mcneil_payload(season: int, athlete_id: str, ncaa_boards: dict, acc_bo
             "team": "NC State",
             "team_id": "152",
             "athlete_id": athlete_id,
+            "headshot_url": f"https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/{athlete_id}.png" if athlete_id else None,
             "class": "Jr.",
         },
         "season_stats": {
@@ -1451,23 +1474,482 @@ def update_mcneil(season: int):
     with open(MCNEIL_FILE, "w", encoding="utf-8") as f:
         json.dump(payload, f, indent=2)
     print(f"[mcneil] Saved {MCNEIL_FILE} ({len(payload['top10_highlights'])} Top-10 3PT highlights)")
+    return payload
+
+
+# ------------------------------------------------------------------------------
+# Unified 5-Storyline Trackers (Team-Scoped: NCSU 2 + CLT 3) -> trackers.json
+# ------------------------------------------------------------------------------
+def find_roster_athlete_id(team_id: str, keyword: str):
+    """Resolve an athlete's ESPN ID from a team's live roster by last-name keyword."""
+    try:
+        roster = http_get_espn_json(f"/teams/{team_id}/roster")
+        kw = normalize_key(keyword)
+        for a in roster.get("athletes") or []:
+            nm = normalize_key(a.get("displayName") or a.get("fullName") or "")
+            if kw in nm:
+                return str(a.get("id"))
+    except Exception as e:
+        print(f"[trackers] WARNING: Roster lookup ({team_id}, {keyword}) failed: {e}", file=sys.stderr)
+    return None
+
+
+def fetch_athlete_gamelog(athlete_id: str):
+    if not athlete_id:
+        return []
+    try:
+        raw_gl = json.loads(http_get_text(f"{ESPN_COMMON_V3}/athletes/{athlete_id}/gamelog", timeout=20))
+        return parse_espn_gamelog(raw_gl)
+    except Exception as e:
+        print(f"[trackers] WARNING: Gamelog fetch ({athlete_id}) failed: {e}", file=sys.stderr)
+        return []
+
+
+def fetch_espn_byteam(sort_param: str, limit: int = 100, page: int = 1, conference: str = None):
+    qs = f"region=us&lang=en&contentorigin=espn&page={page}&limit={limit}&sort={sort_param}"
+    if conference:
+        qs += f"&conference={conference}"
+    url = f"{ESPN_COMMON_V3}/statistics/byteam?{qs}"
+    return json.loads(http_get_text(url, timeout=20))
+
+
+def parse_espn_byteam_response(data):
+    """Parse ESPN statistics/byteam JSON into clean team stat rows (team-only, not opponent)."""
+    cat_maps = {}
+    for cat in data.get("categories") or []:
+        cname = cat.get("name")
+        names = cat.get("names") or []
+        if cname and names and cname not in cat_maps:
+            cat_maps[cname] = {n: i for i, n in enumerate(names)}
+
+    def extract_stats(row):
+        flat = {}
+        seen = set()
+        for c in row.get("categories") or []:
+            cname = c.get("name")
+            # ESPN returns duplicate category blocks: 1st = team, 2nd = opponent; skip opponent & differential.
+            if not cname or cname in seen or cname == "differential":
+                continue
+            seen.add(cname)
+            totals = c.get("totals") or []
+            idx_map = cat_maps.get(cname) or {}
+            for k, i in idx_map.items():
+                if i < len(totals):
+                    flat[k] = totals[i]
+        return flat
+
+    rows = []
+    for row in data.get("teams") or []:
+        t = row.get("team") or {}
+        tid = str(t.get("id") or "")
+        name = t.get("shortDisplayName") or t.get("displayName") or ""
+        abbr = t.get("abbreviation") or name[:4].upper()
+        st = extract_stats(row)
+        rows.append({
+            "team_id": tid,
+            "name": name,
+            "abbr": abbr,
+            "gp": parse_int(st.get("gamesPlayed")),
+            "fg3_pct": parse_float(st.get("threePointFieldGoalPct")),
+            "fg_pct": parse_float(st.get("fieldGoalPct")),
+            "ft_pct": parse_float(st.get("freeThrowPct")),
+            "ppg": parse_float(st.get("avgPoints")),
+            "fg3_pg": parse_float(st.get("avgThreePointFieldGoalsMade")),
+            "fg3a_pg": parse_float(st.get("avgThreePointFieldGoalsAttempted")),
+            "fg3m": parse_int(st.get("threePointFieldGoalsMade")),
+            "fg3a": parse_int(st.get("threePointFieldGoalsAttempted")),
+        })
+    return rows
+
+
+def rank_qualified_pool(pool: list, metric_fn, tie_fn=None, extra_filter=None, top_n: int = 10, target_fn=None):
+    """Filter out 1-game non-D1 exhibition teams/players and compute competition ranks."""
+    max_gp = max((r.get("gp") or 0) for r in pool) if pool else 0
+    min_gp = max(5, int(round(max_gp * 0.55))) if max_gp >= 8 else max(1, max_gp - 1)
+    elig = [r for r in pool if (r.get("gp") or 0) >= min_gp]
+    if extra_filter:
+        elig = [r for r in elig if extra_filter(r)]
+    elig = [r for r in elig if metric_fn(r) is not None]
+    elig.sort(key=lambda r: (metric_fn(r), tie_fn(r) if tie_fn else 0), reverse=True)
+
+    leaders = []
+    target_rank = None
+    target_row = None
+    prev_val = None
+    cur_rank = 0
+    for idx, r in enumerate(elig, start=1):
+        v = metric_fn(r)
+        if v != prev_val:
+            cur_rank = idx
+            prev_val = v
+        rc = dict(r)
+        rc["rank"] = cur_rank
+        rc["val"] = v
+        if len(leaders) < top_n:
+            leaders.append(rc)
+        if target_fn and target_fn(r):
+            target_rank = cur_rank
+            target_row = rc
+    return {
+        "rank": target_rank,
+        "val": target_row["val"] if target_row else None,
+        "row": target_row,
+        "leaders": leaders,
+        "sample_size": len(elig),
+    }
+
+
+def build_edmead_tracker(season: int):
+    """NC State #2: Preston Edmead Assist-to-Turnover Ratio tracker."""
+    print("[trackers] Fetching Preston Edmead (NC State) A/TO data...")
+    athlete_id = find_roster_athlete_id("152", "edmead")
+
+    d1_pool = {}
+    for pg in (1, 2, 3):
+        try:
+            raw = fetch_espn_byathlete("offensive.assists:desc", limit=100, page=pg)
+            for row in parse_espn_byathlete_response(raw, "assists", top_n=100)["leaders"]:
+                kid = row.get("athlete_id") or f"{row.get('name')}|{row.get('team')}"
+                d1_pool[kid] = row
+        except Exception as e:
+            print(f"[trackers] WARNING: Edmead D1 pool p{pg} failed: {e}", file=sys.stderr)
+        time.sleep(0.25)
+
+    acc_pool = {}
+    try:
+        raw_acc = fetch_espn_byathlete("offensive.assists:desc", limit=100, page=1, conference="2")
+        for row in parse_espn_byathlete_response(raw_acc, "assists", top_n=100)["leaders"]:
+            kid = row.get("athlete_id") or f"{row.get('name')}|{row.get('team')}"
+            acc_pool[kid] = row
+            if not athlete_id and "edmead" in normalize_key(row.get("name") or ""):
+                athlete_id = row.get("athlete_id")
+    except Exception as e:
+        print(f"[trackers] WARNING: Edmead ACC pool failed: {e}", file=sys.stderr)
+
+    is_edmead = lambda r: "edmead" in normalize_key(r.get("name") or "")
+    qual_ato = lambda r: (r.get("apg") or 0) >= 3.0 and (r.get("to") or 0) > 0
+
+    d1_ato = rank_qualified_pool(list(d1_pool.values()), lambda r: r.get("ato"), lambda r: r.get("ast") or 0, qual_ato, top_n=10, target_fn=is_edmead)
+    acc_ato = rank_qualified_pool(list(acc_pool.values()), lambda r: r.get("ato"), lambda r: r.get("ast") or 0, qual_ato, top_n=10, target_fn=is_edmead)
+
+    game_log = fetch_athlete_gamelog(athlete_id)
+    row = acc_ato.get("row") or d1_ato.get("row") or {}
+    gp = row.get("gp") or len(game_log)
+    ast = row.get("ast") if row.get("ast") is not None else sum(g.get("ast") or 0 for g in game_log)
+    to = row.get("to") if row.get("to") is not None else sum(g.get("to") or 0 for g in game_log)
+    ato = row.get("ato") if row.get("ato") is not None else (round(ast / float(to), 2) if to else None)
+    apg = row.get("apg") if row.get("apg") is not None else (round(ast / float(gp), 1) if gp else None)
+    ppg = row.get("ppg")
+
+    return {
+        "id": "edmead_ato",
+        "team": "ncsu",
+        "kicker": "ACC Ball-Security Watch",
+        "title": "Preston Edmead — Assist-to-Turnover Ratio",
+        "short_title": "ACC Qualified A/TO Leaderboard",
+        "player": {"name": "Preston Edmead", "number": "#0", "class": "So.", "pos": "G", "athlete_id": athlete_id, "headshot_url": f"https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/{athlete_id}.png" if athlete_id else None},
+        "season_stats": {
+            "gp": gp,
+            "ast": ast,
+            "to": to,
+            "ato": ato,
+            "apg": apg,
+            "ppg": ppg,
+            "acc_rank": acc_ato.get("rank"),
+            "d1_rank": d1_ato.get("rank"),
+        },
+        "acc_leaderboard": acc_ato.get("leaders") or [],
+        "d1_leaderboard": d1_ato.get("leaders") or [],
+        "game_log": game_log,
+    }
+
+
+def build_tillery_tracker(season: int):
+    """Charlotte #1: Keyshuan Tillery AAC Scoring Race tracker."""
+    print("[trackers] Fetching Keyshuan Tillery (Charlotte) PPG data...")
+    athlete_id = find_roster_athlete_id("2429", "tillery")
+
+    d1_pool = {}
+    for pg in (1, 2, 3):
+        try:
+            raw = fetch_espn_byathlete("offensive.avgPoints:desc", limit=100, page=pg)
+            for row in parse_espn_byathlete_response(raw, "avgPoints", top_n=100)["leaders"]:
+                kid = row.get("athlete_id") or f"{row.get('name')}|{row.get('team')}"
+                d1_pool[kid] = row
+        except Exception as e:
+            print(f"[trackers] WARNING: Tillery D1 pool p{pg} failed: {e}", file=sys.stderr)
+        time.sleep(0.25)
+
+    aac_pool = {}
+    try:
+        raw_aac = fetch_espn_byathlete("offensive.avgPoints:desc", limit=100, page=1, conference="62")
+        for row in parse_espn_byathlete_response(raw_aac, "avgPoints", top_n=100)["leaders"]:
+            kid = row.get("athlete_id") or f"{row.get('name')}|{row.get('team')}"
+            aac_pool[kid] = row
+            if not athlete_id and "tillery" in normalize_key(row.get("name") or ""):
+                athlete_id = row.get("athlete_id")
+    except Exception as e:
+        print(f"[trackers] WARNING: Tillery AAC pool failed: {e}", file=sys.stderr)
+
+    is_tillery = lambda r: "tillery" in normalize_key(r.get("name") or "")
+    d1_ppg = rank_qualified_pool(list(d1_pool.values()), lambda r: r.get("ppg"), lambda r: r.get("pts") or 0, None, top_n=10, target_fn=is_tillery)
+    aac_ppg = rank_qualified_pool(list(aac_pool.values()), lambda r: r.get("ppg"), lambda r: r.get("pts") or 0, None, top_n=10, target_fn=is_tillery)
+
+    game_log = fetch_athlete_gamelog(athlete_id)
+    row = aac_ppg.get("row") or d1_ppg.get("row") or {}
+    gp = row.get("gp") or len(game_log)
+    pts = row.get("pts") if row.get("pts") is not None else sum(g.get("pts") or 0 for g in game_log)
+    ppg = row.get("ppg") if row.get("ppg") is not None else (round(pts / float(gp), 1) if gp else None)
+    pace_32 = round(ppg * 32) if ppg else None
+
+    return {
+        "id": "tillery_ppg",
+        "team": "clt",
+        "kicker": "AAC Scoring Title Chase",
+        "title": "Keyshuan Tillery — AAC Scoring Race",
+        "short_title": "AAC Scoring Leaderboard (PPG)",
+        "player": {"name": "Keyshuan Tillery", "number": "#11", "class": "So.", "pos": "G", "athlete_id": athlete_id, "headshot_url": f"https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/{athlete_id}.png" if athlete_id else None},
+        "season_stats": {
+            "gp": gp,
+            "pts": pts,
+            "ppg": ppg,
+            "fg_pct": row.get("fg_pct"),
+            "fg3_pct": row.get("fg3_pct"),
+            "ft_pct": row.get("ft_pct"),
+            "apg": row.get("apg"),
+            "pace_32g_pts": pace_32,
+            "aac_rank": aac_ppg.get("rank"),
+            "d1_rank": d1_ppg.get("rank"),
+        },
+        "aac_leaderboard": aac_ppg.get("leaders") or [],
+        "d1_leaderboard": d1_ppg.get("leaders") or [],
+        "game_log": game_log,
+    }
+
+
+def build_clt_team_3pt_tracker(season: int):
+    """Charlotte #2: Charlotte 49ers Team 3P% National Efficiency tracker."""
+    print("[trackers] Fetching Charlotte 49ers Team 3P% D1 & AAC leaderboards...")
+    d1_teams = {}
+    for pg in (1, 2, 3):
+        try:
+            raw = fetch_espn_byteam("offensive.threePointFieldGoalPct:desc", limit=100, page=pg)
+            for row in parse_espn_byteam_response(raw):
+                if row["team_id"]:
+                    d1_teams[row["team_id"]] = row
+        except Exception as e:
+            print(f"[trackers] WARNING: Team 3P% D1 p{pg} failed: {e}", file=sys.stderr)
+        time.sleep(0.25)
+
+    aac_teams = {}
+    try:
+        raw_aac = fetch_espn_byteam("offensive.threePointFieldGoalPct:desc", limit=50, page=1, conference="62")
+        for row in parse_espn_byteam_response(raw_aac):
+            if row["team_id"]:
+                aac_teams[row["team_id"]] = row
+    except Exception as e:
+        print(f"[trackers] WARNING: Team 3P% AAC failed: {e}", file=sys.stderr)
+
+    is_clt = lambda r: str(r.get("team_id")) == "2429"
+    d1_3p = rank_qualified_pool(list(d1_teams.values()), lambda r: r.get("fg3_pct"), lambda r: r.get("fg3_pg") or 0, None, top_n=15, target_fn=is_clt)
+    aac_3p = rank_qualified_pool(list(aac_teams.values()), lambda r: r.get("fg3_pct"), lambda r: r.get("fg3_pg") or 0, None, top_n=14, target_fn=is_clt)
+
+    # Top Charlotte individual 3-point shooters from AAC byathlete pool
+    clt_shooters = []
+    try:
+        raw_sh = fetch_espn_byathlete("offensive.threePointFieldGoalsMade:desc", limit=100, page=1, conference="62")
+        for r in parse_espn_byathlete_response(raw_sh, "threePointFieldGoalsMade", top_n=100)["leaders"]:
+            if str(r.get("team_id")) == "2429" and (r.get("fg3a") or 0) >= 15:
+                clt_shooters.append({
+                    "name": r["name"],
+                    "fg3m": r["fg3m"],
+                    "fg3a": r["fg3a"],
+                    "fg3_pct": r["fg3_pct"],
+                    "fg3_pg": r["fg3_pg"],
+                })
+        clt_shooters.sort(key=lambda x: (x.get("fg3_pct") or 0, x.get("fg3m") or 0), reverse=True)
+    except Exception as e:
+        print(f"[trackers] WARNING: CLT shooters lookup failed: {e}", file=sys.stderr)
+
+    clt_row = d1_3p.get("row") or aac_3p.get("row") or {}
+    return {
+        "id": "clt_team_3pt",
+        "team": "clt",
+        "kicker": "National Perimeter Efficiency",
+        "title": "Charlotte 49ers — Team 3-Point Efficiency",
+        "short_title": "AAC Team 3P% Leaderboard",
+        "season_stats": {
+            "gp": clt_row.get("gp"),
+            "fg3_pct": clt_row.get("fg3_pct"),
+            "fg_pct": clt_row.get("fg_pct"),
+            "ft_pct": clt_row.get("ft_pct"),
+            "ppg": clt_row.get("ppg"),
+            "fg3_pg": clt_row.get("fg3_pg"),
+            "d1_rank": d1_3p.get("rank"),
+            "aac_rank": aac_3p.get("rank"),
+        },
+        "aac_leaderboard": aac_3p.get("leaders") or [],
+        "d1_leaderboard": d1_3p.get("leaders") or [],
+        "team_shooters": clt_shooters[:6],
+    }
+
+
+def build_clt_win_streak_tracker(season: int):
+    """Charlotte #3: Active Win Streak & Program Record Chase (vs. 16G All-Time D1 & 11G Halton)."""
+    print("[trackers] Computing Charlotte 49ers Active Win Streak from ESPN schedule...")
+    games = fetch_espn_team_schedule("2429")
+    finals = [g for g in games if g.get("state") == "final" and g["home"]["score"] is not None and g["away"]["score"] is not None]
+    finals.sort(key=lambda g: g.get("dateISO") or "")
+
+    played = []
+    wins = 0
+    losses = 0
+    for g in finals:
+        is_home = g["home"]["id"] == "2429"
+        clt_side = g["home"] if is_home else g["away"]
+        opp_side = g["away"] if is_home else g["home"]
+        won = clt_side["score"] > opp_side["score"]
+        margin = clt_side["score"] - opp_side["score"]
+        if won:
+            wins += 1
+        else:
+            losses += 1
+        loc = "N" if g.get("neutral") else ("H" if is_home else "A")
+        played.append({
+            "date": (g.get("dateISO") or "")[:10],
+            "opponent": opp_side["name"],
+            "loc": loc,
+            "clt_score": clt_side["score"],
+            "opp_score": opp_side["score"],
+            "margin": margin,
+            "won": won,
+            "result": f"{'W' if won else 'L'} {clt_side['score']}-{opp_side['score']}",
+        })
+
+    # Active overall win streak
+    streak_games = []
+    for g in reversed(played):
+        if g["won"]:
+            streak_games.append(g)
+        else:
+            break
+    streak_games.reverse()
+
+    # Active home win streak (Halton Arena)
+    home_streak_games = []
+    for g in reversed(played):
+        if g["loc"] == "H":
+            if g["won"]:
+                home_streak_games.append(g)
+            else:
+                break
+    home_streak_games.reverse()
+    home_streak = len(home_streak_games)
+    home_avg_margin = round(sum(g["margin"] for g in home_streak_games) / float(home_streak), 1) if home_streak_games else 0.0
+
+    avg_margin = round(sum(g["margin"] for g in streak_games) / float(len(streak_games)), 1) if streak_games else 0.0
+    streak_len = len(streak_games)
+
+    program_records = [
+        {"label": "1974-75 (All-Time D1)", "val": 16, "is_live": False, "note": "23-3 (.885) under Bill Foster; North Texas State through Walsh"},
+        {"label": "1976-77 (Final Four Run)", "val": 13, "is_live": False, "note": "27-4 Sun Belt champions; streak ran into 1977 Final Four"},
+        {"label": "2026-27 (Active Streak)", "val": streak_len, "is_live": True, "note": f"Longest overall streak in 35 years (+{avg_margin} avg margin)"},
+        {"label": "1991-92 (35-Yr Benchmark)", "val": 10, "is_live": False, "note": "NCAA Tournament squad; prior 10-game overall mark"},
+        {"label": "2023-24 (AAC Conf. Streak)", "val": 8, "is_live": False, "note": "Program-record 8-game conference winning streak"},
+    ]
+    program_records.sort(key=lambda x: (x["val"], 1 if x["is_live"] else 0), reverse=True)
+
+    return {
+        "id": "clt_win_streak",
+        "team": "clt",
+        "kicker": "Program Record Chase",
+        "title": "Charlotte 49ers — Active Win Streak",
+        "short_title": "Active Win Streak Watch",
+        "season_stats": {
+            "record": f"{wins}-{losses}",
+            "wins": wins,
+            "losses": losses,
+            "active_streak": streak_len,
+            "home_streak": home_streak,
+            "avg_margin": avg_margin,
+            "home_avg_margin": home_avg_margin,
+            "d1_record": 16,
+            "halton_record": 11,
+            "to_tie_d1": max(0, 16 - streak_len),
+            "to_tie_halton": max(0, 11 - home_streak),
+        },
+        "program_records": program_records,
+        "streak_games": streak_games,
+        "home_streak_games": home_streak_games,
+        "all_games": played,
+    }
+
+
+def update_trackers(season: int, mcneil_payload=None):
+    """Build unified trackers.json containing all 5 team-scoped storylines (2 NCSU + 3 CLT)."""
+    if mcneil_payload is None:
+        try:
+            with open(MCNEIL_FILE, "r", encoding="utf-8") as f:
+                mcneil_payload = json.load(f)
+        except Exception:
+            mcneil_payload = update_mcneil(season)
+
+    edmead = build_edmead_tracker(season)
+    tillery = build_tillery_tracker(season)
+    clt_3pt = build_clt_team_3pt_tracker(season)
+    clt_streak = build_clt_win_streak_tracker(season)
+
+    now_iso = datetime.now(timezone.utc).isoformat()
+    season_label = f"{season - 1}-{str(season)[-2:]}"
+    payload = {
+        "updated_at": now_iso,
+        "season": season,
+        "season_label": season_label,
+        "teams": {
+            "ncsu": [
+                {
+                    "id": "mcneil_3pt",
+                    "team": "ncsu",
+                    "kicker": "National Storyline · NCAA D1 3-Point Chase",
+                    "title": "Paul McNeil Jr. — National 3-Point Tracker",
+                    "short_title": "NCAA D1 Total 3PM Leaderboard",
+                    "data": mcneil_payload,
+                },
+                edmead,
+            ],
+            "clt": [
+                tillery,
+                clt_3pt,
+                clt_streak,
+            ],
+        },
+    }
+    with open(TRACKERS_FILE, "w", encoding="utf-8") as f:
+        json.dump(payload, f, indent=2)
+    print(f"[trackers] Saved all 5 team-scoped trackers to {TRACKERS_FILE}")
+
 
 def main():
-    parser = argparse.ArgumentParser(description="Update ratings.json, schedules.json, and mcneil.json")
+    parser = argparse.ArgumentParser(description="Update ratings.json, schedules.json, mcneil.json, and trackers.json")
     parser.add_argument("--full", action="store_true", help="Force full-season opponent schedule sweep")
     parser.add_argument("--ratings", action="store_true", help="Update ratings.json only")
     parser.add_argument("--mcneil", action="store_true", help="Update mcneil.json only")
+    parser.add_argument("--trackers", action="store_true", help="Update mcneil.json + trackers.json (all 5 storylines)")
     args = parser.parse_args()
 
     season = current_season_year()
     print(f"=== Hoops Dashboard Updater (Season {season}) ===")
     if args.mcneil:
         update_mcneil(season)
+    elif args.trackers:
+        mc = update_mcneil(season)
+        update_trackers(season, mcneil_payload=mc)
     elif args.ratings:
         update_ratings(season)
     else:
         update_ratings(season)
-        update_mcneil(season)
+        mc = update_mcneil(season)
+        update_trackers(season, mcneil_payload=mc)
         update_schedules(force_full=args.full)
     print("=== Done ===")
 
