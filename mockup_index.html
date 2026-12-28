@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mockup Index: Storyline Trackers</title>
+  <style>
+    /* Base styling to mimic the original project */
+    :root {
+      --paper: #FAF8F4;
+      --paper-card: #FFFFFF;
+      --paper-tint: #F2EFE9;
+      --ink: #141413;
+      --ink-secondary: #4A4945;
+      --ink-muted: #5E5B55;
+      --rule: #DEDAD0;
+      --rule-strong: #C4BFB3;
+      --rule-heavy: #141413;
+      --ncsu: #B91C1C;
+      --accent: #B91C1C;
+      --serif: 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+      --sans: -apple-system, BlinkMacSystemFont, 'Inter', sans-serif;
+      --mono: ui-monospace, 'SFMono-Regular', Menlo, monospace;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: 14px; line-height: 1.5; }
+    .wrap { max-width: 1220px; margin: 0 auto; padding: 20px 24px 60px; }
+    .section-title { font-family: var(--serif); font-size: 28px; border-bottom: 2px solid var(--rule-heavy); margin: 40px 0 20px; padding-bottom: 8px; }
+    .mockup-container { border: 1px dashed var(--rule-strong); padding: 20px; background: var(--paper-card); margin-bottom: 40px; position: relative; }
+    .mockup-label { position: absolute; top: -12px; left: 10px; background: var(--ink); color: var(--paper); font-family: var(--mono); font-size: 10px; padding: 2px 8px; z-index: 10; }
+    
+    /* Mockup 1: Dynamic Widget Styles */
+    .mcneil-widget { border: 1px solid var(--rule); padding: 16px; border-radius: 8px; }
+    .mcneil-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px; }
+    .mcneil-player-info { display: flex; align-items: center; gap: 10px; }
+    .mcneil-logo { width: 35px; height: 35px; border-radius: 50%; background: var(--ncsu); display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; font-family: var(--mono); }
+    .mcneil-name { font-weight: bold; font-size: 1.2em; }
+    .mcneil-stats-summary { text-align: right; }
+    .mcneil-metric { font-size: 1.1em; font-weight: bold; color: var(--ink-secondary); }
+    .mcneil-controls { display: flex; gap: 6px; margin-bottom: 12px; }
+    .mcneil-toggle-btn { background: var(--paper-tint); border: 1px solid var(--rule); padding: 4px 8px; font-size: 0.8em; cursor: pointer; border-radius: 3px; }
+    .mcneil-toggle-btn.active { background: var(--ncsu); color: white; border-color: var(--ncsu); }
+    .mcneil-data-view { padding: 10px 0; font-size: 0.9em; color: var(--ink); }
+
+    /* Mockup 2: Full-Width Banner Styles */
+    .full-width-banner { display: flex; justify-content: space-between; align-items: center; padding: 30px 40px; border-radius: 8px; background: linear-gradient(90deg, #FEE2E2, var(--paper-card)); border: 1px solid #FCA5A5; margin-bottom: 20px; }
+    .banner-content h1 { font-size: 3em; color: var(--ncsu); margin-bottom: 5px; line-height: 1; font-family: var(--serif); }
+    .banner-stat-large { font-size: 4em; font-family: var(--mono); font-weight: 700; color: var(--ncsu); }
+    .banner-stat-small { font-size: 1em; color: var(--ink-secondary); }
+    .banner-cta-btn { padding: 12px 25px; background: var(--ncsu); color: white; text-decoration: none; font-weight: bold; border-radius: 4px; }
+
+    /* Mockup 3: Dedicated Tab Styles */
+    .mcneil-overview-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-bottom: 30px; }
+    .mcneil-card { padding: 15px; border: 1px solid var(--rule); border-radius: 6px; background: var(--paper); text-align: center; }
+    .mcneil-label { font-size: 0.8em; color: var(--ink-muted); text-transform: uppercase; }
+    .mcneil-value { font-size: 2em; font-weight: 700; color: var(--ink); margin-top: 5px; }
+
+    /* Mockup 4: Data Table Row Styles */
+    .mockup-table { width: 100%; border-collapse: collapse; }
+    .mockup-table th, .mockup-table td { border: 1px solid var(--rule); padding: 10px; text-align: left; font-size: 0.9em; }
+    .mcneil-stat-cell { background-color: #fffbe3; }
+    .mcneil-stat-value { font-weight: bold; color: var(--ncsu); }
+    .vs-sep { color: var(--ink-muted); margin: 0 5px; }
+
+    /* Mockup 5: Quick Filter Chip Styles */
+    .filter-chip-container { display: flex; gap: 10px; align-items: center; padding: 10px 0; }
+    .filter-chip { padding: 5px 12px; border: 1px solid var(--rule-strong); border-radius: 20px; font-size: 0.9em; cursor: pointer; background: var(--paper-card); transition: all 0.2s; }
+    .filter-chip.active { background: var(--ncsu); color: white; border-color: var(--ncsu); }
+    .filter-chip:hover { transform: translateY(-1px); box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
+
+    /* Mockup 6: Achievements Strip Styles */
+    .mcneil-achievement { display: flex; align-items: center; padding: 15px 0; border-bottom: 1px solid var(--rule); background: var(--paper-tint); margin-bottom: 20px; }
+    .achievement-icon { font-size: 1.5em; margin-right: 15px; }
+    .achievement-text { font-size: 1.1em; font-weight: 600; }
+    .achievement-metric { font-size: 1.4em; font-weight: 700; color: var(--win); }
+    .achievement-metric { color: #15803D; } /* Green for wins */
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1 style="font-family: var(--serif); font-size: 40px; margin-bottom: 30px;">Mockup Index: Storyline Tracker Options</h1>
+    <p>This file showcases six distinct UI concepts for integrating the Paul McNeil 3-Point Tracker into the dashboard layout. All data is hardcoded.</p>
+
+    <!-- ================= MOCKUP 1: The Dynamic Widget (Next Fixture Replacement) ================= -->
+    <h2 class="section-title">Option 1: Dynamic Widget (Sidebar/Next Fixture)</h2>
+    <div class="mockup-container">
+      <div class="mockup-label">1. Next Fixture Replacement (Togglable)</div>
+      <div class="mcneil-widget">
+        <div class="mcneil-header">
+          <div class="mcneil-player-info">
+            <div class="mcneil-logo">PM</div>
+            <span class="mcneil-name">P. McNeil</span>
+          </div>
+          <div class="mcneil-stats-summary">
+            <span class="mcneil-metric">3P%: 45.2%</span>
+            <span class="mcneil-metric">Rank: Top 10</span>
+          </div>
+        </div>
+        <div class="mcneil-controls">
+          <button class="mcneil-toggle-btn active" data-view="3p-perc">3P%</button>
+          <button class="mcneil-toggle-btn" data-view="career-rank">Career Rank</button>
+          <button class="mcneil-toggle-btn" data-view="recent-form">Recent Form</button>
+        </div>
+        <div class="mcneil-data-view mcneil-view-3p-perc active">
+          <p>Current 3P% (Last 10 Games): <strong>45.2%</strong></p>
+          <p>Current Season 3P%: 42.8%</p>
+        </div>
+        <div class="mcneil-data-view mcneil-view-career-rank" style="display:none;">
+          <p>Career Rank: <strong>#8 in NCAA</strong> (All Time)</p>
+          <p>Rank in NC State History: #3</p>
+        </div>
+        <div class="mcneil-data-view mcneil-view-recent-form" style="display:none;">
+          <p>Form (Last 5): <strong>45.2%, 44.8%, 46.0%, 41.2%, 43.5%</strong></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= MOCKUP 2: Full-Width Feature Banner ================= -->
+    <h2 class="section-title">Option 2: Full-Width Banner (Above Matchday Ledger)</h2>
+    <div class="mockup-container">
+      <div class="mockup-label">2. Full-Width Banner (High Visibility)</div>
+      <div class="full-width-banner">
+        <div class="banner-content">
+          <span class="banner-label">Player Spotlight: Paul McNeil</span>
+          <h1>ACC 3P% Leader</h1>
+          <p class="banner-stat-large">45.2%</p>
+          <p class="banner-stat-small">Ranked Top 10 in the ACC. 3-Point Attempts: 22.</p>
+        </div>
+        <a href="#" class="banner-cta-btn">View McNeil Profile →</a>
+      </div>
+      <p style="text-align: center; color: var(--ink-muted); font-family: var(--mono); font-size: 10px;">[ PLACE THIS ABOVE THE MATCHDAY LEDGER SECTION ]</p>
+    </div>
+
+    <!-- ================= MOCKUP 3: Dedicated Tab ================= -->
+    <h2 class="section-title">Option 3: Dedicated Navigation Tab</h2>
+    <div class="mockup-container">
+      <div class="mockup-label">3. New Navigation Tab (Player Stats)</div>
+      <div style="display: flex; gap: 20px;">
+        <div style="width: 150px;">
+          <button style="width: 100%; padding: 10px; background: var(--ink); color: white; border: none; cursor: pointer;">👤 Player Stats</button>
+        </div>
+        <div style="flex-grow: 1; border: 1px solid var(--rule); padding: 15px;">
+          <h3 style="font-size: 1.5em; margin-bottom: 15px;">Paul McNeil Tracker</h3>
+          <div class="mcneil-overview-grid">
+            <div class="mcneil-card"><span class="mcneil-label">3P% (Season)</span><span class="mcneil-value">45.2%</span></div>
+            <div class="mcneil-card"><span class="mcneil-label">ACC Rank</span><span class="mcneil-value">#5</span></div>
+            <div class="mcneil-card"><span class="mcneil-label">All-Time Rank</span><span class="mcneil-value">#8</span></div>
+            <div class="mcneil-card"><span class="mcneil-label">3P Attempts</span><span class="mcneil-value">22</span></div>
+          </div>
+          <p>This tab provides a comprehensive view of all player statistics, including detailed game logs and shot charts.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= MOCKUP 4: Data Table Row (Integrated) ================= -->
+    <h2 class="section-title">Option 4: Integrated Data Table Row</h2>
+    <div class="mockup-container">
+      <div class="mockup-label">4. Data Table Row (Matchday Ledger Integration)</div>
+      <table class="mockup-table">
+        <thead>
+          <tr>
+            <th>Rank</th><th>Team</th><th>vs</th><th class="mcneil-stat-cell">P. McNeil 3P%</th><th>Net</th><th>Score</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1</td>
+            <td><div class="team-name-bold">NC State Wolfpack</div></td>
+            <td class="vs-sep">@</td>
+            <td class="mcneil-stat-cell"><span class="mcneil-stat-value">45.2%</span><span class="mcneil-stat-small">(ACC)</span></td>
+            <td>125</td>
+            <td>90–85</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- ================= MOCKUP 5: Quick Filter Chip ================= -->
+    <h2 class="section-title">Option 5: Quick Filter Chip (Toolbar)</h2>
+    <div class="mockup-container">
+      <div class="mockup-label">5. Quick Filter Chip (Toolbar Integration)</div>
+      <div class="filter-chip-container">
+        <span class="filter-chip">All Games</span>
+        <span class="filter-chip">Today</span>
+        <span class="filter-chip active" style="background: #B91C1C; color: white; border-color: #B91C1C;">📊 McNeil Top Performers</span>
+        <span class="filter-chip">Rivals</span>
+      </div>
+      <p style="color: var(--ink-muted); font-family: var(--mono); font-size: 10px; margin-top: 10px;">[ PLACE THIS CHIP IN THE FILTER TOOLBAR ]</p>
+    </div>
+
+    <!-- ================= MOCKUP 6: Achievements Strip ================= -->
+    <h2 class="section-title">Option 6: Achievements Strip (Header Integration)</h2>
+    <div class="mockup-container">
+      <div class="mockup-label">6. Achievements Strip (Header Integration)</div>
+      <div class="mcneil-achievement">
+        <span class="achievement-icon">🏆</span>
+        <span class="achievement-text">P. McNeil: ACC 3P% Leader</span>
+        <span class="achievement-metric">45.2%</span>
+      </div>
+      <p style="color: var(--ink-muted); font-family: var(--mono); font-size: 10px; margin-top: 10px;">[ PLACE THIS STRIP IN THE HEADER MASTHEAD ]</p>
+    </div>
+
+  </div>
+</body>
+</html>
