@@ -19,8 +19,7 @@
             "team": "NC State",
             "team_id": "152",
             "athlete_id": "4873151",
-            "class": "Jr.",
-            "headshot_url": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/4873151.png"
+            "class": "Jr."
           },
           "season_stats": {
             "gp": 14,
@@ -3985,6 +3984,152 @@
               "record_holder": "Paul McNeil Jr. (vs. Texas Southern, Dec 17, 2025 \u2014 T-#1 ACC)",
               "season_high_val": 9,
               "season_high_detail": "9-11 vs Murray State Racers (2026-11-19)"
+            },
+            "acc_season_3pm": {
+              "live_rank": 55,
+              "live_val": 63,
+              "record_val": 139,
+              "needed_to_tie_record": 76,
+              "needed_to_break_record": 77,
+              "next_target": {
+                "player": "Shammond Williams",
+                "val": 95,
+                "rank": 49,
+                "needed": 33
+              },
+              "top": [
+                {
+                  "player": "J.J. Redick",
+                  "school": "Duke",
+                  "season": "2005-06",
+                  "val": 139,
+                  "is_live": false,
+                  "rank": 1
+                },
+                {
+                  "player": "Dennis Scott",
+                  "school": "Georgia Tech",
+                  "season": "1989-90",
+                  "val": 137,
+                  "is_live": false,
+                  "rank": 2
+                },
+                {
+                  "player": "Jay Williams",
+                  "school": "Duke",
+                  "season": "2000-01",
+                  "val": 132,
+                  "is_live": false,
+                  "rank": 3
+                },
+                {
+                  "player": "Curtis Staples",
+                  "school": "Virginia",
+                  "season": "1997-98",
+                  "val": 130,
+                  "is_live": false,
+                  "rank": 4
+                },
+                {
+                  "player": "Shane Battier",
+                  "school": "Duke",
+                  "season": "2000-01",
+                  "val": 124,
+                  "is_live": false,
+                  "rank": 5
+                },
+                {
+                  "player": "J.J. Redick",
+                  "school": "Duke",
+                  "season": "2004-05",
+                  "val": 121,
+                  "is_live": false,
+                  "rank": 6
+                },
+                {
+                  "player": "Kyle Guy",
+                  "school": "Virginia",
+                  "season": "2018-19",
+                  "val": 120,
+                  "is_live": false,
+                  "rank": 7
+                },
+                {
+                  "player": "Dennis Scott",
+                  "school": "Georgia Tech",
+                  "season": "1988-89",
+                  "val": 116,
+                  "is_live": false,
+                  "rank": 8
+                },
+                {
+                  "player": "RJ Davis",
+                  "school": "North Carolina",
+                  "season": "2023-24",
+                  "val": 113,
+                  "is_live": false,
+                  "rank": 9
+                },
+                {
+                  "player": "Ryan Conwell",
+                  "school": "Louisville",
+                  "season": "2025-26",
+                  "val": 112,
+                  "is_live": false,
+                  "rank": 10
+                }
+              ],
+              "pace_32g": 144,
+              "pace_34g": 153,
+              "ncaa_record_val": 162,
+              "ncaa_record_holders": "Stephen Curry (2007-08) & Darius McGhee (2022-23)"
+            },
+            "acc_season_3pct": {
+              "live_rank": 3,
+              "live_val": 45.3,
+              "record_val": 45.7,
+              "needed_to_tie_record": null,
+              "needed_to_break_record": null,
+              "next_target": {
+                "player": "Travis Best",
+                "val": 45.7,
+                "rank": 1,
+                "needed": 0.4
+              },
+              "top": [
+                {
+                  "player": "Cameron Johnson",
+                  "school": "North Carolina",
+                  "season": "2018-19",
+                  "val": 45.7,
+                  "is_live": false,
+                  "rank": 1
+                },
+                {
+                  "player": "Travis Best",
+                  "school": "Georgia Tech",
+                  "season": "1992-93",
+                  "val": 45.7,
+                  "is_live": false,
+                  "rank": 1
+                },
+                {
+                  "player": "Paul McNeil Jr.",
+                  "school": "NC State",
+                  "season": "2026-27",
+                  "val": 45.3,
+                  "is_live": true,
+                  "rank": 3
+                },
+                {
+                  "player": "Jack McClinton",
+                  "school": "Miami",
+                  "season": "2008-09",
+                  "val": 45.3,
+                  "is_live": false,
+                  "rank": 3
+                }
+              ]
             }
           },
           "game_log": [
