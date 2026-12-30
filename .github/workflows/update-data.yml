@@ -3,7 +3,7 @@ name: Daily Hoops Data Update
 on:
   schedule:
     # Runs daily at 10:00 AM UTC (5:00 AM EST / 6:00 AM EDT)
-    - cron: '0 10 * * *'
+    - cron: '0 2 * * *'
   workflow_dispatch:
     inputs:
       full_sweep:
