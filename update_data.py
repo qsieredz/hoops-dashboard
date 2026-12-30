@@ -11,17 +11,17 @@ What it updates:
                       configured rivals, and (on Mondays, first run, or --full)
                       every scheduled opponent of NC State & Charlotte, paced politely
                       at 1.1s/request with automatic ESPN endpoint fallback.
-  3. mcneil.json    — Live Paul McNeil Jr. (NC State) 3-point shooting tracker:
-                      season stats & game log, NCAA D1 & ACC 3-point leaderboards,
-                      NC State single-season & career record books, and auto-detected
-                      Top-10 3-point highlights.
+  3. trackers.json  — Unified 5-storyline tracker payload (2 NCSU + 3 CLT), including
+                      Paul McNeil Jr.'s 3-point shooting tracker, NCAA D1 & ACC
+                      leaderboards, NC State & ACC record books, Preston Edmead's A/TO,
+                      and Charlotte's scoring, team 3P%, and win-streak trackers.
 
 Usage:
-  python3 update_data.py           # Daily mode (ratings + mcneil + core schedules + 3-day scoreboard;
-                                   # runs full opponent schedule sweep automatically on first run or Mondays)
-  python3 update_data.py --full    # Force full-season sweep of all ~55 NCSU/CLT opponents now
-  python3 update_data.py --ratings # Update ratings.json only (fast, ~3 seconds)
-  python3 update_data.py --mcneil  # Update mcneil.json only (fast, ~5 seconds)
+  python3 update_data.py            # Daily mode (ratings + trackers + core schedules + 3-day scoreboard;
+                                    # runs full opponent schedule sweep automatically on first run or Mondays)
+  python3 update_data.py --full     # Force full-season sweep of all ~55 NCSU/CLT opponents now
+  python3 update_data.py --ratings  # Update ratings.json only (fast, ~3 seconds)
+  python3 update_data.py --trackers # Update trackers.json only (all 5 storylines)
 """
 import argparse
 import json
@@ -35,7 +35,6 @@ from html.parser import HTMLParser
 
 RATINGS_FILE = "ratings.json"
 SCHEDULES_FILE = "schedules.json"
-MCNEIL_FILE = "mcneil.json"
 TRACKERS_FILE = "trackers.json"
 ESPN_COMMON_V3 = "https://site.web.api.espn.com/apis/common/v3/sports/basketball/mens-college-basketball"
 
@@ -732,7 +731,7 @@ def update_schedules(force_full: bool = False):
 
 
 # ------------------------------------------------------------------------------
-# Paul McNeil Jr. (NC State) 3-Point Shooting & Record-Book Tracker -> mcneil.json
+# Paul McNeil Jr. (NC State) 3-Point Shooting & Record-Book Tracker (stored in trackers.json)
 # ------------------------------------------------------------------------------
 MCNEIL_PRIOR_SEASONS = [
     {"season": "2024-25", "class": "Fr.", "gp": 24, "fg3m": 16, "fg3a": 45, "fg3_pct": 35.6},
@@ -807,6 +806,71 @@ NCSU_CAREER_3PA_RECORDS = [
 NCSU_CAREER_3PCT_RECORDS = [
     {"player": "Rodney Monroe", "seasons": "1987-91", "val": 43.6},
     {"player": "Scott Wood", "seasons": "2009-13", "val": 41.3},
+]
+
+# Verified ACC Single-Season 3-Point Record Books — Top 50 (Sports-Reference, since 1986-87)
+ACC_SEASON_3PM_RECORDS = [
+    {"player": "J.J. Redick", "school": "Duke", "season": "2005-06", "val": 139},
+    {"player": "Dennis Scott", "school": "Georgia Tech", "season": "1989-90", "val": 137},
+    {"player": "Jay Williams", "school": "Duke", "season": "2000-01", "val": 132},
+    {"player": "Curtis Staples", "school": "Virginia", "season": "1997-98", "val": 130},
+    {"player": "Shane Battier", "school": "Duke", "season": "2000-01", "val": 124},
+    {"player": "J.J. Redick", "school": "Duke", "season": "2004-05", "val": 121},
+    {"player": "Kyle Guy", "school": "Virginia", "season": "2018-19", "val": 120},
+    {"player": "Dennis Scott", "school": "Georgia Tech", "season": "1988-89", "val": 116},
+    {"player": "RJ Davis", "school": "North Carolina", "season": "2023-24", "val": 113},
+    {"player": "Ryan Conwell", "school": "Louisville", "season": "2025-26", "val": 112},
+    {"player": "Andrew White", "school": "Syracuse", "season": "2016-17", "val": 112},
+    {"player": "Trajan Langdon", "school": "Duke", "season": "1998-99", "val": 112},
+    {"player": "Blake Hinson", "school": "Pittsburgh", "season": "2023-24", "val": 110},
+    {"player": "Jon Scheyer", "school": "Duke", "season": "2009-10", "val": 110},
+    {"player": "Tim Pickett", "school": "Florida State", "season": "2003-04", "val": 110},
+    {"player": "Adam Smith", "school": "Georgia Tech", "season": "2015-16", "val": 109},
+    {"player": "Jay Williams", "school": "Duke", "season": "2001-02", "val": 108},
+    {"player": "Reyne Smith", "school": "Louisville", "season": "2024-25", "val": 107},
+    {"player": "Paul McNeil Jr.", "school": "NC State", "season": "2025-26", "val": 105},
+    {"player": "Joseph Girard", "school": "Clemson", "season": "2023-24", "val": 105},
+    {"player": "DJ Horne", "school": "NC State", "season": "2023-24", "val": 105},
+    {"player": "Justin Jackson", "school": "North Carolina", "season": "2016-17", "val": 105},
+    {"player": "Scott Wood", "school": "NC State", "season": "2012-13", "val": 104},
+    {"player": "Rodney Monroe", "school": "NC State", "season": "1990-91", "val": 104},
+    {"player": "Curtis Staples", "school": "Virginia", "season": "1994-95", "val": 103},
+    {"player": "Grayson Allen", "school": "Duke", "season": "2017-18", "val": 102},
+    {"player": "Quinn Cook", "school": "Duke", "season": "2014-15", "val": 102},
+    {"player": "J.J. Redick", "school": "Duke", "season": "2003-04", "val": 102},
+    {"player": "Isaiah Evans", "school": "Duke", "season": "2025-26", "val": 101},
+    {"player": "Isaac McKneely", "school": "Virginia", "season": "2024-25", "val": 101},
+    {"player": "Jack McClinton", "school": "Miami", "season": "2008-09", "val": 101},
+    {"player": "Craig Dawson", "school": "Wake Forest", "season": "2001-02", "val": 100},
+    {"player": "Terrell McIntyre", "school": "Clemson", "season": "1998-99", "val": 99},
+    {"player": "Jon Barry", "school": "Georgia Tech", "season": "1991-92", "val": 99},
+    {"player": "Brady Manek", "school": "North Carolina", "season": "2021-22", "val": 98},
+    {"player": "Jared Wilson-Frame", "school": "Pittsburgh", "season": "2018-19", "val": 98},
+    {"player": "Matt Farrell", "school": "Notre Dame", "season": "2017-18", "val": 98},
+    {"player": "Tony Akins", "school": "Georgia Tech", "season": "2001-02", "val": 98},
+    {"player": "Curtis Staples", "school": "Virginia", "season": "1996-97", "val": 98},
+    {"player": "Dennis Scott", "school": "Georgia Tech", "season": "1987-88", "val": 98},
+    {"player": "Blake Hinson", "school": "Pittsburgh", "season": "2022-23", "val": 97},
+    {"player": "Buddy Boeheim", "school": "Syracuse", "season": "2019-20", "val": 97},
+    {"player": "Gary Trent Jr.", "school": "Duke", "season": "2017-18", "val": 97},
+    {"player": "Justin Gray", "school": "Wake Forest", "season": "2003-04", "val": 97},
+    {"player": "Isaac McKneely", "school": "Louisville", "season": "2025-26", "val": 96},
+    {"player": "Terquavion Smith", "school": "NC State", "season": "2021-22", "val": 96},
+    {"player": "Cameron Johnson", "school": "North Carolina", "season": "2018-19", "val": 96},
+    {"player": "Randolph Childress", "school": "Wake Forest", "season": "1992-93", "val": 96},
+    {"player": "Seth Curry", "school": "Duke", "season": "2012-13", "val": 95},
+    {"player": "Scott Wood", "school": "NC State", "season": "2011-12", "val": 95},
+    {"player": "Justin Gray", "school": "Wake Forest", "season": "2005-06", "val": 95},
+    {"player": "J.J. Redick", "school": "Duke", "season": "2002-03", "val": 95},
+    {"player": "Will Solomon", "school": "Clemson", "season": "2000-01", "val": 95},
+    {"player": "Shammond Williams", "school": "North Carolina", "season": "1996-97", "val": 95},
+]
+
+# Verified ACC Single-Season 3P% Leaders Since 1992-93 (min 2.5 3PM/G & 75% team games)
+ACC_SEASON_3PCT_RECORDS = [
+    {"player": "Cameron Johnson", "school": "North Carolina", "season": "2018-19", "val": 45.7},
+    {"player": "Travis Best", "school": "Georgia Tech", "season": "1992-93", "val": 45.7},
+    {"player": "Jack McClinton", "school": "Miami", "season": "2008-09", "val": 45.3},
 ]
 
 MCNEIL_LEADERBOARD_SPECS = [
@@ -1161,7 +1225,7 @@ def insert_live_record(records, live_entry, top_n: int = 10, dedupe_same_season:
 
 
 def build_mcneil_payload(season: int, athlete_id: str, ncaa_boards: dict, acc_boards: dict, game_log: list):
-    """Assemble the complete mcneil.json structure from live leaderboards + game log."""
+    """Assemble the complete Paul McNeil Jr. tracker structure for trackers.json from live leaderboards + game log."""
     season_label = f"{season - 1}-{str(season)[-2:]}"
 
     # Derive season stats from the best available live row or game log
@@ -1265,10 +1329,26 @@ def build_mcneil_payload(season: int, athlete_id: str, ncaa_boards: dict, acc_bo
             "season_high_val": season_high_game["fg3m"] if season_high_game else None,
             "season_high_detail": f"{season_high_game['fg3m']}-{season_high_game['fg3a']} {season_high_game['opponent']} ({season_high_game['date']})" if season_high_game else None,
         },
+        "acc_season_3pm": insert_live_record(
+            ACC_SEASON_3PM_RECORDS,
+            {"player": "Paul McNeil Jr.", "school": "NC State", "season": season_label, "val": fg3m},
+            top_n=10,
+            dedupe_same_season=True,
+        ),
+        "acc_season_3pct": insert_live_record(
+            ACC_SEASON_3PCT_RECORDS,
+            {"player": "Paul McNeil Jr.", "school": "NC State", "season": season_label, "val": fg3_pct},
+            top_n=5,
+            dedupe_same_season=True,
+        ),
     }
     records["ncsu_season_3pm"]["pace_32g"] = pace_32
     records["ncsu_season_3pm"]["pace_34g"] = pace_34
     records["ncsu_season_3pa"]["pace_32g"] = pace_3pa_32
+    records["acc_season_3pm"]["pace_32g"] = pace_32
+    records["acc_season_3pm"]["pace_34g"] = pace_34
+    records["acc_season_3pm"]["ncaa_record_val"] = 162
+    records["acc_season_3pm"]["ncaa_record_holders"] = "Stephen Curry (2007-08) & Darius McGhee (2022-23)"
 
     # Clean leaderboard output (strip internal mcneil_row)
     ncaa_out = {}
@@ -1402,14 +1482,22 @@ def build_mcneil_payload(season: int, athlete_id: str, ncaa_boards: dict, acc_bo
     }
 
 
-def update_mcneil(season: int):
-    """Fetch live Paul McNeil Jr. 3PT stats, NCAA/ACC leaderboards, and save mcneil.json."""
-    existing_payload = {}
+def load_existing_mcneil_from_trackers():
+    """Load previously saved Paul McNeil Jr. payload from trackers.json as fallback."""
     try:
-        with open(MCNEIL_FILE, "r", encoding="utf-8") as f:
-            existing_payload = json.load(f)
+        with open(TRACKERS_FILE, "r", encoding="utf-8") as f:
+            tr = json.load(f)
+        for item in (tr.get("teams") or {}).get("ncsu") or []:
+            if item.get("id") == "mcneil_3pt" and isinstance(item.get("data"), dict):
+                return item["data"]
     except Exception:
         pass
+    return {}
+
+
+def update_mcneil(season: int):
+    """Fetch live Paul McNeil Jr. 3PT stats, NCAA/ACC leaderboards, and return payload for trackers.json."""
+    existing_payload = load_existing_mcneil_from_trackers()
 
     print("[mcneil] Fetching NCAA D1 & ACC 3-point leaderboards + Paul McNeil Jr. stats...")
     athlete_id = find_mcneil_athlete_id()
@@ -1467,13 +1555,11 @@ def update_mcneil(season: int):
             print(f"[mcneil] WARNING: Gamelog fetch failed: {e}", file=sys.stderr)
 
     if success_count == 0 and not game_log:
-        print("[mcneil] All live fetches failed; keeping existing mcneil.json untouched.")
-        return
+        print("[mcneil] All live fetches failed; keeping existing McNeil data from trackers.json.")
+        return existing_payload or None
 
     payload = build_mcneil_payload(season, athlete_id, ncaa_boards, acc_boards, game_log)
-    with open(MCNEIL_FILE, "w", encoding="utf-8") as f:
-        json.dump(payload, f, indent=2)
-    print(f"[mcneil] Saved {MCNEIL_FILE} ({len(payload['top10_highlights'])} Top-10 3PT highlights)")
+    print(f"[mcneil] Built live McNeil payload ({len(payload['top10_highlights'])} Top-10 3PT highlights)")
     return payload
 
 
@@ -1888,11 +1974,7 @@ def build_clt_win_streak_tracker(season: int):
 def update_trackers(season: int, mcneil_payload=None):
     """Build unified trackers.json containing all 5 team-scoped storylines (2 NCSU + 3 CLT)."""
     if mcneil_payload is None:
-        try:
-            with open(MCNEIL_FILE, "r", encoding="utf-8") as f:
-                mcneil_payload = json.load(f)
-        except Exception:
-            mcneil_payload = update_mcneil(season)
+        mcneil_payload = update_mcneil(season) or load_existing_mcneil_from_trackers()
 
     edmead = build_edmead_tracker(season)
     tillery = build_tillery_tracker(season)
@@ -1930,18 +2012,15 @@ def update_trackers(season: int, mcneil_payload=None):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Update ratings.json, schedules.json, mcneil.json, and trackers.json")
+    parser = argparse.ArgumentParser(description="Update ratings.json, schedules.json, and trackers.json")
     parser.add_argument("--full", action="store_true", help="Force full-season opponent schedule sweep")
     parser.add_argument("--ratings", action="store_true", help="Update ratings.json only")
-    parser.add_argument("--mcneil", action="store_true", help="Update mcneil.json only")
-    parser.add_argument("--trackers", action="store_true", help="Update mcneil.json + trackers.json (all 5 storylines)")
+    parser.add_argument("--trackers", action="store_true", help="Update trackers.json only (all 5 storylines)")
     args = parser.parse_args()
 
     season = current_season_year()
     print(f"=== Hoops Dashboard Updater (Season {season}) ===")
-    if args.mcneil:
-        update_mcneil(season)
-    elif args.trackers:
+    if args.trackers:
         mc = update_mcneil(season)
         update_trackers(season, mcneil_payload=mc)
     elif args.ratings:
