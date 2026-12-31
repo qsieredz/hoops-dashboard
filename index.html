@@ -2472,9 +2472,6 @@
       }
     }
 
-    .masthead-bar {
-      background: var(--paper);
-    }
     .filter-row,
     .compact-metrics-group,
     .toolbar-right-left {
@@ -2503,8 +2500,8 @@
         padding-right: max(12px, env(safe-area-inset-right));
       }
 
-      /* Centered compact masthead (Sync moved to bottom footer on mobile) */
-      .masthead-bar .wrap {
+      /* Centered compact sticky masthead (Sync moved to bottom footer) */
+      .subbar-sticky .wrap {
         padding-top: max(8px, env(safe-area-inset-top)) !important;
       }
       .masthead {
@@ -3034,8 +3031,8 @@
 <body>
   <a href="#mainContent" class="skip-link">Skip to main content</a>
 
-  <!-- MASTHEAD -->
-  <div class="masthead-bar">
+  <!-- STICKY MASTHEAD & EDITION SUB-BAR -->
+  <div class="subbar-sticky">
     <div class="wrap" style="padding-top:12px;padding-bottom:0;">
       <header class="masthead">
         <div class="mast-meta" id="mastLeft">NC State Edition<br/>Vol. 2026–27</div>
@@ -3045,10 +3042,6 @@
         </div>
       </header>
     </div>
-  </div>
-
-  <!-- STICKY EDITION SUB-BAR -->
-  <div class="subbar-sticky">
     <div class="subbar">
       <nav class="sub-nav" id="navTabs" aria-label="Dashboard sections">
         <button class="nav-tab active" data-tab="feed" aria-current="page">Feed</button>
