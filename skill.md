@@ -94,7 +94,7 @@ The inline `<script>` is organized into numbered sections (`0` through `10`). Fo
      5. `Rival` (4)
      6. `Top 25 Upset` / `Top 25 Loss` (5)
    - **Tie-breaker:** Same priority → higher-ranked team (lower NET, then KenPom, then Torvik; home team breaks exact ties).
-   - **Upset Override:** Live/final games where an AP Top 25 team loses/trails or a 45+ rank upset occurs flip perspective and badge to the upset victim.
+   - **Upset / Top 25 Loss (Lowest Priority):** Live/final games where an AP Top 25 team loses/trails or a 45+ rank upset occurs only take focal perspective, underline, and badge when neither team has a higher-priority relationship (`Our Game`, `Past Victory`, `Past Loss`, `Future Opponent`, or `Rival`); `g.upset` remains `true` so the `Top 25 / Upsets` filter still surfaces them.
    - **Both teams still get underlined** in the Matchup column (`careStyleById`).
 4. **NCAA Quadrant Calculation (`computeQuad`)**:
    - Home (`H`): Q1 ≤ 30, Q2 ≤ 75, Q3 ≤ 160, Q4 > 160
