@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>The Tobacco Road Ledger — NC State &amp; Charlotte Hoops</title>
   <link id="dynamicFavicon" rel="icon" type="image/png" href="https://a.espncdn.com/i/teamlogos/ncaa/500/152.png" />
   <link id="dynamicAppleIcon" rel="apple-touch-icon" href="https://a.espncdn.com/i/teamlogos/ncaa/500/152.png" />
@@ -975,6 +975,136 @@
     .rel-upset { background: #FFFBEB; color: #92400E; border: 1px solid #FDE68A; }
     .rel-t25-loss { background: #FEF2F2; color: #991B1B; border: 1px solid #FCA5A5; }
     .rel-tracked { background: var(--ink); color: var(--paper); }
+
+    .rel-multi-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 0;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      vertical-align: middle;
+      text-align: left;
+    }
+    .rel-multi-btn:hover .rel-more-count,
+    .rel-multi-btn[aria-expanded="true"] .rel-more-count {
+      background: var(--ink);
+      color: var(--paper);
+      border-color: var(--ink);
+    }
+    .rel-multi-btn:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+    .rel-more-count {
+      font-family: var(--mono);
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      padding: 2px 5px;
+      background: var(--paper-card);
+      color: var(--ink);
+      border: 1px solid var(--rule-strong);
+      line-height: 1.2;
+      transition: background 0.12s, color 0.12s, border-color 0.12s;
+    }
+
+    .context-popover {
+      position: fixed;
+      z-index: 1100;
+      width: 300px;
+      max-width: calc(100vw - 24px);
+      background: var(--paper-card);
+      border: 1px solid var(--rule-strong);
+      border-top: 2px solid var(--ink);
+      box-shadow: 0 10px 28px rgba(17, 17, 17, 0.16);
+      display: none;
+    }
+    .context-popover.open { display: block; }
+    .context-popover-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 12px 8px;
+      border-bottom: 1px solid var(--rule);
+      background: var(--paper-tint);
+    }
+    .context-popover-title {
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--ink);
+    }
+    .context-popover-sub {
+      font-family: var(--sans);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      margin-top: 2px;
+    }
+    .context-popover-close {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--ink-secondary);
+      font-size: 16px;
+      line-height: 1;
+      padding: 1px 5px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .context-popover-close:hover {
+      color: var(--ink);
+      border-color: var(--rule-strong);
+      background: var(--paper-card);
+    }
+    .context-popover-list {
+      padding: 6px 12px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .context-popover-item {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 4px;
+      padding-top: 8px;
+      border-top: 1px solid var(--rule);
+    }
+    .context-popover-item:first-child {
+      padding-top: 4px;
+      border-top: none;
+    }
+    .context-popover-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      width: 100%;
+      flex-wrap: wrap;
+    }
+    .context-popover-desc {
+      font-family: var(--sans);
+      font-size: 11.5px;
+      color: var(--ink-secondary);
+    }
+    .context-popover-link {
+      background: transparent;
+      border: none;
+      padding: 0;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--accent);
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+    .context-popover-link:hover { color: var(--ink); }
 
     .wl-pill {
       display: inline-flex;
@@ -2342,26 +2472,583 @@
       }
     }
 
+    .masthead-bar {
+      background: var(--paper);
+    }
+    .filter-row,
+    .compact-metrics-group,
+    .toolbar-right-left {
+      display: contents;
+    }
+    .clear-btn-mobile {
+      display: none;
+    }
+    .footer-sync-wrap {
+      display: flex;
+      flex: 0 0 100%;
+      width: 100%;
+      justify-content: flex-start;
+      margin-bottom: 4px;
+    }
+
+    /* ================= IPHONE 15 & MOBILE OPTIMIZATION (<= 640px, 393px TARGET) ================= */
+    @media (max-width: 640px) {
+      html, body {
+        overflow-x: clip;
+        -webkit-text-size-adjust: 100%;
+      }
+
+      .wrap {
+        padding-left: max(12px, env(safe-area-inset-left));
+        padding-right: max(12px, env(safe-area-inset-right));
+      }
+
+      /* Centered compact masthead (Sync moved to bottom footer on mobile) */
+      .masthead-bar .wrap {
+        padding-top: max(8px, env(safe-area-inset-top)) !important;
+      }
+      .masthead {
+        grid-template-columns: 1fr;
+        justify-items: center;
+        align-items: center;
+        text-align: center;
+        padding: 8px 0 7px;
+        gap: 0;
+        border-top-width: 2px;
+      }
+      .mast-meta,
+      .mast-right,
+      #mastRatingsMeta {
+        display: none;
+      }
+      .mast-title {
+        font-size: 20px;
+        line-height: 1.08;
+        text-align: center;
+        letter-spacing: 0.01em;
+      }
+      .sync-btn {
+        padding: 4px 10px;
+        font-size: 10px;
+        min-height: 28px;
+      }
+
+      /* Slim pinned nav (all 5 tabs visible, zero cut-off) + full-width 2-col NCSU/CLT switcher */
+      .subbar-sticky {
+        padding-top: 0;
+      }
+      .subbar {
+        padding: 6px max(12px, env(safe-area-inset-left)) 8px max(12px, env(safe-area-inset-right));
+        flex-direction: column;
+        align-items: stretch;
+        gap: 7px;
+      }
+      .sub-nav {
+        justify-content: space-between;
+        gap: 4px;
+        padding-bottom: 1px;
+        overflow-x: visible;
+      }
+      .nav-tab {
+        font-size: 9.5px;
+        padding: 6px 2px;
+        min-height: 34px;
+        letter-spacing: 0.02em;
+      }
+      .program-strip {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 6px;
+        width: 100%;
+      }
+      .prog-btn {
+        justify-content: center;
+        padding: 6px 8px;
+        min-height: 34px;
+        font-size: 10.5px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      /* NCAA Wire Ticker */
+      .wire-wrap {
+        margin-bottom: 14px;
+      }
+      .wire-inner {
+        -webkit-overflow-scrolling: touch;
+        scroll-snap-type: x proximity;
+      }
+      .wire-label {
+        min-width: 48px;
+        padding: 6px 7px;
+        font-size: 9px;
+        letter-spacing: 0.05em;
+      }
+      .ticker-card {
+        flex: 0 0 148px;
+        padding: 6px 9px;
+        scroll-snap-align: start;
+      }
+      .ticker-row {
+        font-size: 11.5px;
+      }
+
+      /* Hero / Primary Resume Briefing */
+      .lead-grid {
+        gap: 16px;
+        margin-bottom: 18px;
+      }
+      .team-hero-head {
+        gap: 8px;
+        margin-bottom: 12px;
+        flex-wrap: wrap;
+      }
+      .team-hero-head h1 {
+        font-size: 22px;
+      }
+      .team-logo-lg {
+        width: 30px;
+        height: 30px;
+      }
+      .hero-rec {
+        font-size: 14px;
+        padding: 2px 8px;
+      }
+      .rank-ledger {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+        padding: 10px 0;
+        margin-bottom: 14px;
+      }
+      .rank-cell {
+        padding: 0 4px;
+        border-left: none;
+      }
+      .rank-val {
+        font-size: 20px;
+      }
+      .rank-label {
+        font-size: 9.5px;
+      }
+      .quad-list {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+      }
+      .quad-card {
+        padding: 8px 9px;
+      }
+      .quad-game-row {
+        font-size: 11px;
+        padding: 4px 0;
+      }
+      .form-strip {
+        justify-content: center;
+        text-align: center;
+        gap: 6px 10px;
+        padding: 8px 0;
+      }
+      .form-label {
+        width: 100%;
+        text-align: center;
+      }
+      .marquee-header-row {
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      .next-card {
+        padding: 12px;
+      }
+      .next-matchup {
+        font-size: 17px;
+      }
+      .secondary-digest {
+        padding: 12px;
+      }
+      .compact-banner {
+        padding: 10px 12px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+      }
+      .compact-banner h1 {
+        font-size: 20px;
+      }
+      .compact-metrics {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 6px;
+        width: 100%;
+        font-size: 11px;
+      }
+      .compact-metrics-sep {
+        display: none;
+      }
+      .compact-metrics-group {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 6px;
+        width: 100%;
+        flex-wrap: nowrap;
+        white-space: nowrap;
+      }
+
+      /* Section Heads & Filter Toolbars */
+      .section-head {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+        margin-bottom: 8px;
+      }
+      .section-head h2 {
+        font-size: 18px;
+      }
+      .ics-btn {
+        display: none;
+      }
+      .toolbar {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+        padding: 8px 0 10px;
+      }
+      .filter-group {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        gap: 6px;
+        padding: 2px 0 4px;
+        width: 100%;
+      }
+      .filter-group::-webkit-scrollbar {
+        display: none;
+      }
+      .feed-filter-group {
+        flex-direction: column;
+        align-items: stretch;
+        overflow-x: visible;
+        gap: 6px;
+        padding: 2px 0;
+      }
+      .feed-filter-group .filter-sep {
+        display: none;
+      }
+      .feed-filter-group .filter-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 5px;
+        width: 100%;
+      }
+      .feed-filter-group .filter-row-1 .filter-btn,
+      .feed-filter-group .filter-row-3 .quad-chip-btn {
+        flex: 1 1 0;
+        text-align: center;
+      }
+      .feed-filter-group .filter-row-2 .filter-btn {
+        padding: 5px 7px;
+        font-size: 10px;
+      }
+      .filter-btn,
+      .quad-chip-btn {
+        flex-shrink: 0;
+        white-space: nowrap;
+        border: 1px solid var(--rule);
+        background: var(--paper-card);
+        padding: 6px 10px;
+        min-height: 34px;
+        font-size: 11px;
+      }
+      .filter-btn.active,
+      .quad-chip-btn.active {
+        background: var(--ink);
+        color: var(--paper);
+        border-color: var(--ink);
+      }
+      .filter-sep {
+        flex-shrink: 0;
+        height: 22px;
+        margin: 0 2px;
+      }
+      .clear-btn {
+        flex-shrink: 0;
+        min-height: 34px;
+        padding: 6px 8px;
+      }
+      .clear-btn-desktop {
+        display: none;
+      }
+      .clear-btn-mobile {
+        display: inline-flex;
+        align-items: center;
+      }
+      .toolbar-right {
+        width: 100%;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
+      }
+      .toolbar-right-left {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .view-btn {
+        padding: 6px 10px;
+        min-height: 34px;
+      }
+      .threshold-control select,
+      .conf-select {
+        font-size: 16px;
+        padding: 4px 8px;
+        min-height: 34px;
+      }
+
+      /* Zero-Horizontal-Scroll Mobile Match Cards for Feed & Schedule */
+      .panel {
+        -webkit-overflow-scrolling: touch;
+      }
+      table.data-table.mobile-cards {
+        display: block;
+        width: 100%;
+      }
+      table.data-table.mobile-cards thead {
+        display: none;
+      }
+      table.data-table.mobile-cards tbody {
+        display: block;
+        width: 100%;
+      }
+      table.data-table.mobile-cards tbody tr.section-divider-row {
+        display: block;
+        width: 100%;
+      }
+      table.data-table.mobile-cards tbody tr.section-divider-row td {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        width: 100%;
+        padding: 8px 12px;
+      }
+      table.data-table.mobile-cards tbody tr:not(.section-divider-row) {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        column-gap: 8px;
+        row-gap: 6px;
+        padding: 11px 12px;
+      }
+      table.data-table.mobile-cards tbody tr:not(.section-divider-row) td {
+        padding: 0;
+        border: none;
+        width: auto;
+        text-align: left;
+      }
+      table.data-table.mobile-cards tbody tr:not(.section-divider-row) td[colspan] {
+        width: 100%;
+        text-align: center;
+        padding: 20px 12px;
+      }
+
+      /* Feed Table -> Mobile Card Layout (1:Date, 2:Score, 3:Matchup, 4:Site, 5:TV, 6:Quad, 7:NET, 8:KP, 9:TVK, 10:Context, 11:Cal) */
+      table.feed-table tbody tr:not(.section-divider-row) td:nth-child(1) { order: 1; font-size: 11px !important; }
+      table.feed-table tbody tr:not(.section-divider-row) td:nth-child(2) { order: 2; font-size: 12px; }
+      table.feed-table tbody tr:not(.section-divider-row) td:nth-child(6) { order: 3; margin-left: auto; }
+      table.feed-table tbody tr:not(.section-divider-row) td:nth-child(3) {
+        order: 4;
+        flex: 0 0 100%;
+        width: 100%;
+        font-size: 13.5px;
+        padding: 2px 0;
+      }
+      table.feed-table tbody tr:not(.section-divider-row) td:nth-child(10) { order: 5; }
+      table.feed-table tbody tr:not(.section-divider-row) td:nth-child(4) {
+        order: 6;
+        margin-left: auto;
+        font-size: 10.5px !important;
+      }
+      table.feed-table tbody tr:not(.section-divider-row) td:nth-child(7) {
+        order: 7;
+        font-family: var(--mono);
+        font-size: 10.5px;
+        color: var(--ink-secondary);
+      }
+      table.feed-table tbody tr:not(.section-divider-row) td:nth-child(7)::before {
+        content: "NET ";
+        color: var(--ink-muted);
+      }
+      table.feed-table tbody tr:not(.section-divider-row) td:nth-child(5) {
+        order: 8;
+        font-size: 10.5px;
+      }
+      table.feed-table tbody tr:not(.section-divider-row) td:nth-child(8),
+      table.feed-table tbody tr:not(.section-divider-row) td:nth-child(9),
+      table.feed-table tbody tr:not(.section-divider-row) td:nth-child(11) {
+        display: none;
+      }
+
+      /* Schedule Table -> Mobile Card Layout (1:Date, 2:Opp, 3:Site, 4:Score, 5:Quad, 6:NET, 7:KP, 8:TVK, 9:TV, 10:Cal) */
+      table.sched-table tbody tr:not(.section-divider-row) td:nth-child(1) { order: 1; font-size: 11px !important; }
+      table.sched-table tbody tr:not(.section-divider-row) td:nth-child(4) { order: 2; font-size: 12px; }
+      table.sched-table tbody tr:not(.section-divider-row) td:nth-child(5) { order: 3; margin-left: auto; }
+      table.sched-table tbody tr:not(.section-divider-row) td:nth-child(2) {
+        order: 4;
+        flex: 0 0 100%;
+        width: 100%;
+        font-size: 14px;
+        padding: 2px 0;
+      }
+      table.sched-table tbody tr:not(.section-divider-row) td:nth-child(3) { order: 5; font-size: 10.5px !important; }
+      table.sched-table tbody tr:not(.section-divider-row) td:nth-child(6) {
+        order: 6;
+        font-family: var(--mono);
+        font-size: 10.5px;
+        color: var(--ink-secondary);
+      }
+      table.sched-table tbody tr:not(.section-divider-row) td:nth-child(6)::before {
+        content: "NET ";
+        color: var(--ink-muted);
+      }
+      table.sched-table tbody tr:not(.section-divider-row) td:nth-child(9) { order: 7; font-size: 10.5px; }
+      table.sched-table tbody tr:not(.section-divider-row) td:nth-child(10) { order: 8; margin-left: auto; }
+      table.sched-table tbody tr:not(.section-divider-row) td:nth-child(7),
+      table.sched-table tbody tr:not(.section-divider-row) td:nth-child(8) {
+        display: none;
+      }
+
+      .matchup-cell {
+        flex-wrap: wrap;
+        gap: 4px 5px;
+        line-height: 1.35;
+      }
+      .rel-multi-btn {
+        min-height: 30px;
+      }
+      .rel-tag {
+        font-size: 10px;
+        padding: 3px 6px;
+      }
+
+      /* Compact Standings, Top 25 & Storylines tables */
+      table.data-table:not(.mobile-cards) thead th,
+      table.data-table:not(.mobile-cards) tbody td {
+        padding: 7px 6px;
+        font-size: 11.5px;
+      }
+      .wsj-almanac {
+        padding: 12px;
+      }
+      .wsj-headline {
+        font-size: 19px;
+      }
+      .wsj-kpi-val {
+        font-size: 20px;
+      }
+      .wsj-table-wrap {
+        -webkit-overflow-scrolling: touch;
+      }
+      .acc3pm-svg-stage svg text {
+        font-size: 13.5px !important;
+      }
+      .acc3pm-svg-stage svg text[font-size="8.5"],
+      .acc3pm-svg-stage svg text[font-size="9"],
+      .acc3pm-svg-stage svg text[font-size="9.5"] {
+        font-size: 12px !important;
+      }
+      .wsj-svg-wrap svg text {
+        font-size: 13px !important;
+      }
+      .wsj-svg-wrap svg text[font-size="8"],
+      .wsj-svg-wrap svg text[font-size="8.5"] {
+        font-size: 11.5px !important;
+      }
+      .acc3pm-dot-mark,
+      .acc3pm-dots-only {
+        display: none !important;
+      }
+
+      /* Bottom-sheet Game Modal & Touch-Friendly Context Popover */
+      .modal-backdrop {
+        align-items: flex-end;
+        padding: 0;
+      }
+      .modal-box {
+        width: 100%;
+        max-width: 100%;
+        max-height: 92dvh;
+        border-radius: 12px 12px 0 0;
+        border-left: none;
+        border-right: none;
+        border-bottom: none;
+      }
+      .modal-header {
+        padding: 12px 14px;
+      }
+      .modal-close {
+        min-width: 38px;
+        min-height: 38px;
+        font-size: 24px;
+      }
+      .modal-body {
+        padding: 14px 12px calc(18px + env(safe-area-inset-bottom));
+      }
+      .modal-score-big {
+        font-size: 22px;
+      }
+      .modal-team-name {
+        font-size: 14px;
+      }
+      .context-popover {
+        width: calc(100vw - 24px);
+        max-width: 369px;
+      }
+      .context-popover-close {
+        min-width: 34px;
+        min-height: 34px;
+        font-size: 20px;
+      }
+      .context-popover-link {
+        min-height: 30px;
+        display: inline-flex;
+        align-items: center;
+      }
+
+      footer {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+        padding-bottom: calc(18px + env(safe-area-inset-bottom));
+        font-size: 10.5px;
+      }
+      .footer-sync-wrap {
+        display: flex;
+        width: 100%;
+        justify-content: flex-start;
+        margin-bottom: 2px;
+      }
+    }
+
   </style>
 </head>
 <body>
   <a href="#mainContent" class="skip-link">Skip to main content</a>
 
-  <!-- STICKY MASTHEAD & EDITION SUB-BAR -->
-  <div class="subbar-sticky">
+  <!-- MASTHEAD -->
+  <div class="masthead-bar">
     <div class="wrap" style="padding-top:12px;padding-bottom:0;">
       <header class="masthead">
         <div class="mast-meta" id="mastLeft">NC State Edition<br/>Vol. 2026–27</div>
         <div class="mast-title">The Tobacco Road Ledger</div>
         <div class="mast-right">
-          <button class="sync-btn" id="syncEspnBtn" title="Refresh live ESPN scores, standings, Top 25, ratings.json &amp; schedules.json">
-            <span class="sync-dot syncing" id="syncDot"></span>
-            <span id="syncText">Loading...</span>
-          </button>
           <span id="mastRatingsMeta">D1 Ratings</span>
         </div>
       </header>
     </div>
+  </div>
+
+  <!-- STICKY EDITION SUB-BAR -->
+  <div class="subbar-sticky">
     <div class="subbar">
       <nav class="sub-nav" id="navTabs" aria-label="Dashboard sections">
         <button class="nav-tab active" data-tab="feed" aria-current="page">Feed</button>
@@ -2400,6 +3087,12 @@
     </div>
 
     <footer class="footer">
+      <div class="footer-sync-wrap">
+        <button class="sync-btn" id="syncEspnBtn" title="Refresh live ESPN scores, standings, Top 25, ratings.json &amp; schedules.json">
+          <span class="sync-dot syncing" id="syncDot"></span>
+          <span id="syncText">Loading...</span>
+        </button>
+      </div>
       <span id="dataSourceNote">Initializing live sync...</span>
       <span>Order: Today (Live → Tip → Final) → Upcoming → Recent Results · Auto-refreshes every 60s when live.</span>
     </footer>
@@ -2415,6 +3108,9 @@
       <div class="modal-body" id="modalBody"></div>
     </div>
   </div>
+
+  <!-- MULTI-CONTEXT POPOVER -->
+  <div class="context-popover" id="contextPopover" role="dialog" aria-label="Game contexts"></div>
 
 <script>
 
@@ -2604,6 +3300,8 @@ function initAcc3pmModalChart(mcneilData) {
       id: 'curry08',
       name: "Stephen Curry '07–08",
       short: "Curry '08 (NCAA #1)",
+      lineLabel: "Curry '08",
+      labelDx: 7, labelDy: 3, labelAnchor: 'start',
       meta: 'Davidson · 162 (36G)',
       color: '#D97706',
       strokeWidth: 2.3,
@@ -2616,6 +3314,8 @@ function initAcc3pmModalChart(mcneilData) {
       id: 'redick06',
       name: "J.J. Redick '05–06",
       short: "Redick '06 (ACC #1)",
+      lineLabel: "Redick '06",
+      labelDx: 7, labelDy: 3, labelAnchor: 'start',
       meta: 'Duke · 139 (36G)',
       color: '#1D4ED8',
       strokeWidth: 2.2,
@@ -2628,6 +3328,8 @@ function initAcc3pmModalChart(mcneilData) {
       id: 'mcneil26',
       name: "Paul McNeil Jr. '25–26",
       short: "McNeil '25–26 (NCSU)",
+      lineLabel: "McNeil '26",
+      labelDx: 7, labelDy: -5, labelAnchor: 'start',
       meta: 'NC State · 105 (34G)',
       color: '#0F766E',
       strokeWidth: 1.9,
@@ -2640,6 +3342,8 @@ function initAcc3pmModalChart(mcneilData) {
       id: 'horne24',
       name: "DJ Horne '23–24",
       short: "Horne '23–24 (NCSU)",
+      lineLabel: "Horne '24",
+      labelDx: 4, labelDy: 14, labelAnchor: 'end',
       meta: 'NC State · 105 (40G)',
       color: '#57534E',
       strokeWidth: 1.8,
@@ -2651,10 +3355,10 @@ function initAcc3pmModalChart(mcneilData) {
   ];
 
   var DOT_BENCHMARKS = [
-    { id: 'scott90', name: "Dennis Scott '89–90", short: 'Scott 137', meta: 'GT · 137 (35G)', color: '#854D0E', gp: 35, total: 137, dx: -7, dy: -8, anchor: 'end' },
-    { id: 'williams01', name: "Jay Williams '00–01", short: 'Williams 132', meta: 'Duke · 132 (39G)', color: '#7E22CE', gp: 39, total: 132, dx: -7, dy: -6, anchor: 'end' },
-    { id: 'staples98', name: "Curtis Staples '97–98", short: 'Staples 130', meta: 'UVA · 130 (30G)', color: '#0369A1', gp: 30, total: 130, dx: -7, dy: -7, anchor: 'end' },
-    { id: 'battier01', name: "Shane Battier '00–01", short: 'Battier 124', meta: 'Duke · 124 (39G)', color: '#6D28D9', gp: 39, total: 124, dx: -7, dy: 12, anchor: 'end' }
+    { id: 'scott90', name: "Dennis Scott '89–90", short: 'Scott 137', meta: 'GT · 137 (35G)', color: '#854D0E', gp: 35, total: 137, dx: 7, dy: 11, anchor: 'start' },
+    { id: 'williams01', name: "Jay Williams '00–01", short: 'Williams 132', meta: 'Duke · 132 (39G)', color: '#7E22CE', gp: 39, total: 132, dx: -7, dy: 3, anchor: 'end' },
+    { id: 'staples98', name: "Curtis Staples '97–98", short: 'Staples 130', meta: 'UVA · 130 (30G)', color: '#0369A1', gp: 30, total: 130, dx: 7, dy: 3, anchor: 'start' },
+    { id: 'battier01', name: "Shane Battier '00–01", short: 'Battier 124', meta: 'Duke · 124 (39G)', color: '#6D28D9', gp: 39, total: 124, dx: -7, dy: 3, anchor: 'end' }
   ];
 
   var chartState = {
@@ -2666,7 +3370,12 @@ function initAcc3pmModalChart(mcneilData) {
       mcneil26: false,
       horne24: false
     },
-    pinnedDotId: null,
+    selectedDots: {
+      scott90: false,
+      williams01: false,
+      staples98: false,
+      battier01: false
+    },
     hoverId: null
   };
 
@@ -2678,7 +3387,7 @@ function initAcc3pmModalChart(mcneilData) {
   }
 
   var W = 510, H = 328;
-  var padL = 44, padR = 20, padT = 20, padB = 38;
+  var padL = 44, padR = 24, padT = 20, padB = 38;
   var plotW = W - padL - padR;
   var plotH = H - padT - padB;
   var maxG = Math.max(41, mcGp + 1);
@@ -2716,7 +3425,6 @@ function initAcc3pmModalChart(mcneilData) {
 
   function renderChart() {
     var hoverId = chartState.hoverId;
-    var pinnedDotId = chartState.pinnedDotId;
     var topNeeded = Math.max(162, mcTotal, (chartState.showPace && mcGp > 0 && mcGp < 36) ? pace36 : 0);
     maxY = Math.max(175, Math.ceil((topNeeded + 10) / 25) * 25);
     var html = [];
@@ -2749,6 +3457,8 @@ function initAcc3pmModalChart(mcneilData) {
     html.push('<line x1="' + padL + '" y1="' + y162 + '" x2="' + (W - padR) + '" y2="' + y162 + '" stroke="#D97706" stroke-width="1" stroke-dasharray="3,3" opacity="0.55"/>');
     html.push('<text x="' + (padL + 5) + '" y="' + (Number(y162) - 4).toFixed(1) + '" font-size="8.5" font-weight="700" fill="#B45309">NCAA D1 Record · 162 (Curry \'08 / McGhee \'23)</text>');
 
+    var endLabels = [];
+
     LINE_SERIES.slice().reverse().forEach(function(s) {
       if (s.points.length < 2) return;
       var active = isLineActive(s.id);
@@ -2757,32 +3467,54 @@ function initAcc3pmModalChart(mcneilData) {
       if (hoverId) {
         if (hoverId === s.id) { opacity = 1; sw = s.strokeWidth + 0.9; }
         else { opacity = active ? 0.2 : 0.08; }
-      } else if (pinnedDotId) {
-        opacity = active ? 0.24 : 0.08;
       } else {
         opacity = active ? 1 : 0.12;
       }
       html.push('<path d="' + buildPathD(s.points) + '" fill="none" stroke="' + s.color + '" stroke-width="' + sw.toFixed(1) + '" stroke-linecap="round" stroke-linejoin="round" opacity="' + opacity + '"/>');
       var lastPt = s.points[s.points.length - 1];
-      html.push('<circle cx="' + xScale(lastPt.g).toFixed(1) + '" cy="' + yScale(lastPt.v).toFixed(1) + '" r="' + (s.isLive ? '4.5' : '3.2') + '" fill="' + s.color + '" stroke="#FAF8F4" stroke-width="1.3" opacity="' + opacity + '"/>');
+      var lx = xScale(lastPt.g);
+      var ly = yScale(lastPt.v);
+      html.push('<circle cx="' + lx.toFixed(1) + '" cy="' + ly.toFixed(1) + '" r="' + (s.isLive ? '4.5' : '3.2') + '" fill="' + s.color + '" stroke="#FAF8F4" stroke-width="1.3" opacity="' + opacity + '"/>');
+      if (!s.isLive && s.lineLabel && (chartState.selectedLines[s.id] || hoverId === s.id)) {
+        endLabels.push({
+          cls: '',
+          x: lx + (s.labelDx ?? 7),
+          y: ly + (s.labelDy ?? 3),
+          anchor: s.labelAnchor || 'start',
+          text: s.lineLabel,
+          color: s.color,
+          opacity: opacity,
+          fontSize: 9
+        });
+      }
     });
 
     DOT_BENCHMARKS.forEach(function(d) {
+      var isSelected = Boolean(chartState.selectedDots[d.id]);
+      var isHovered = hoverId === d.id;
+      if (!isSelected && !isHovered) return;
       var opacity = 1;
       var r = 3.8;
       if (hoverId) {
-        opacity = (hoverId === d.id) ? 1 : 0.16;
-        if (hoverId === d.id) r = 5.2;
-      } else if (pinnedDotId) {
-        opacity = (pinnedDotId === d.id) ? 1 : 0.16;
-        if (pinnedDotId === d.id) r = 5.2;
+        opacity = isHovered ? 1 : 0.25;
+        if (isHovered) r = 5.2;
       }
       var cx = xScale(d.gp);
       var cy = yScale(d.total);
-      html.push('<g opacity="' + opacity + '"><circle cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="' + r + '" fill="' + d.color + '" stroke="#FAF8F4" stroke-width="1.4"/><text x="' + (cx + d.dx).toFixed(1) + '" y="' + (cy + d.dy).toFixed(1) + '" text-anchor="' + d.anchor + '" font-size="8.5" font-weight="700" fill="' + d.color + '">' + d.short + '</text></g>');
+      html.push('<circle class="acc3pm-dot-mark" cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="' + r + '" fill="' + d.color + '" stroke="#FAF8F4" stroke-width="1.4" opacity="' + opacity + '"/>');
+      endLabels.push({
+        cls: 'acc3pm-dot-mark',
+        x: cx + (d.dx ?? 7),
+        y: cy + (d.dy ?? 3),
+        anchor: d.anchor || 'start',
+        text: d.short,
+        color: d.color,
+        opacity: opacity,
+        fontSize: 8.5
+      });
     });
 
-    var mcVisible = hoverId ? (hoverId === 'mcneil27') : (!pinnedDotId && isLineActive('mcneil27'));
+    var mcVisible = hoverId ? (hoverId === 'mcneil27') : isLineActive('mcneil27');
 
     if (chartState.showPace && mcGp > 0 && mcGp < 36) {
       var paceOpacity = mcVisible ? 0.85 : 0.12;
@@ -2807,6 +3539,20 @@ function initAcc3pmModalChart(mcneilData) {
       html.push('<g opacity="' + mcOpacity + '"><rect x="' + boxX.toFixed(1) + '" y="' + boxY.toFixed(1) + '" width="' + boxW + '" height="19" rx="2" fill="#B91C1C"/><text x="' + (boxX + boxW / 2).toFixed(1) + '" y="' + (boxY + 12.5).toFixed(1) + '" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFFFFF">McNeil · ' + mcTotal + ' (' + mcGp + 'G)</text></g>');
     }
 
+    // Render all endpoint name labels strictly above lines & circles, nudging any vertical overlaps
+    endLabels.sort(function(a, b) { return a.y - b.y; });
+    for (var li = 1; li < endLabels.length; li++) {
+      for (var lj = 0; lj < li; lj++) {
+        if (Math.abs(endLabels[li].x - endLabels[lj].x) < 58 && Math.abs(endLabels[li].y - endLabels[lj].y) < 11) {
+          endLabels[li].y = endLabels[lj].y + 11;
+        }
+      }
+    }
+    endLabels.forEach(function(lb) {
+      var clsAttr = lb.cls ? (' class="' + lb.cls + '"') : '';
+      html.push('<text' + clsAttr + ' x="' + lb.x.toFixed(1) + '" y="' + lb.y.toFixed(1) + '" text-anchor="' + lb.anchor + '" font-size="' + lb.fontSize + '" font-weight="700" fill="' + lb.color + '" paint-order="stroke" stroke="#FAF8F4" stroke-width="3.5" stroke-linejoin="round" opacity="' + lb.opacity + '">' + lb.text + '</text>');
+    });
+
     html.push('<g id="acc3pmHoverGuide" style="display:none;"><line id="acc3pmHoverLine" x1="0" y1="' + padT + '" x2="0" y2="' + (padT + plotH) + '" stroke="#141413" stroke-width="1" stroke-dasharray="2,2" opacity="0.55"/></g>');
     html.push('<rect id="acc3pmHitArea" x="' + padL + '" y="' + padT + '" width="' + plotW + '" height="' + plotH + '" fill="transparent" style="cursor:crosshair;"/>');
 
@@ -2825,11 +3571,12 @@ function initAcc3pmModalChart(mcneilData) {
         '</button>';
       }).join('');
 
-    var dotsHtml = '<div class="acc3pm-legend-heading sub">ACC Top 5 Finishes</div>' +
+    var dotsHtml = '<div class="acc3pm-legend-heading sub acc3pm-dots-only">ACC Top 5 Finishes</div>' +
       DOT_BENCHMARKS.map(function(d) {
-        return '<button type="button" class="acc3pm-legend-btn" data-kind="dot" data-id="' + d.id + '" aria-pressed="false">' +
+        return '<button type="button" class="acc3pm-legend-btn acc3pm-dots-only" data-kind="dot" data-id="' + d.id + '" style="--btn-accent:' + d.color + '" aria-pressed="false">' +
           '<span class="acc3pm-legend-swatch-dot" style="color:' + d.color + '" aria-hidden="true"></span>' +
           '<span class="acc3pm-legend-text"><span class="acc3pm-legend-player">' + d.name + '</span><span class="acc3pm-legend-meta">' + d.meta + '</span></span>' +
+          '<span class="acc3pm-legend-check" aria-hidden="true"></span>' +
         '</button>';
       }).join('');
 
@@ -2842,9 +3589,8 @@ function initAcc3pmModalChart(mcneilData) {
       btn.addEventListener('click', function() {
         if (kind === 'line') {
           chartState.selectedLines[id] = !chartState.selectedLines[id];
-          chartState.pinnedDotId = null;
         } else {
-          chartState.pinnedDotId = (chartState.pinnedDotId === id) ? null : id;
+          chartState.selectedDots[id] = !chartState.selectedDots[id];
         }
         renderChart();
       });
@@ -2853,7 +3599,6 @@ function initAcc3pmModalChart(mcneilData) {
 
   function updateLegendStates() {
     var hoverId = chartState.hoverId;
-    var pinnedDotId = chartState.pinnedDotId;
     var hasSel = hasAnyLineSelected();
     legendEl.querySelectorAll('.acc3pm-legend-btn').forEach(function(btn) {
       var id = btn.getAttribute('data-id');
@@ -2864,13 +3609,15 @@ function initAcc3pmModalChart(mcneilData) {
         btn.setAttribute('aria-pressed', isSel ? 'true' : 'false');
         var chk = btn.querySelector('.acc3pm-legend-check');
         if (chk) chk.textContent = isSel ? '✓' : '';
-        var isDim = hoverId ? (hoverId !== id) : (pinnedDotId ? true : (hasSel && !isSel));
+        var isDim = hoverId ? (hoverId !== id) : (hasSel && !isSel);
         btn.classList.toggle('dim', isDim);
       } else {
-        var isPinned = pinnedDotId === id;
-        btn.classList.toggle('active', isPinned);
-        btn.setAttribute('aria-pressed', isPinned ? 'true' : 'false');
-        var isDotDim = hoverId ? (hoverId !== id) : (pinnedDotId ? !isPinned : false);
+        var isDotSel = Boolean(chartState.selectedDots[id]);
+        btn.classList.toggle('selected', isDotSel);
+        btn.setAttribute('aria-pressed', isDotSel ? 'true' : 'false');
+        var dotChk = btn.querySelector('.acc3pm-legend-check');
+        if (dotChk) dotChk.textContent = isDotSel ? '✓' : '';
+        var isDotDim = hoverId ? (hoverId !== id) : !isDotSel;
         btn.classList.toggle('dim', isDotDim);
       }
     });
@@ -2905,11 +3652,13 @@ function initAcc3pmModalChart(mcneilData) {
         }
       });
 
-      DOT_BENCHMARKS.forEach(function(d) {
-        if (d.gp === gameNum) {
-          rows.push({ name: d.name + ' (Final)', color: d.color, val: String(d.total), numVal: d.total, hl: false });
-        }
-      });
+      if (!window.matchMedia('(max-width: 640px)').matches) {
+        DOT_BENCHMARKS.forEach(function(d) {
+          if (chartState.selectedDots[d.id] && d.gp === gameNum) {
+            rows.push({ name: d.name + ' (Final)', color: d.color, val: String(d.total), numVal: d.total, hl: false });
+          }
+        });
+      }
 
       rows.sort(function(a, b) { return b.numVal - a.numVal; });
       tipEl.innerHTML = '<div class="acc3pm-tt-head">Through Game ' + gameNum + '</div>' +
@@ -3372,7 +4121,6 @@ function renderWsjMcneil(s, accentHex) {
         '<div class="acc3pm-legend" id="acc3pmChartLegend" role="group" aria-label="Toggle or highlight shooter trajectories"></div>' +
       '</div>' +
       '<div class="acc3pm-chart-footer">' +
-        '<span>Solid lines = verified game-by-game logs · Dots = pre-2004 ACC Top 5 finishes</span>' +
         '<span>Source: Sports-Reference &amp; ESPN</span>' +
       '</div>' +
     '</div>';
@@ -3764,7 +4512,9 @@ const state = {
   activeTeam: 'NCSU',
   activeTab: 'feed',
   filter: 'all',           // 'all' | 'today' | 'live' | 'beaten' | 'future' | 'rivals' | 'upsets'
+  confOnly: false,         // filter Feed to active team's conference matchups
   quadFilter: [],          // [] or subset of [1, 2, 3, 4]
+  schedConfOnly: false,    // filter Schedule to active team's conference matchups
   schedQuadFilter: [],     // [] or subset of [1, 2, 3, 4] for Schedule tab
   expandAllQuads: false,   // expands/collapses all 4 quad cards together
   showKey: false,
@@ -4048,6 +4798,21 @@ function buildGoogleCalendarUrl(g) {
   return `https://calendar.google.com/calendar/render?${params.toString()}`;
 }
 
+function getConfTeamIds(confCode) {
+  const rows = state.standings[confCode] || [];
+  return new Set(rows.map(r => String(r.espnId)).filter(Boolean));
+}
+
+function isConfGame(g, teamCode) {
+  const cfg = PRIMARY_COLORS[teamCode];
+  if (!cfg) return false;
+  const confIds = getConfTeamIds(cfg.conf);
+  if (confIds.size > 0) {
+    return confIds.has(String(g.homeId)) && confIds.has(String(g.awayId));
+  }
+  return Boolean(g.confComp && (g.homeId === cfg.espnId || g.awayId === cfg.espnId));
+}
+
 function getRelationBadge(g, teamCode) {
   const m = getGameMetrics(g, teamCode);
   const tracked = getTrackedCodesInGame(g);
@@ -4055,18 +4820,20 @@ function getRelationBadge(g, teamCode) {
 
   if (tracked.length === 2) return `<span class="rel-tag rel-tracked" title="${tip}">NCSU vs CLT</span>`;
   if (tracked.includes(teamCode)) return `<span class="rel-tag rel-tracked" title="${tip}">${teamCode}</span>`;
-
-  if (g.upset) {
-    const cls = (g.isTop25Loss && !g.isTrueUpset) ? 'rel-t25-loss' : 'rel-upset';
-    return `<span class="rel-tag ${cls}" title="${tip}">${g.upsetLabel || 'Upset Alert'}</span>`;
-  }
-
   if (tracked.length === 1) return `<span class="rel-tag rel-tracked" title="${tip}">${tracked[0]}</span>`;
+
+  const contexts = m.contexts || [];
+  if (contexts.length > 1) {
+    const primary = contexts[0];
+    const extra = contexts.length - 1;
+    const multiTip = `${tip} — Click to view all ${contexts.length} contexts`;
+    return `<button type="button" class="rel-multi-btn" aria-haspopup="dialog" aria-expanded="false" data-game-id="${g.id}" title="${multiTip}" onclick="toggleContextPopover(event, '${g.id}')"><span class="rel-tag ${primary.badgeClass}">${primary.badgeLabel}</span><span class="rel-more-count">+${extra}</span></button>`;
+  }
 
   const focalShort = shortTeamName(m.focalName || '');
   const rel = m.focalRel || g.relByTeam?.[teamCode] || 'Future Opponent';
   if (rel === 'Past Victory' || rel === 'Past Loss') {
-    const ourMatch = findOurGameVsOpponent(teamCode, m.focalId);
+    const ourMatch = findOurGameVsOpponent(teamCode, m.focalId, rel);
     const cls = rel === 'Past Victory' ? 'rel-win' : 'rel-loss';
     const label = rel === 'Past Victory' ? `Beat · ${focalShort}` : `Lost · ${focalShort}`;
     if (ourMatch) {
@@ -4075,7 +4842,12 @@ function getRelationBadge(g, teamCode) {
     }
     return `<span class="rel-tag ${cls}" title="${tip}">${label}</span>`;
   }
+  if (rel === 'Future Opponent') return `<span class="rel-tag rel-future" title="${tip}">Future · ${focalShort}</span>`;
   if (rel === 'Rival') return `<span class="rel-tag rel-rival" title="${tip}">Rival · ${focalShort}</span>`;
+  if (g.upset) {
+    const cls = (g.isTop25Loss && !g.isTrueUpset) ? 'rel-t25-loss' : 'rel-upset';
+    return `<span class="rel-tag ${cls}" title="${tip}">${g.upsetLabel || 'Upset Alert'}</span>`;
+  }
   return `<span class="rel-tag rel-future" title="${tip}">Future · ${focalShort}</span>`;
 }
 
@@ -4158,6 +4930,7 @@ function fromRawEspnEvent(ev) {
     site: comp.neutralSite ? 'N' : 'H',
     venue: venueParts.join(', ') || 'TBD',
     tv,
+    confComp: Boolean(comp.conferenceCompetition),
     espnNote: comp.notes?.[0]?.headline || ''
   };
 }
@@ -4179,7 +4952,10 @@ function rebuildDerivedModel() {
         const won = isHome ? (g.homeScore > g.awayScore) : (g.awayScore > g.homeScore);
         rel = won ? 'Past Victory' : 'Past Loss';
       }
-      if (oppId) m.set(oppId, rel);
+      if (oppId) {
+        if (!m.has(oppId)) m.set(oppId, new Set());
+        m.get(oppId).add(rel);
+      }
     });
     state.oppMaps[code] = m;
   });
@@ -4202,6 +4978,11 @@ function rebuildDerivedModel() {
     'Top 25 Upset': 'upset',
     'Top 25 Loss': 'upset'
   };
+  const getSortedOppRels = (code, tid) => {
+    const s = state.oppMaps[code].get(tid);
+    if (!s || s.size === 0) return [];
+    return Array.from(s).sort((a, b) => (REL_PRIORITY[a] ?? 9) - (REL_PRIORITY[b] ?? 9));
+  };
 
   const enriched = [];
   all.forEach(base => {
@@ -4220,13 +5001,14 @@ function rebuildDerivedModel() {
       const rivalIds = new Set(cfg.rivals.map(r => r.id));
       const isOur = g.homeId === cfg.espnId || g.awayId === cfg.espnId;
       const isRival = rivalIds.has(g.homeId) || rivalIds.has(g.awayId);
-      const hOppRel = state.oppMaps[code].get(g.homeId);
-      const aOppRel = state.oppMaps[code].get(g.awayId);
+      const hOppRels = getSortedOppRels(code, g.homeId);
+      const aOppRels = getSortedOppRels(code, g.awayId);
+      const allOppRels = [...hOppRels, ...aOppRels].sort((a, b) => (REL_PRIORITY[a] ?? 9) - (REL_PRIORITY[b] ?? 9));
 
-      if (isOur || isRival || hOppRel || aOppRel) {
+      if (isOur || isRival || allOppRels.length > 0) {
         forTeams.push(code);
         if (isRival && !isOur) isRivalFor.push(code);
-        relByTeam[code] = isOur ? 'Our Game' : (hOppRel || aOppRel || 'Rival');
+        relByTeam[code] = isOur ? 'Our Game' : (allOppRels[0] || 'Rival');
       }
     });
 
@@ -4288,31 +5070,76 @@ function rebuildDerivedModel() {
       const rivalIds = new Set(cfg.rivals.map(r => r.id));
       const isOur = g.homeId === cfg.espnId || g.awayId === cfg.espnId;
 
-      const getSideRel = (tid) => {
-        if (tid === cfg.espnId) return 'Our Game';
-        const oppRel = state.oppMaps[code].get(tid);
-        if (oppRel) return oppRel;
-        if (rivalIds.has(tid)) return 'Rival';
-        if (isUpset && tid === upsetVictimId) return isTrueUpset ? 'Top 25 Upset' : 'Top 25 Loss';
-        return null;
+      const getSideRels = (tid) => {
+        if (tid === cfg.espnId) return ['Our Game'];
+        const oppRels = getSortedOppRels(code, tid);
+        if (oppRels.length > 0) return oppRels;
+        if (rivalIds.has(tid)) return ['Rival'];
+        if (isUpset && tid === upsetVictimId) return [isTrueUpset ? 'Top 25 Upset' : 'Top 25 Loss'];
+        return [];
       };
 
-      const hSideRel = getSideRel(g.homeId);
-      const aSideRel = getSideRel(g.awayId);
+      const hSideRels = getSideRels(g.homeId);
+      const aSideRels = getSideRels(g.awayId);
+      const hSideRel = hSideRels[0] || null;
+      const aSideRel = aSideRels[0] || null;
 
       const careStyleById = {};
       const careNotes = [];
-      if (aSideRel) {
-        careStyleById[g.awayId] = (isUpset && !isOur && g.awayId === upsetVictimId) ? 'upset' : (REL_STYLE[aSideRel] || 'future');
-        careNotes.push(`${g.awayRank ? '#' + g.awayRank + ' ' : ''}${g.away} (${aSideRel})`);
+      const contexts = [];
+      const makeSideCtx = (rel, tid, tname, trank) => {
+        const shortName = shortTeamName(tname || '');
+        let badgeClass = 'rel-future';
+        let badgeLabel = `Future · ${shortName}`;
+        let detail = rel;
+        if (rel === 'Our Game') {
+          badgeClass = 'rel-tracked';
+          badgeLabel = code;
+          detail = `${cfg.name} Game`;
+        } else if (rel === 'Past Victory') {
+          badgeClass = 'rel-win';
+          badgeLabel = `Beat · ${shortName}`;
+          detail = `${cfg.name} beat ${tname}`;
+        } else if (rel === 'Past Loss') {
+          badgeClass = 'rel-loss';
+          badgeLabel = `Lost · ${shortName}`;
+          detail = `${cfg.name} lost to ${tname}`;
+        } else if (rel === 'Future Opponent') {
+          badgeClass = 'rel-future';
+          badgeLabel = `Future · ${shortName}`;
+          detail = `Upcoming ${cfg.name} opponent`;
+        } else if (rel === 'Rival') {
+          badgeClass = 'rel-rival';
+          badgeLabel = `Rival · ${shortName}`;
+          detail = `${cfg.name} rival`;
+        } else if (rel === 'Top 25 Upset' || rel === 'Top 25 Loss') {
+          badgeClass = (isTop25Loss && !isTrueUpset) ? 'rel-t25-loss' : 'rel-upset';
+          badgeLabel = upsetLabel || 'Upset Alert';
+          detail = isTop25Loss ? (isTrueUpset ? 'AP Top 25 upset' : 'AP Top 25 loss') : 'NET / KenPom upset alert (45+ rank gap)';
+        }
+        return { rel, priority: REL_PRIORITY[rel] ?? 6, teamId: tid, teamName: tname, teamRank: trank || null, badgeClass, badgeLabel, detail };
+      };
+
+      if (aSideRels.length > 0) {
+        careStyleById[g.awayId] = REL_STYLE[aSideRels[0]] || 'future';
+        careNotes.push(`${g.awayRank ? '#' + g.awayRank + ' ' : ''}${g.away} (${aSideRels.join(', ')})`);
+        aSideRels.forEach(r => contexts.push(makeSideCtx(r, g.awayId, g.away, g.awayRank)));
       }
-      if (hSideRel) {
-        careStyleById[g.homeId] = (isUpset && !isOur && g.homeId === upsetVictimId) ? 'upset' : (REL_STYLE[hSideRel] || 'future');
-        careNotes.push(`${g.homeRank ? '#' + g.homeRank + ' ' : ''}${g.home} (${hSideRel})`);
+      if (hSideRels.length > 0) {
+        careStyleById[g.homeId] = REL_STYLE[hSideRels[0]] || 'future';
+        careNotes.push(`${g.homeRank ? '#' + g.homeRank + ' ' : ''}${g.home} (${hSideRels.join(', ')})`);
+        hSideRels.forEach(r => contexts.push(makeSideCtx(r, g.homeId, g.home, g.homeRank)));
       }
-      if (isUpset && !isOur && upsetVictimId && !careStyleById[upsetVictimId]) {
-        careStyleById[upsetVictimId] = 'upset';
-        careNotes.push(`${upsetVictimRank ? '#' + upsetVictimRank + ' ' : ''}${upsetVictimName} (${isTrueUpset ? 'Upset' : 'Top 25 Loss'})`);
+      if (isUpset && !isOur && upsetVictimId) {
+        const upsetRel = isTrueUpset ? 'Top 25 Upset' : 'Top 25 Loss';
+        if (!careStyleById[upsetVictimId]) {
+          careStyleById[upsetVictimId] = 'upset';
+        }
+        const alreadyHasUpset = contexts.some(c => c.rel === 'Top 25 Upset' || c.rel === 'Top 25 Loss');
+        if (!alreadyHasUpset) {
+          careNotes.push(`${upsetVictimRank ? '#' + upsetVictimRank + ' ' : ''}${upsetVictimName} (${isTrueUpset ? 'Upset' : 'Top 25 Loss'})`);
+          contexts.push(makeSideCtx(upsetRel, upsetVictimId, upsetVictimName, upsetVictimRank));
+        }
       }
 
       let focalIsHome = true;
@@ -4321,9 +5148,6 @@ function rebuildDerivedModel() {
       if (isOur) {
         focalIsHome = (g.homeId === cfg.espnId);
         focalRel = 'Our Game';
-      } else if (isUpset && upsetVictimId) {
-        focalIsHome = (g.homeId === upsetVictimId);
-        focalRel = isTrueUpset ? 'Top 25 Upset' : 'Top 25 Loss';
       } else if (hSideRel && !aSideRel) {
         focalIsHome = true;
         focalRel = hSideRel;
@@ -4340,6 +5164,9 @@ function rebuildDerivedModel() {
           focalIsHome = (hRank || 999) <= (aRank || 999);
           focalRel = focalIsHome ? hSideRel : aSideRel;
         }
+      } else if (isUpset && upsetVictimId) {
+        focalIsHome = (g.homeId === upsetVictimId);
+        focalRel = isTrueUpset ? 'Top 25 Upset' : 'Top 25 Loss';
       } else {
         focalIsHome = (hRank || 999) <= (aRank || 999);
         focalRel = relByTeam[code] || 'Future Opponent';
@@ -4347,6 +5174,13 @@ function rebuildDerivedModel() {
 
       const focalName = focalIsHome ? g.home : g.away;
       const focalId = focalIsHome ? g.homeId : g.awayId;
+      contexts.sort((x, y) => {
+        if (x.priority !== y.priority) return x.priority - y.priority;
+        const xFocal = (x.teamId === focalId && x.rel === focalRel) ? 0 : 1;
+        const yFocal = (y.teamId === focalId && y.rel === focalRel) ? 0 : 1;
+        return xFocal - yFocal;
+      });
+
       const siteVal = g.neutral ? 'N' : (focalIsHome ? 'H' : 'A');
       const oppR = focalIsHome ? aR : hR;
       const oppRankedTop25 = focalIsHome ? Boolean(g.awayRank) : Boolean(g.homeRank);
@@ -4361,8 +5195,8 @@ function rebuildDerivedModel() {
         careOutcomeTitle = `${focalName} (${focalRel}): ${focalWon ? 'Won' : 'Lost'} ${g.awayScore}–${g.homeScore}`;
       }
 
-      const hOppRel = state.oppMaps[code].get(g.homeId);
-      const aOppRel = state.oppMaps[code].get(g.awayId);
+      const hOppSet = state.oppMaps[code].get(g.homeId);
+      const aOppSet = state.oppMaps[code].get(g.awayId);
 
       metricsByTeam[code] = {
         site: siteVal,
@@ -4375,13 +5209,14 @@ function rebuildDerivedModel() {
         focalName,
         focalRel,
         contextOrder: REL_PRIORITY[focalRel] ?? 6,
+        contexts,
         careStyleById,
         careSummaryTitle: careNotes.join(' · '),
         careOutcome,
         careOutcomeTitle,
-        hasPastVictory: hOppRel === 'Past Victory' || aOppRel === 'Past Victory',
-        hasPastLoss: hOppRel === 'Past Loss' || aOppRel === 'Past Loss',
-        hasFutureOpp: hOppRel === 'Future Opponent' || aOppRel === 'Future Opponent'
+        hasPastVictory: Boolean((hOppSet && hOppSet.has('Past Victory')) || (aOppSet && aOppSet.has('Past Victory'))),
+        hasPastLoss: Boolean((hOppSet && hOppSet.has('Past Loss')) || (aOppSet && aOppSet.has('Past Loss'))),
+        hasFutureOpp: Boolean((hOppSet && hOppSet.has('Future Opponent')) || (aOppSet && aOppSet.has('Future Opponent')))
       };
     });
 
@@ -4628,11 +5463,14 @@ async function fetchEspnTeamDirect(espnId) {
 }
 
 async function fetchAllLiveData() {
-  const dot = document.getElementById('syncDot');
-  const text = document.getElementById('syncText');
   const note = document.getElementById('dataSourceNote');
-  dot.className = 'sync-dot syncing';
-  text.textContent = 'Syncing...';
+  const setSyncUi = (dotCls, lbl) => {
+    const dot = document.getElementById('syncDot');
+    const text = document.getElementById('syncText');
+    if (dot) dot.className = dotCls;
+    if (text) text.textContent = lbl;
+  };
+  setSyncUi('sync-dot syncing', 'Syncing...');
 
   await Promise.all([loadLocalRatings(), loadLocalSchedules(), loadLocalTrackers()]);
 
@@ -4670,12 +5508,10 @@ async function fetchAllLiveData() {
       ? `schedules.json (${state.allEventsById.size} games)`
       : `ESPN live fallback (${state.allEventsById.size} games)`;
     note.textContent = `Synced @ ${ts} · ${schedLabel} · ${state.ratingsMeta}${hasLive ? ' · Auto-refresh ON (60s)' : ''}`;
-    dot.className = 'sync-dot';
-    text.textContent = 'Sync Live';
+    setSyncUi('sync-dot', 'Sync Live');
     renderAll();
   } catch (err) {
-    dot.className = 'sync-dot error';
-    text.textContent = 'Retry Sync';
+    setSyncUi('sync-dot error', 'Retry Sync');
     note.textContent = `Live sync error (${err.message}).`;
   }
 }
@@ -4749,7 +5585,7 @@ function getFilteredGames() {
     const m = getGameMetrics(g, team);
     const isRival = g.isRivalFor && g.isRivalFor.includes(team);
     const isToday = getDateKeyFromISO(g.dateISO) === today || g.state === 'live';
-    const bypassCutoffFilter = ['rivals', 'beaten', 'future', 'lost'].includes(state.filter) || state.quadFilter.length > 0;
+    const bypassCutoffFilter = ['rivals', 'beaten', 'future', 'lost'].includes(state.filter) || state.quadFilter.length > 0 || state.confOnly;
 
     if (state.windowMode === '14d') {
       const diff = daysFromToday(g.dateISO);
@@ -4766,6 +5602,7 @@ function getFilteredGames() {
       }
     }
 
+    if (state.confOnly && !isConfGame(g, team)) return false;
     if (state.quadFilter.length > 0 && !state.quadFilter.includes(m.quad)) return false;
 
     if (state.filter === 'today') return isToday;
@@ -4950,15 +5787,19 @@ function renderHeroSection() {
           <span class="hero-rec">${prof.record}</span>
         </div>
         <div class="compact-metrics">
-          <span>NET <strong>${prof.net ? '#' + prof.net : '—'}</strong></span>
-          <span>KP <strong>${prof.kp ? '#' + prof.kp : '—'}</strong></span>
-          <span>TVK <strong>${prof.tvk ? '#' + prof.tvk : '—'}</strong></span>
-          <span>SOS <strong>${prof.sos ? '#' + prof.sos : '—'}</strong></span>
-          <span style="color:var(--rule-strong)">|</span>
-          <span>Q1 <strong>${prof.quads.Q1}</strong></span>
-          <span>Q2 <strong>${prof.quads.Q2}</strong></span>
-          <span>Q3 <strong>${prof.quads.Q3}</strong></span>
-          <span>Q4 <strong>${prof.quads.Q4}</strong></span>
+          <span class="compact-metrics-group">
+            <span>NET <strong>${prof.net ? '#' + prof.net : '—'}</strong></span>
+            <span>KP <strong>${prof.kp ? '#' + prof.kp : '—'}</strong></span>
+            <span>TVK <strong>${prof.tvk ? '#' + prof.tvk : '—'}</strong></span>
+            <span>SOS <strong>${prof.sos ? '#' + prof.sos : '—'}</strong></span>
+          </span>
+          <span class="compact-metrics-sep" style="color:var(--rule-strong)">|</span>
+          <span class="compact-metrics-group">
+            <span>Q1 <strong>${prof.quads.Q1}</strong></span>
+            <span>Q2 <strong>${prof.quads.Q2}</strong></span>
+            <span>Q3 <strong>${prof.quads.Q3}</strong></span>
+            <span>Q4 <strong>${prof.quads.Q4}</strong></span>
+          </span>
         </div>
       </section>
     `;
@@ -5194,7 +6035,7 @@ function renderQuadProfileHtml(prof, teamCode) {
 function renderFeedTab() {
   const cfg = PRIMARY_COLORS[state.activeTeam];
   const games = getFilteredGames();
-  const hasActiveFilter = state.filter !== 'all' || state.quadFilter.length > 0 || state.bigOppCutoff !== 50 || state.sortBy !== 'matchday' || state.windowMode !== '14d';
+  const hasActiveFilter = state.filter !== 'all' || state.confOnly || state.quadFilter.length > 0 || state.bigOppCutoff !== 50 || state.sortBy !== 'matchday' || state.windowMode !== '14d';
 
   let html = `
     <div class="section-head">
@@ -5203,29 +6044,44 @@ function renderFeedTab() {
     </div>
 
     <div class="toolbar">
-      <div class="filter-group">
-        ${[
-          ['all', 'All Games'],
-          ['today', 'Today'],
-          ['live', 'Live'],
-          ['beaten', 'Teams We Beat'],
-          ['future', 'Future Opps'],
-          ['rivals', 'Rivals'],
-          ['upsets', 'Top 25 / Upsets']
-        ].map(([k, lbl]) => `
-          <button class="filter-btn ${state.filter === k ? 'active' : ''}" aria-pressed="${state.filter === k ? 'true' : 'false'}" onclick="setFilter('${k}')">${lbl}</button>
-        `).join('')}
+      <div class="filter-group feed-filter-group">
+        <div class="filter-row filter-row-1">
+          ${[
+            ['all', 'All Games'],
+            ['today', 'Today'],
+            ['live', 'Live']
+          ].map(([k, lbl]) => `
+            <button class="filter-btn ${state.filter === k ? 'active' : ''}" aria-pressed="${state.filter === k ? 'true' : 'false'}" onclick="setFilter('${k}')">${lbl}</button>
+          `).join('')}
+        </div>
+        <div class="filter-row filter-row-2">
+          ${[
+            ['beaten', 'Teams We Beat'],
+            ['future', 'Future Opps'],
+            ['rivals', 'Rivals'],
+            ['upsets', 'Top 25 / Upsets']
+          ].map(([k, lbl]) => `
+            <button class="filter-btn ${state.filter === k ? 'active' : ''}" aria-pressed="${state.filter === k ? 'true' : 'false'}" onclick="setFilter('${k}')">${lbl}</button>
+          `).join('')}
+          <span class="filter-sep" aria-hidden="true"></span>
+          <button class="filter-btn quad-chip-btn ${state.confOnly ? 'active' : ''}" aria-pressed="${state.confOnly ? 'true' : 'false'}" onclick="toggleConfFilter()" title="Show only ${cfg.conf} conference matchups">${cfg.conf}</button>
+        </div>
         <span class="filter-sep" aria-hidden="true"></span>
-        ${[1, 2, 3, 4].map(q => `
-          <button class="filter-btn quad-chip-btn ${state.quadFilter.includes(q) ? 'active' : ''}" aria-pressed="${state.quadFilter.includes(q) ? 'true' : 'false'}" onclick="toggleQuadFilter(${q})" title="Toggle Quad ${q} games">Q${q}</button>
-        `).join('')}
-        ${hasActiveFilter ? `<button class="clear-btn" onclick="resetFilters()">Clear</button>` : ''}
+        <div class="filter-row filter-row-3">
+          ${[1, 2, 3, 4].map(q => `
+            <button class="filter-btn quad-chip-btn ${state.quadFilter.includes(q) ? 'active' : ''}" aria-pressed="${state.quadFilter.includes(q) ? 'true' : 'false'}" onclick="toggleQuadFilter(${q})" title="Toggle Quad ${q} games">Q${q}</button>
+          `).join('')}
+          ${hasActiveFilter ? `<button class="clear-btn clear-btn-desktop" onclick="resetFilters()">Clear</button>` : ''}
+        </div>
       </div>
 
       <div class="toolbar-right">
-        <div class="view-toggle" title="Switch between ±7 Days window and Full Season">
-          <button class="view-btn ${state.windowMode === '14d' ? 'active' : ''}" aria-pressed="${state.windowMode === '14d' ? 'true' : 'false'}" onclick="setWindowMode('14d')">±7 Days</button>
-          <button class="view-btn ${state.windowMode === 'season' ? 'active' : ''}" aria-pressed="${state.windowMode === 'season' ? 'true' : 'false'}" onclick="setWindowMode('season')">Season</button>
+        <div class="toolbar-right-left">
+          <div class="view-toggle" title="Switch between ±7 Days window and Full Season">
+            <button class="view-btn ${state.windowMode === '14d' ? 'active' : ''}" aria-pressed="${state.windowMode === '14d' ? 'true' : 'false'}" onclick="setWindowMode('14d')">±7 Days</button>
+            <button class="view-btn ${state.windowMode === 'season' ? 'active' : ''}" aria-pressed="${state.windowMode === 'season' ? 'true' : 'false'}" onclick="setWindowMode('season')">Season</button>
+          </div>
+          ${hasActiveFilter ? `<button class="clear-btn clear-btn-mobile" onclick="resetFilters()">Clear</button>` : ''}
         </div>
 
         <label class="threshold-control">
@@ -5264,7 +6120,7 @@ function renderFeedTab() {
     })()}
 
     <div class="panel">
-      <table class="data-table">
+      <table class="data-table mobile-cards feed-table">
         <thead>
           <tr>
             <th class="sortable ${state.sortBy === 'date' ? 'sorted' : ''}" tabindex="0" aria-sort="${state.sortBy === 'date' ? (state.sortDir === 'asc' ? 'ascending' : 'descending') : 'none'}" onclick="toggleSort('date')">Date ${sortArrow('date')}</th>
@@ -5295,12 +6151,15 @@ function renderScheduleTab() {
     .filter(g => g.awayId === cfg.espnId || g.homeId === cfg.espnId)
     .sort((a, b) => compareMatchdayPriority(a, b, state.activeTeam));
   const upcomingCount = allOurGames.filter(g => g.state === 'upcoming').length;
-  const ourGames = state.schedQuadFilter.length > 0
-    ? allOurGames.filter(g => {
-        const m = getGameMetrics(g, state.activeTeam);
-        return state.schedQuadFilter.includes(m.quad);
-      })
-    : allOurGames;
+  const hasSchedFilter = state.schedConfOnly || state.schedQuadFilter.length > 0;
+  const ourGames = allOurGames.filter(g => {
+    if (state.schedConfOnly && !isConfGame(g, state.activeTeam)) return false;
+    if (state.schedQuadFilter.length > 0) {
+      const m = getGameMetrics(g, state.activeTeam);
+      if (!state.schedQuadFilter.includes(m.quad)) return false;
+    }
+    return true;
+  });
   const quadBarsHtml = renderQuadProfileHtml(prof, state.activeTeam);
 
   const bucketCounts = { 0: 0, 1: 0, 2: 0 };
@@ -5315,7 +6174,7 @@ function renderScheduleTab() {
   if (allOurGames.length === 0) {
     rowsHtml = `<tr><td colspan="10" class="loading-state">Loading schedule...</td></tr>`;
   } else if (ourGames.length === 0) {
-    rowsHtml = `<tr><td colspan="10" style="text-align:center; padding:24px; color:var(--ink-muted); font-family:var(--mono); font-size:12px;">No games match the selected quadrant filter. <button class="clear-btn" onclick="clearSchedQuadFilter()">Clear</button></td></tr>`;
+    rowsHtml = `<tr><td colspan="10" style="text-align:center; padding:24px; color:var(--ink-muted); font-family:var(--mono); font-size:12px;">No games match the selected filters. <button class="clear-btn" onclick="clearSchedQuadFilter()">Clear</button></td></tr>`;
   } else {
     let lastBucket = null;
     let dividerCount = 0;
@@ -5368,14 +6227,16 @@ function renderScheduleTab() {
     </div>
     <div class="toolbar">
       <div class="filter-group">
+        <button class="filter-btn quad-chip-btn ${state.schedConfOnly ? 'active' : ''}" aria-pressed="${state.schedConfOnly ? 'true' : 'false'}" onclick="toggleSchedConfFilter()" title="Show only ${cfg.conf} conference games">${cfg.conf}</button>
+        <span class="filter-sep" aria-hidden="true"></span>
         ${[1, 2, 3, 4].map(q => `
           <button class="filter-btn quad-chip-btn ${state.schedQuadFilter.includes(q) ? 'active' : ''}" aria-pressed="${state.schedQuadFilter.includes(q) ? 'true' : 'false'}" onclick="toggleSchedQuadFilter(${q})" title="Toggle Quad ${q} games">Q${q}</button>
         `).join('')}
-        ${state.schedQuadFilter.length > 0 ? `<button class="clear-btn" onclick="clearSchedQuadFilter()">Clear</button>` : ''}
+        ${hasSchedFilter ? `<button class="clear-btn" onclick="clearSchedQuadFilter()">Clear</button>` : ''}
       </div>
     </div>
     <div class="panel">
-      <table class="data-table">
+      <table class="data-table mobile-cards sched-table">
         <thead>
           <tr>
             <th>Date</th>
@@ -5495,7 +6356,7 @@ function renderSharedOpponentsTab() {
   `;
 }
 
-function findOurGameVsOpponent(teamCode, oppEspnId) {
+function findOurGameVsOpponent(teamCode, oppEspnId, preferRel) {
   if (!oppEspnId) return null;
   const activeId = String(PRIMARY_COLORS[teamCode].espnId);
   const oppId = String(oppEspnId);
@@ -5505,9 +6366,19 @@ function findOurGameVsOpponent(teamCode, oppEspnId) {
     (String(g.awayId) === activeId && String(g.homeId) === oppId)
   );
   if (matches.length === 0) return null;
+  const finals = matches.filter(g => g.state === 'final').sort((a, b) => new Date(b.dateISO) - new Date(a.dateISO));
+  if (preferRel === 'Past Victory' || preferRel === 'Past Loss') {
+    const wantWin = preferRel === 'Past Victory';
+    const matchedFinal = finals.find(g => {
+      if (g.homeScore === null || g.awayScore === null) return false;
+      const isHome = String(g.homeId) === activeId;
+      const won = isHome ? (g.homeScore > g.awayScore) : (g.awayScore > g.homeScore);
+      return won === wantWin;
+    });
+    if (matchedFinal) return matchedFinal;
+  }
   const live = matches.find(g => g.state === 'live');
   if (live) return live;
-  const finals = matches.filter(g => g.state === 'final').sort((a, b) => new Date(b.dateISO) - new Date(a.dateISO));
   if (finals.length > 0) return finals[0];
   const upcoming = matches.filter(g => g.state === 'upcoming').sort((a, b) => new Date(a.dateISO) - new Date(b.dateISO));
   return upcoming[0] || matches[0];
@@ -5653,6 +6524,7 @@ function renderTop25Tab() {
 }
 
 function renderViewport() {
+  closeContextPopover(false);
   renderHeroSection();
   const vp = document.getElementById('tabViewport');
   if (state.activeTab === 'feed') vp.innerHTML = renderFeedTab();
@@ -5880,7 +6752,97 @@ function closeModal() {
   }
   lastFocusedEl = null;
 }
+let contextPopoverTrigger = null;
+let contextPopoverGameId = null;
+
+function closeContextPopover(restoreFocus = false) {
+  const pop = document.getElementById('contextPopover');
+  if (!pop || !pop.classList.contains('open')) return;
+  pop.classList.remove('open');
+  pop.innerHTML = '';
+  if (contextPopoverTrigger && document.contains(contextPopoverTrigger)) {
+    contextPopoverTrigger.setAttribute('aria-expanded', 'false');
+    if (restoreFocus && typeof contextPopoverTrigger.focus === 'function') {
+      contextPopoverTrigger.focus();
+    }
+  }
+  contextPopoverTrigger = null;
+  contextPopoverGameId = null;
+}
+
+function toggleContextPopover(ev, gameId) {
+  if (ev) ev.stopPropagation();
+  const btn = ev ? ev.currentTarget : null;
+  const pop = document.getElementById('contextPopover');
+  if (!pop || !btn) return;
+
+  if (pop.classList.contains('open') && contextPopoverGameId === gameId) {
+    closeContextPopover(false);
+    return;
+  }
+
+  closeContextPopover(false);
+
+  const g = state.games.find(x => x.id === gameId);
+  if (!g) return;
+  const teamCode = state.activeTeam;
+  const m = getGameMetrics(g, teamCode);
+  const contexts = m.contexts || [];
+  if (contexts.length <= 1) return;
+
+  const matchupTitle = `${g.away} ${g.neutral ? 'vs.' : '@'} ${g.home}`;
+  const itemsHtml = contexts.map(ctx => {
+    const canOpenOurGame = (ctx.rel === 'Past Victory' || ctx.rel === 'Past Loss') && ctx.teamId;
+    const ourMatch = canOpenOurGame ? findOurGameVsOpponent(teamCode, ctx.teamId, ctx.rel) : null;
+    return `
+      <div class="context-popover-item">
+        <div class="context-popover-row">
+          <span class="rel-tag ${ctx.badgeClass}">${ctx.badgeLabel}</span>
+          ${ourMatch ? `<button type="button" class="context-popover-link" onclick="closeContextPopover(false); openModal('${ourMatch.id}')">View our game →</button>` : ''}
+        </div>
+        <div class="context-popover-desc">${ctx.detail}</div>
+      </div>
+    `;
+  }).join('');
+
+  pop.innerHTML = `
+    <div class="context-popover-head">
+      <div>
+        <div class="context-popover-title">${contexts.length} Contexts</div>
+        <div class="context-popover-sub">${matchupTitle}</div>
+      </div>
+      <button type="button" class="context-popover-close" aria-label="Close contexts" onclick="closeContextPopover(true)">&times;</button>
+    </div>
+    <div class="context-popover-list">${itemsHtml}</div>
+  `;
+
+  pop.style.left = '-9999px';
+  pop.style.top = '-9999px';
+  pop.classList.add('open');
+
+  const rect = btn.getBoundingClientRect();
+  const popRect = pop.getBoundingClientRect();
+  const pad = 12;
+  let left = rect.left;
+  if (left + popRect.width > window.innerWidth - pad) {
+    left = window.innerWidth - popRect.width - pad;
+  }
+  if (left < pad) left = pad;
+
+  let top = rect.bottom + 6;
+  if (top + popRect.height > window.innerHeight - pad) {
+    top = Math.max(pad, rect.top - popRect.height - 6);
+  }
+
+  pop.style.left = `${Math.round(left)}px`;
+  pop.style.top = `${Math.round(top)}px`;
+  btn.setAttribute('aria-expanded', 'true');
+  contextPopoverTrigger = btn;
+  contextPopoverGameId = gameId;
+}
+
 function setFilter(f) { state.filter = f; renderViewport(); }
+function toggleConfFilter() { state.confOnly = !state.confOnly; renderViewport(); }
 function toggleQuadFilter(q) {
   const idx = state.quadFilter.indexOf(q);
   if (idx >= 0) state.quadFilter.splice(idx, 1);
@@ -5892,6 +6854,7 @@ function toggleQuadExpand() {
   state.expandAllQuads = !state.expandAllQuads;
   renderViewport();
 }
+function toggleSchedConfFilter() { state.schedConfOnly = !state.schedConfOnly; renderViewport(); }
 function toggleSchedQuadFilter(q) {
   const idx = state.schedQuadFilter.indexOf(q);
   if (idx >= 0) state.schedQuadFilter.splice(idx, 1);
@@ -5899,6 +6862,7 @@ function toggleSchedQuadFilter(q) {
   renderViewport();
 }
 function clearSchedQuadFilter() {
+  state.schedConfOnly = false;
   state.schedQuadFilter = [];
   renderViewport();
 }
@@ -5914,6 +6878,7 @@ function switchTeam(code) {
 }
 function resetFilters() {
   state.filter = 'all';
+  state.confOnly = false;
   state.quadFilter = [];
   state.windowMode = '14d';
   state.bigOppCutoff = 50;
@@ -5996,7 +6961,21 @@ document.getElementById('modalCloseBtn').addEventListener('click', closeModal);
 document.getElementById('gameModal').addEventListener('click', (e) => {
   if (e.target.id === 'gameModal') closeModal();
 });
+document.addEventListener('click', (e) => {
+  const pop = document.getElementById('contextPopover');
+  if (!pop || !pop.classList.contains('open')) return;
+  if (pop.contains(e.target)) return;
+  if (contextPopoverTrigger && contextPopoverTrigger.contains(e.target)) return;
+  closeContextPopover(false);
+});
+window.addEventListener('scroll', () => closeContextPopover(false), true);
+window.addEventListener('resize', () => closeContextPopover(false));
 document.addEventListener('keydown', (e) => {
+  const pop = document.getElementById('contextPopover');
+  if (e.key === 'Escape' && pop && pop.classList.contains('open')) {
+    closeContextPopover(true);
+    return;
+  }
   const modalEl = document.getElementById('gameModal');
   const modalOpen = modalEl && modalEl.classList.contains('open');
 
